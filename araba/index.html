@@ -394,7 +394,6 @@ function tone(f,d,t0,type,vol){if(!S.sound)return;const a=audioCtx();if(!a)retur
 let starTone=0;
 const pling=()=>{const f=[523,587,659,784,880,988,1047][starTone++%7];tone(f,.2);tone(f*1.5,.22,.06)};
 const fanfare=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.28,i*.11));
-const bonk=()=>{tone(220,.14,0,'sine',.13);tone(180,.18,.1,'sine',.13)};
 const beep=()=>{tone(440,.16,0,'square',.07);tone(440,.22,.22,'square',.07)};
 
 /* ---------- konfeti ---------- */
@@ -1319,9 +1318,9 @@ function step(dt,t){
   const gHere=groundInfo(pos.x,pos.z),onDeck=gHere.surf!=='zemin'&&(gN.surf!=='zemin'||Math.abs(pos.x)<=68&&Math.abs(nz)>2);
   if(!onDeck&&(isWater(gN)||(Math.abs(speed)>.5&&gAhead.surf==='zemin'&&isWater(gAhead)))||out){
     speed=-speed*.25;
-    if(waterCd<=0){waterCd=2.5;bonk();if(!out)toast(L().water,L().waterSub,1600)}
+    if(waterCd<=0){waterCd=2.5;if(!out)toast(L().water,L().waterSub,1600)}
   }else{pos.x=nx;pos.z=nz}
-  if(pushOut(pos,1.25)){speed*=Math.max(0,1-dt*3);if(Math.abs(speed)>2.5&&bumpCd<=0){bumpCd=1.2;bonk();shakeT=.25}}
+  if(pushOut(pos,1.25)){speed*=Math.max(0,1-dt*3);if(Math.abs(speed)>2.5&&bumpCd<=0){bumpCd=1.2;shakeT=.25}}
   if(bumpCd>0)bumpCd-=dt;if(waterCd>0)waterCd-=dt;
   /* stay inside the railing on the stone bridge */
   if(Math.abs(pos.x)<=68&&groundInfo(pos.x,pos.z).surf==='tas'&&Math.abs(pos.z)>2.1)pos.z=Math.sign(pos.z)*2.1;
