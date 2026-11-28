@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İpek'in Oyunları</title>
-<meta name="description" content="İpek için eğitici oyunlar: Minik Kâşif, Pırıl'ın Gökkuşağı, Kelebek Bahçesi, Araba Gezisi, Yardım Köyü, Harf Adaları, Boyama Kitabı, Zekâ Oyunları, Hayvan Hastanesi ve İpek Direksiyonda. Learning games for Ipek.">
+<meta name="description" content="İpek için eğitici oyunlar: Minik Kâşif, Pırıl'ın Gökkuşağı, Kelebek Bahçesi, Araba Gezisi, Yardım Köyü, Harf Adaları, Boyama Kitabı, Zekâ Oyunları, Hayvan Hastanesi, İpek Direksiyonda ve Yılbaşı Ağacı. Learning games for Ipek.">
 <meta name="theme-color" content="#fff3e6">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -37,6 +37,7 @@ h1{margin:0;font:700 clamp(28px,7vw,48px)/1.05 var(--display);text-wrap:balance}
 .hello{margin:0;font:700 clamp(17px,4.2vw,21px)/1.45 var(--body);color:var(--ink2);text-wrap:balance}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .game{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:4px solid var(--ink);border-radius:32px;box-shadow:0 8px 0 var(--ink);overflow:hidden;transition:transform .12s}
+.game.first{order:-1} /* the newest game comes first */
 .game:active{transform:translateY(4px);box-shadow:0 4px 0 var(--ink)}
 .game:focus-visible{outline:4px solid #ff7eb6;outline-offset:4px}
 .art{height:clamp(150px,34vw,190px);display:grid;place-items:center;border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
@@ -51,6 +52,7 @@ h1{margin:0;font:700 clamp(28px,7vw,48px)/1.05 var(--display);text-wrap:balance}
 .g8 .art{background:linear-gradient(#e3ebff,#ffe3f0)}
 .g9 .art{background:linear-gradient(#d9f4ec,#fff1f6)}
 .g10 .art{background:linear-gradient(#9fdcff 0%,#e3f4ff 56%,#9be37a 56%,#86d066 100%)}
+.g11 .art{background:linear-gradient(#cfe9ff,#eaf6ff)}
 .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body b{font:700 26px/1.1 var(--display);text-wrap:balance}
 .body p{margin:0;font-weight:700;color:var(--ink2);line-height:1.45}
@@ -170,6 +172,14 @@ const ART10=svg(`<path d="M70 52 H110 L176 125 H4Z" fill="#8d89a8" ${st(3.5)}/><
 <circle cx="150" cy="22" r="12" fill="#ffd93d" ${st(3)}/><g transform="translate(18 34)"><rect x="-3" y="4" width="6" height="12" fill="#a86b3c" ${st(2)}/><circle cx="0" cy="0" r="10" fill="#5cc96b" ${st(2.5)}/></g><g transform="translate(160 40)"><rect x="-3" y="4" width="6" height="12" fill="#a86b3c" ${st(2)}/><circle cx="0" cy="0" r="10" fill="#5cc96b" ${st(2.5)}/></g>
 <polygon points="${starPts(76,62,7,3)}" fill="#ffd93d" ${st(2)}/><polygon points="${starPts(106,72,9,4)}" fill="#ffd93d" ${st(2.5)}/>
 <g class="bob" style="transform-origin:90px 100px"><rect x="58" y="104" width="16" height="16" rx="5" fill="${INK}"/><rect x="106" y="104" width="16" height="16" rx="5" fill="${INK}"/><path d="M70 92 Q72 76 84 76 H96 Q108 76 110 92Z" fill="#4aa8ff" ${st(3.5)}/><rect x="52" y="88" width="76" height="26" rx="11" fill="#4aa8ff" ${st(3.5)}/><path d="M76 90 Q78 80 86 80 H94 Q102 80 104 90Z" fill="#cfe9ff" ${st(2.5)}/><circle cx="90" cy="90" r="7" fill="#6b3f26"/><path d="M84 83 l-5 -3 v6z M96 83 l5 -3 v6z" fill="#ff7eb6" ${st(1.5)}/><rect x="56" y="96" width="12" height="8" rx="3" fill="#ff4d4d" ${st(2)}/><rect x="112" y="96" width="12" height="8" rx="3" fill="#ff4d4d" ${st(2)}/><rect x="82" y="100" width="16" height="8" rx="2" fill="#fff" ${st(2)}/></g>`,'0 0 180 125');
+/* New Year Tree: a snowy pine with ornaments, a garland and a star on top */
+const ART11=svg(`<ellipse cx="90" cy="116" rx="80" ry="10" fill="#fff"/><rect x="83" y="100" width="14" height="16" rx="3" fill="#a86b3c" ${st(3)}/>
+<path d="M90 56 L140 104 Q90 114 40 104Z" fill="#2fae62" ${st(3.5)}/><path d="M90 34 L128 76 Q90 86 52 76Z" fill="#3fc474" ${st(3.5)}/><path d="M90 14 L116 48 Q90 56 64 48Z" fill="#57d487" ${st(3.5)}/>
+<path d="M62 86 Q90 100 118 86" fill="none" stroke="#ffe9a8" stroke-width="2.5"/>${[[66,88,'#ff5a5a'],[78,92,'#4aa8ff'],[90,93,'#ff5a5a'],[102,92,'#4aa8ff'],[114,88,'#ff5a5a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}" ${st(1.8)}/>`).join('')}
+${[[78,44,'#ff5a5a'],[100,40,'#ffd93d'],[70,70,'#a66bff'],[90,66,'#ff9f43'],[110,70,'#4aa8ff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${c}" ${st(2.2)}/>`).join('')}
+<g class="bob" style="transform-origin:90px 14px"><polygon points="${starPts(90,13,13,5.6)}" fill="#ffd93d" ${st(3)}/></g>
+<g transform="translate(26 96)"><rect width="22" height="18" rx="3" fill="#ff7eb6" ${st(2.5)}/><path d="M11 0 V18 M0 8 H22" stroke="#fff" stroke-width="4"/></g><g transform="translate(134 98)"><rect width="20" height="16" rx="3" fill="#4aa8ff" ${st(2.5)}/><path d="M10 0 V16" stroke="#ffd93d" stroke-width="4"/></g>
+${[[20,24,3],[160,20,3.5],[150,60,2.5],[30,62,2.5],[168,90,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}`,'0 0 180 125');
 const PLAY=svg(`<polygon points="22,12 88,50 22,88" fill="${INK}"/>`);
 const T={
   tr:{title:"İpek'in Oyunları",arch:'Arşiv',archSub:'Eski oyunlar burada duruyor, istersen yine oynayabilirsin.',hello:'Merhaba İpek! Hangi oyunu oynamak istersin? Bir karta dokun, oyun açılsın.',play:'Oyna',nw:'Yeni!',
@@ -184,7 +194,8 @@ const T={
       {href:'boyama/',name:"İpek'in Boyama Kitabı",desc:'Rengini seç, dokun ve boya! Fırça, damgalar, renk ipuçları ve resmini kaydetme.',tags:['13 resim','Renkler','Fırça','Damga'],arch:true},
       {href:'zeka/',name:"İpek'in Zekâ Oyunları",desc:'Bilge Baykuş ile hafıza kartları, yapboz, robot yolu, hangisi farklı ve sıralama.',tags:['Hafıza','Yapboz','Kodlama','Mantık'],arch:true},
       {href:'veteriner/',name:"İpek'in Hayvan Hastanesi",desc:'Hasta hayvanlara stetoskop, sünger, yara bandı, şurup ve mama ile bak, en sevdiği yemeği bul.',tags:['Hayvanlar','Doktorculuk','Okuma gerekmez']},
-      {href:'direksiyon/',name:'İpek Direksiyonda',desc:'Arabanı seç; denize, çiftliğe, ormana ya da oyun parkına sür. Yıldız topla, trafik ışığında dur, yoldaki hayvanlara korna çal.',tags:['Araba sürme','Renkler','Trafik ışığı','Okuma gerekmez'],isNew:true}
+      {href:'direksiyon/',name:'İpek Direksiyonda',desc:'Arabanı seç; denize, çiftliğe, ormana ya da oyun parkına sür. Yıldız topla, trafik ışığında dur, yoldaki hayvanlara korna çal.',tags:['Araba sürme','Renkler','Trafik ışığı','Okuma gerekmez']},
+      {href:'agac/',name:"İpek'in Yılbaşı Ağacı",desc:'Sesi dinle, istenen süsü bul ve ağaca as: renkler, şekiller, sayma, büyük-küçük ve sıradaki renk. Sonunda yıldızı tak, ışıklar yansın!',tags:['Renkler','Şekiller','Sayılar','Büyük-küçük','Okuma gerekmez'],isNew:true}
     ]},
   en:{title:"Ipek's Games",arch:'Archive',archSub:'Older games live here. You can still play them.',hello:'Hi Ipek! Which game do you want to play? Tap a card to start.',play:'Play',nw:'New!',
     foot:'The “Games” button inside each game brings you back here. Progress is saved separately on each device.',
@@ -198,10 +209,11 @@ const T={
       {href:'boyama/',name:"Ipek's Coloring Book",desc:'Pick a color, tap and paint! Brush, stamps, color hints and saving your picture.',tags:['13 pictures','Colors','Brush','Stamps'],arch:true},
       {href:'zeka/',name:"Ipek's Brain Games",desc:'Memory cards, jigsaw puzzles, robot paths, odd one out and putting things in order.',tags:['Memory','Puzzle','Coding','Logic'],arch:true},
       {href:'veteriner/',name:"Ipek's Animal Hospital",desc:'Care for sick animals with a stethoscope, sponge, bandage, medicine and their favourite food until they all feel better.',tags:['Animals','Pretend doctor','No reading needed']},
-      {href:'direksiyon/',name:'Ipek at the Wheel',desc:'Pick a car and drive to the beach, the farm, the forest or the playground. Collect stars, stop at the traffic light and honk at the animals on the road.',tags:['Driving','Colours','Traffic light','No reading needed'],isNew:true}
+      {href:'direksiyon/',name:'Ipek at the Wheel',desc:'Pick a car and drive to the beach, the farm, the forest or the playground. Collect stars, stop at the traffic light and honk at the animals on the road.',tags:['Driving','Colours','Traffic light','No reading needed']},
+      {href:'agac/',name:"Ipek's New Year Tree",desc:'Listen, find the ornament and hang it on the tree: colours, shapes, counting, big and small, and what comes next. Then put the star on top and the lights come on!',tags:['Colours','Shapes','Numbers','Big & small','No reading needed'],isNew:true}
     ]}
 };
-const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10];
+const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11];
 let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
@@ -212,7 +224,7 @@ function render(){
   document.getElementById('title').textContent=l.title;
   document.getElementById('hello').textContent=l.hello;
   document.getElementById('foot').textContent=l.foot;
-  const card=(g,i)=>`<a class="game g${i+1}" href="${g.href}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
+  const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
   document.getElementById('games').innerHTML=l.games.map((g,i)=>g.arch?'':card(g,i)).join('');
   document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch?card(g,i):'').join('');
   document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch).length+')';
