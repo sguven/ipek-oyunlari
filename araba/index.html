@@ -324,7 +324,7 @@ function pickTr(){try{const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^tr/
 if('speechSynthesis' in window){pickTr();try{speechSynthesis.addEventListener('voiceschanged',pickTr)}catch(e){}}
 function sayLine(text){
   if(!S.sound||!text)return;
-  if(S.lang==='tr'){if(CLIPS.map&&CLIPS.map.clips[text]&&!clipSrc)playClip(text)}return} /* recorded natural Turkish voice */
+  if(S.lang==='tr'){if(CLIPS.map&&CLIPS.map.clips[text]&&!clipSrc)playClip(text);return} /* recorded natural Turkish voice */
   if(!('speechSynthesis' in window))return;musicDuck(2.8);
   try{if(speechSynthesis.speaking)return;const tr=S.lang==='tr',v=tr?trVoice:enVoice;const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=v?v.lang:(tr?'tr-TR':'en-US');u.rate=tr?.95:.97;u.pitch=1.12;speechSynthesis.speak(u)}catch(e){}
 }
