@@ -22,7 +22,7 @@ EN/TR toggle (Letter Islands is Turkish only).
 | `veteriner/` | Ipek's Animal Hospital | Pretend vet for the youngest: drag or tap tools to make five sick animals feel better, no reading needed |
 | `direksiyon/` | Ipek at the Wheel | Easy driving for the youngest: pick a car and a place, steer into the stars with big arrows, find the asked balloon colour, stop at the traffic light, honk at animals on the road, no reading needed |
 | `agac/` | Ipek's New Year Tree | Decorating a pine tree for a 4-year-old: a voice asks for an ornament by colour, shape, number, size or what comes next in a row; a wrong tap is never punished, no reading needed |
-| `sayi-treni/` | Ipek's Number Train | Numbers 0 to 10 for a 4-year-old: find the numeral on a balloon, touch-and-count things, load a wagon with a number of things, which wagon has more, the missing number in a row of wagons, tracing numerals with a finger; numbers grow with each finished ride, no reading needed |
+| `sayi-treni/` | Ipek's Number Train | Numbers 1 to 20 for a 4-year-old on a map of 20 stations (a finished station opens the next number). Each number is taught three ways: seeing (meet the number in ten-frame wagons, write it with a finger, match it to a dot card), hearing (count by touch, count drum beats, find the number you hear) and thinking (more or fewer, one more / one less, adding two wagons, the missing number). Stars, points, badges and saved progress; one calm recorded Turkish voice that never talks over itself; no reading needed |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
