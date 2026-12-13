@@ -186,6 +186,7 @@ const ART12=svg(`${[[8,'#ff5a5a',1],[50,'#ff9f43',2],[92,'#4cd17a',3]].map(([x,c
 <g class="bob" style="transform-origin:150px 80px"><rect x="132" y="44" width="22" height="44" rx="5" fill="#ff5a5a" ${st(3)}/><rect x="137" y="50" width="12" height="12" rx="3" fill="#cfeeff" ${st(2)}/><rect x="150" y="60" width="26" height="28" rx="9" fill="#4aa8ff" ${st(3)}/><rect x="160" y="48" width="8" height="14" fill="#ffcb3d" ${st(2.5)}/><circle cx="166" cy="70" r="2" fill="${INK}"/><path d="M162 78 Q167 82 172 78" fill="none" ${st(2)}/><circle cx="141" cy="92" r="7" fill="${INK}"/><circle cx="163" cy="92" r="7" fill="${INK}"/></g>
 ${[[150,30,7],[160,18,9],[174,8,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${st(2)}/>`).join('')}
 <path d="M0 104 H180" stroke="${INK}" stroke-width="4"/>${[10,30,50,70,90,110,130,150,170].map(x=>`<rect x="${x-4}" y="102" width="8" height="8" fill="#a86b3c"/>`).join('')}`,'0 0 180 125');
+const ART13=svg(`<rect width="180" height="125" fill="#f8dfcd"/><path d="M0 102Q42 86 92 103T180 101V125H0Z" fill="#b6d1a0"/><circle cx="140" cy="29" r="15" fill="#ffd58c"/><g class="bob" style="transform-origin:90px 66px"><path d="M48 62h83v48H48Z" fill="#fff0c4" ${st(3.5)}/><path d="M39 67 90 23l51 44Z" fill="#db9abc" ${st(4)}/><rect x="82" y="77" width="18" height="33" rx="5" fill="#a6cbb5" ${st(3)}/><circle cx="65" cy="79" r="8" fill="#b8dfeb" ${st(2)}/><circle cx="116" cy="79" r="8" fill="#b8dfeb" ${st(2)}/></g><path d="M22 102v-15m0 8-7-7m7 4 8-6m123 17v-15m0 8-7-7m7 4 8-6" fill="none" stroke="#62906d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="85" r="5" fill="#df91b5"/><circle cx="152" cy="86" r="5" fill="#df91b5"/>`,'0 0 180 125');
 const PLAY=svg(`<polygon points="22,12 88,50 22,88" fill="${INK}"/>`);
 const T={
   tr:{title:"İpek'in Oyunları",arch:'Arşiv',archSub:'Eski oyunlar burada duruyor, istersen yine oynayabilirsin.',hello:'Merhaba İpek! Hangi oyunu oynamak istersin? Bir karta dokun, oyun açılsın.',play:'Oyna',nw:'Yeni!',
@@ -202,7 +203,8 @@ const T={
       {href:'veteriner/',name:"İpek'in Hayvan Hastanesi",desc:'Hasta hayvanlara stetoskop, sünger, yara bandı, şurup ve mama ile bak, en sevdiği yemeği bul.',tags:['Hayvanlar','Doktorculuk','Okuma gerekmez'],arch:true},
       {href:'direksiyon/',name:'İpek Direksiyonda',desc:'Arabanı seç; denize, çiftliğe, ormana ya da oyun parkına sür. Yıldız topla, trafik ışığında dur, yoldaki hayvanlara korna çal.',tags:['Araba sürme','Renkler','Trafik ışığı','Okuma gerekmez']},
       {href:'agac/',name:"İpek'in Yılbaşı Ağacı",desc:'Sesi dinle, istenen süsü bul ve ağaca as: renkler, şekiller, sayma, büyük-küçük ve sıradaki renk. Sonunda yıldızı tak, ışıklar yansın!',tags:['Renkler','Şekiller','Sayılar','Büyük-küçük','Okuma gerekmez']},
-      {href:'sayi-treni/',name:"İpek'in Sayı Treni",desc:'1’den 20’ye sayıları gör, dinle ve düşünerek öğren: her durak yeni bir sayı açar. Nokta kartları, davul sayma, bir fazlası-bir eksiği, toplama, yıldızlar ve rozetler.',tags:['Sayılar 1-20','Sayma','Toplama','Rakam yazma','Okuma gerekmez'],isNew:true}
+      {href:'sayi-treni/',name:"İpek'in Sayı Treni",desc:'1’den 20’ye sayıları gör, dinle ve düşünerek öğren: her durak yeni bir sayı açar. Nokta kartları, davul sayma, bir fazlası-bir eksiği, toplama, yıldızlar ve rozetler.',tags:['Sayılar 1-20','Sayma','Toplama','Rakam yazma','Okuma gerekmez'],isNew:true},
+      {href:'evcilik/',name:"İpek’in Minik Evi",desc:'Kediyi besle, kurabiye pişir, bahçedeki çiçekleri sula. Evin üç odası dokunuşlarınla canlansın.',tags:['Evcilik','Animasyon','Serbest oyun'],isNew:true}
     ]},
   en:{title:"Ipek's Games",arch:'Archive',archSub:'Older games live here. You can still play them.',hello:'Hi Ipek! Which game do you want to play? Tap a card to start.',play:'Play',nw:'New!',
     foot:'The “Games” button inside each game brings you back here. Progress is saved separately on each device.',
@@ -218,10 +220,11 @@ const T={
       {href:'veteriner/',name:"Ipek's Animal Hospital",desc:'Care for sick animals with a stethoscope, sponge, bandage, medicine and their favourite food until they all feel better.',tags:['Animals','Pretend doctor','No reading needed'],arch:true},
       {href:'direksiyon/',name:'Ipek at the Wheel',desc:'Pick a car and drive to the beach, the farm, the forest or the playground. Collect stars, stop at the traffic light and honk at the animals on the road.',tags:['Driving','Colours','Traffic light','No reading needed']},
       {href:'agac/',name:"Ipek's New Year Tree",desc:'Listen, find the ornament and hang it on the tree: colours, shapes, counting, big and small, and what comes next. Then put the star on top and the lights come on!',tags:['Colours','Shapes','Numbers','Big & small','No reading needed']},
-      {href:'sayi-treni/',name:"Ipek's Number Train",desc:'Learn the numbers 1 to 20 by seeing, listening and thinking: every station opens a new number. Dot cards, drum counting, one more and one less, adding, stars and badges.',tags:['Numbers 1-20','Counting','Adding','Tracing','No reading needed'],isNew:true}
+      {href:'sayi-treni/',name:"Ipek's Number Train",desc:'Learn the numbers 1 to 20 by seeing, listening and thinking: every station opens a new number. Dot cards, drum counting, one more and one less, adding, stars and badges.',tags:['Numbers 1-20','Counting','Adding','Tracing','No reading needed'],isNew:true},
+      {href:'evcilik/',name:"Ipek’s Little House",desc:'Feed the cat, bake cookies and water the flowers. Bring the house and garden to life with a tap.',tags:['Pretend play','Animation','Free play'],isNew:true}
     ]}
 };
-const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12];
+const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13];
 let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
@@ -232,8 +235,8 @@ function render(){
   document.getElementById('title').textContent=l.title;
   document.getElementById('hello').textContent=l.hello;
   document.getElementById('foot').textContent=l.foot;
-  const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
-  document.getElementById('games').innerHTML=l.games.map((g,i)=>g.arch?'':card(g,i)).join('');
+  const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${g.href==='evcilik/'&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
+  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch).sort((a,b)=>Number(b.g.href==='evcilik/')-Number(a.g.href==='evcilik/')).map(({g,i})=>card(g,i)).join('');
   document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch?card(g,i):'').join('');
   document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch).length+')';
   document.getElementById('archS').textContent=l.archSub;
