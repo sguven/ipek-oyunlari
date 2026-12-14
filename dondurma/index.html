@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İpek’in Dondurmacısı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Baloo;src:url(baloo.ttf)}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#95e6ff;color:#713b4b;font:clamp(18px,3.6vh,38px)/1 Baloo,sans-serif}
+main{height:100vh;height:100dvh;overflow:hidden;position:relative;background:linear-gradient(#73d7ff,#d6faff 51%,#48d4de 51%,#87ece3 68%,#fff3be 68%);container-type:size}
+button,a{cursor:pointer;touch-action:manipulation;color:inherit;border:none;padding:0;background:none;font:inherit;text-decoration:none}
+svg{display:block;width:100%;height:100%;overflow:visible}
+#sky,.awning,header,.counter,#choices,.scene{position:absolute;width:100%}
+#sky{height:70%}
+.awning{display:flex;top:-2%;height:16%;filter:drop-shadow(0 5px 0 #8b445229)}
+.awning i{flex:1;background:linear-gradient(#fff4df,#fffdf4);border-radius:0 0 48% 48%;box-shadow:inset 0 -1vh #edcda958}
+.awning i:nth-child(odd){background:linear-gradient(#f94471,#ff8397);box-shadow:inset 0 -1vh #b532563d}
+header{top:2%;display:flex;align-items:center;justify-content:space-between;padding:0 3%}
+.round,h1,#score,#again{background:#fff9e8;box-shadow:0 .6vh #e8ae74,0 1vh 1vh #70384938;border-radius:60px;border:solid .45vh white;display:flex;align-items:center;justify-content:center}
+.round{width:clamp(44px,8cqh,84px);aspect-ratio:1;padding:1.5cqh}
+h1{font-size:min(5.6cqh,5.2cqw);margin:0;padding:.35em .8em .28em;color:#cf3767;letter-spacing:-.03em}
+#score{position:absolute;top:17%;left:50%;transform:translateX(-50%);padding:.6vh 1.3vh;gap:.5vh}
+#score svg{width:min(4.2cqh,7cqw)}
+.scene{width:min(112cqh,98%);left:50%;transform:translateX(-50%);height:70%}
+#friend{position:absolute;bottom:-4%;left:4%;width:39%;height:auto;transform-origin:50% 95%;animation:breathe 3s infinite ease-in-out}
+#ask{position:absolute;width:21%;aspect-ratio:1;top:39%;left:39%;border-radius:45%;background:white;box-shadow:0 .8vh #cee9f4,0 1vh 2vh #1671953b;padding:1.1%}
+#ask:before{content:'';position:absolute;left:-6%;bottom:17%;width:25%;height:25%;background:white;clip-path:polygon(0 97%,95% 0,94% 85%)}
+#repeat{position:absolute;right:-5%;bottom:-5%;background:#6350bc;color:white;width:32%;border-radius:50%;padding:6%;border:3px solid white}
+#stand{position:absolute;z-index:1;bottom:-4%;left:65%;width:22%;aspect-ratio:1;transition:transform .75s ease-in-out}
+#stack{position:absolute;inset:0}
+#stack svg{position:absolute;left:0;width:100%;height:auto;animation:pop .35s both}
+.counter{top:69%;bottom:0;background:repeating-linear-gradient(#ffc78b,#ffdaa3 12%,#ed985c 12.5%,#ffba7e 14%);border-top:1vh solid #fff1cc;box-shadow:0 -5px #bc7243}
+#choices{display:flex;justify-content:center;align-items:center;gap:min(3vw,5vh);bottom:2%;height:26%}
+.choice{position:relative;width:min(28vw,29cqh);height:84%;border-radius:23%;background:linear-gradient(#fff,#fff5e2);box-shadow:0 1vh #d38651,0 1.5vh 1.2vh #9c512f5c;transition:transform .2s}
+.choice svg{position:absolute;height:90%;top:-9%;left:0;filter:drop-shadow(0 4px 0 #75345118)}
+.choice span{position:absolute;bottom:3%;left:0;width:100%;font-size:min(4cqh,5.6vw)}
+button:active,a:active{scale:.94}
+#again{white-space:nowrap;position:absolute;bottom:9%;left:50%;transform:translateX(-50%);padding:.6em 1.3em;background:#b22960;color:white}
+[hidden]{display:none!important}
+.hint svg{animation:hop .75s infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.cloud{animation:drift 18s infinite alternate ease-in-out}
+.won #friend{animation:hop .6s infinite}
+.won #stand{transform:translateX(-180%) rotate(-12deg)}
+.won #ask{visibility:hidden}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes drift{to{transform:translateX(70px)}}
+@keyframes pop{0%{transform:translateY(-55%) scale(.2)}75%{transform:scale(1.1)}}
+@keyframes hop{50%{transform:translateY(-1.8vh) rotate(3deg)}}
+@keyframes breathe{50%{transform:scale(1.01,.975) rotate(-2deg)}}
+@media(max-aspect-ratio:1/1){
+.scene{height:70%}#friend{width:53%;left:0}#stand{width:31%;left:62%}#ask{width:30%;left:30%;top:auto;bottom:75vw}
+.won #stand{transform:translateX(-110%) rotate(-10deg)}
+.choice{height:min(39vw,21vh)}#score{top:16%}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:1/1){#ask{bottom:auto;top:39%;left:43%;width:21%}#friend{width:44%}#stand{width:23%;left:69%}}
+@media(max-aspect-ratio:4/5){#ask{bottom:auto;top:38%;width:min(35vw,17vh);left:36%}#stand{width:min(31vw,22vh);left:63%}#friend{width:min(55vw,41vh)}}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:4/5){#friend{width:47%}#ask{left:43%;width:21%}#stand{left:68%;width:28%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.hint{outline:5px solid #7354c8}}
+</style>
+<main>
+<svg id="sky" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice">
+<defs>
+<pattern id="waffle" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0L22 22M0 22L22 0" stroke="#cc742e" stroke-width="4"/><path d="M0 3L22 25M0 25L22 3" stroke="#ffda8d" stroke-width="2"/></pattern>
+<g id="cloud" fill="white"><rect width="180" height="36" rx="18"/><circle cx="64" r="39"/><circle cx="113" r="30"/></g>
+<g id="palm"><path d="M0 0Q50 -170 -50 -280" fill="none" stroke="#bf7854" stroke-width="35"/><g fill="#39b989" stroke="#249d79" stroke-width="5"><path d="M-50 -280Q-8 -400 135 -299Q19 -320 -50 -280M-50 -280Q88 -310 83 -155Q44 -224 -50 -280M-50 -280Q-150 -442 -217 -271Q-135 -329 -50 -280M-50 -280Q-182 -295 -135 -139Q-114 -220 -50 -280"/></g></g>
+</defs>
+<g class="cloud"><use href="#cloud" x="74" y="197"/><use href="#cloud" x="899" y="225"/><use href="#cloud" x="542" y="290"/></g>
+<path d="M0 375Q160 196 335 375M799 375Q1020 244 1200 353V375" fill="#64cfb4"/>
+<path d="M0 379H1200M20 413h110m40 20h58m250-31h88m340 39h80m48-42h112" stroke="white" opacity=".75" stroke-width="7" stroke-linecap="round"/>
+<path d="M0 464Q155 426 360 476T850 468T1200 460V510H0" fill="#ffeaaf" stroke="#fff" stroke-width="8"/>
+<use href="#palm" transform="translate(44 490)"/><use href="#palm" transform="translate(1160 490) scale(-.86 .86)"/>
+<g transform="translate(1010 378)"><path d="M-47 0H47L30 18H-27" fill="#ed775e"/><path d="M0 -77V-6H-42ZM6 -56V-6H38Z" fill="#fffdf1"/></g>
+</svg>
+<div class="awning"></div>
+<div class="scene">
+<div id="friend"></div>
+<button id="ask" aria-label="Siparişi dinle"></button>
+<div id="stand">
+<svg viewBox="0 0 160 160"><ellipse cx="80" cy="143" rx="69" ry="10" fill="#aa6e4944"/>
+<path d="M12 8H148L87 139Q80 151 73 139Z" fill="#ffbf60" stroke="#b56230" stroke-width="5"/><path d="M12 8H148L80 148Z" fill="url(#waffle)"/>
+<rect x="7" y="3" width="146" height="20" rx="9" fill="#ffce76" stroke="#cf7d37" stroke-width="4"/>
+<path d="M34 80Q80 89 126 80L120 136Q80 148 40 136Z" fill="#23bfb8" stroke="#167b90" stroke-width="5"/>
+<path d="M40 88Q80 95 120 88" fill="none" stroke="#8dfff0" stroke-width="6"/>
+<path d="M80 129Q46 106 70 100Q78 99 80 107Q88 92 99 105Q104 114 80 129" fill="#fffbe1"/></svg>
+<div id="stack"></div></div></div>
+<div class="counter"></div>
+<header><a class="round" href="../" aria-label="Oyunlar"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M1 14L14 2Q16 0 18 2L31 14Q33 17 28 17V28Q28 31 25 31H20V21H12V31H7Q4 31 4 28V17Q-1 17 1 14"/></svg></a><h1>İpek’in Dondurmacısı</h1><button class="round" id="sound"></button></header>
+<div id="score"></div>
+<div id="choices"></div>
+<button hidden id="again">↻ Tekrar oyna</button>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const svg=(body,box='0 0 160 130')=>`<svg viewBox="${box}" aria-hidden="true">${body}</svg>`
+const oval=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`
+const star=(fill,line)=>`<path d="M50 4Q55 4 65 31L92 34Q101 35 94 44L74 63L79 90Q80 98 70 93L50 82L26 94Q18 97 21 87L25 63L5 43Q-1 35 8 34L36 31Q45 4 50 4" fill="${fill}" stroke="${line}" stroke-width="6"/>`
+const speaker=off=>svg(`<path d="M2 11H9L17 4V28L9 21H2Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><path d="${off?'M22 12L30 21M30 12L22 21':'M22 10Q28 16 22 22M27 5Q36 16 27 27'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,'0 0 32 32')
+function animal(i){
+ const fur=['#fff9ef','#ffb859','#c98c68','#ffe0c7','#fff9ef','#fff9ef'][i]
+ const ink='#773f42',pink='#ff9fa8'
+ const ear=i===1||i===3?
+ '<path d="M26 145L26 43Q27 25 44 35L124 94Z"/><path fill="#ff989f" stroke="none" d="M43 104L42 53L90 89Z"/>':
+ i===2?oval(58,94,49,50,fur)+oval(58,94,31,31,'#90503c'):
+ '<rect x="63" y="5" width="66" height="160" rx="35" transform="rotate(-13 95 85)"/><rect x="80" y="27" width="31" height="102" rx="18" transform="rotate(-13 95 85)" fill="#ffb2bd" stroke="none"/>'
+ const eye=`<g class="eye">${oval(101,177,15,20,'#482536')+oval(105,170,5,6,'white')+oval(96,184,3,3,'#ffc6a1')}</g>`
+ const mirror=s=>s+`<g transform="translate(300) scale(-1 1)">${s}</g>`
+ return svg(`<g fill="${fur}" stroke="${ink}" stroke-width="6" stroke-linejoin="round">
+ ${mirror(ear)}
+ ${oval(150,300,103,93,fur)}
+ <path d="M12 186C12 117 64 78 150 78S288 117 288 186Q300 267 150 268Q0 267 12 186Z"/>
+ ${mirror(oval(69,301,37,26,fur))}
+ </g>
+ ${mirror(eye+oval(63,208,24,13,pink))}
+ ${i===2?oval(150,210,48,37,'#ffddb6'):''}
+ <path d="M132 209Q150 245 168 209Z" fill="#f77486" stroke="${ink}" stroke-width="4"/>
+ <path d="M121 201Q133 220 150 201Q167 220 179 201" fill="${i===2?'#ffddb6':fur}" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+ ${oval(150,194,10,7,ink)}
+ <g transform="translate(219 99) rotate(19)" fill="${i%2?'#39ccc4':'#ff5984'}" stroke="${i%2?'#237087':'#be365e'}" stroke-width="5">
+ <path d="M0 0Q-48 -55 -48 0T0 0Q48 -55 48 0T0 0"/><circle r="16"/>${oval(-5,-6,6,4,'#fff9de')}</g>`,'0 0 300 320')
+}
+const labels=['Çilek','Limon','Çikolata','Kiraz','Yıldız','Kalp']
+const fruits=[
+ '<path fill="#ff3e5f" stroke="#be284b" stroke-width="4" d="M-34 1Q-39 -32 0 -28Q39 -32 34 1Q25 35 0 41Q-25 35 -34 1"/><path fill="#409f46" d="M0 -30Q-17 -47 -34 -39L-18 -26L-35 -12L-8 -16L0 -4L10 -17L34 -11L19 -26L34 -41L6 -34L1 -50Z"/>'+[[-20,0],[19,0],[0,6],[-12,17],[10,20]].map(([x,y])=>oval(x,y,3,5,'#ffef98')).join(''),
+ '<circle r="38" fill="#fffce0" stroke="#f8af10" stroke-width="6"/>'+Array.from({length:8},(_,i)=>`<path transform="rotate(${45*i})" d="M-2 -5L-11 -28Q0 -32 11 -28L2 -5Z" fill="#ffd42c"/>`).join('')+'<path d="M0 -36Q4 -69 40 -52Q24 -30 0 -36" fill="#42ac53"/>',
+ '<rect x="-37" y="-36" width="74" height="74" rx="6" fill="#542732"/>'+[-32,2].map(x=>[-31,3].map(y=>`<g transform="translate(${x} ${y})"><rect width="30" height="30" fill="#904e37" rx="4"/><path d="M4 24V4H24" fill="none" stroke="#c5835e" stroke-width="4"/></g>`).join('')).join(''),
+ '<path d="M0 0Q29 -41 17 -65" stroke="#704332" stroke-width="7" fill="none"/><path d="M20 -54Q49 -77 67 -39Q27 -31 20 -54" fill="#32a966"/>'+oval(0,14,42,39,'#c62c49')+oval(-3,9,39,34,'#ff4156')+oval(-19,-2,10,7,'#fff'),
+ '<g transform="translate(-50 -50)">'+star('#ffdf59','#d98626')+'</g>',
+ '<path fill="#ff88ac" stroke="#c25a47" stroke-width="7" d="M0 49Q-67 2 -43 -29Q-21 -55 0 -25Q23 -55 43 -29Q67 2 0 49Z"/>'
+]
+function item(i,plain=false){
+ const [base,shade,light]=[['#ff96ba','#eb527f','#ffd7db'],['#ffdf57','#f3a628','#fff6ad'],['#ac6351','#693240','#e29a77']][i]||[]
+ const icon=`<g transform="translate(80 65) rotate(${i===2?16:-9}) scale(${i<3?.81:1})">${fruits[i]}</g>`
+ if(i>2)return svg(icon)
+ return svg(`<path d="M14 84C12 -17 148 -17 146 84Q169 122 130 119Q106 133 83 119Q53 133 33 118Q-5 124 14 84" fill="${shade}"/>
+ <path d="M16 80C21 -12 140 -12 144 80Q154 113 124 102Q101 121 80 105Q50 121 36 102Q6 111 16 80" fill="${base}"/>
+ <path d="M31 62Q40 26 82 22" stroke="${light}" stroke-width="11" fill="none" stroke-linecap="round"/>
+ ${oval(119,77,7,5,shade)+oval(50,90,5,4,shade)+oval(112,41,5,4,light)}${plain?'':icon}`)
+}
+// IDs refer to the recorded lines in audio/manifest.json, in dialogue order.
+const clips=["e499eb5e03a3", "29595a1383ae", "b257674a40c7", "f55776487262", "e77d4c5c4a22", "30da1fbebd62", "871d60949d44", "983e1ee83f3e", "20675b131798", "deb6dc8a9add", "fa9a99231906", "1a7c85783da9", "c5394713e26e", "373b7871d6cd", "69ed1ba9f80d", "c8f68e6c44b6", "df91c301bcbc", "7f0ee4e4c6ed", "439dbb60650b", "e3f7a41c5ca4", "05ae99069d97", "47e72a376fe3"]
+const voice=new Audio()
+let muted=false,ctx
+function say(n){
+ voice.pause()
+ if(muted)return
+ voice.src='audio/kadin/'+clips[n]+'.mp3'
+ voice.play().catch(()=>{})
+}
+function chime(notes){
+ if(muted||!window.AudioContext)return
+ ctx??=new AudioContext()
+ ctx.resume()
+ notes.forEach((hz,i)=>{
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.115
+  o.frequency.value=hz
+  g.gain.setValueAtTime(.001,t)
+  g.gain.linearRampToValueAtTime(.075,t+.015)
+  g.gain.exponentialRampToValueAtTime(.001,t+.4)
+  o.connect(g).connect(ctx.destination)
+  o.start(t)
+  o.stop(t+.42)
+ })
+}
+const main=document.querySelector('main')
+const orders=[[0,3],[1,5],[2,0,4],[1,2,3],[0,2,1,5],[null,null,null,null]]
+let round=0,step=0,busy=false,line=0
+function volume(){
+ $('sound').innerHTML=speaker(muted)
+ $('sound').ariaLabel=muted?'Sesi aç':'Sesi kapat'
+}
+$('sound').onclick=()=>{
+ muted=!muted
+ volume()
+ say(line)
+}
+$('ask').onclick=()=>{muted=false;volume();say(line)}
+function score(n){
+ $('score').innerHTML=Array.from({length:5},(_,i)=>svg(i<n?star('#ffcf30','#ea852b'):star('#f0dece','#d5ad90'),'0 0 100 100')).join('')
+ $('score').ariaLabel=n+' yıldız'
+}
+function start(){
+ step=0
+ busy=false
+ main.classList.remove('won')
+ $('friend').innerHTML=animal(round)
+ $('stack').replaceChildren()
+ $('again').hidden=true
+ $('ask').hidden=false
+ score(round)
+ promptOrder()
+}
+function promptOrder(){
+ const order=orders[round],i=order[step],last=step===order.length-1
+ line=round===5?(last?20:step?19:18):last?i+4:step?4+i:round===0?0:1+i
+ $('ask').innerHTML=(i===null?svg('<text x="80" y="108" font-size="132" fill="#e5427d" text-anchor="middle">?</text>'):item(i))+'<span id="repeat">'+speaker(false)+'</span>'
+ $('choices').innerHTML=[0,1,2].map(j=>{
+  const k=last?j+3:j
+  return `<button class="choice" data-id="${k}">${item(k)}<span>${labels[k]}</span></button>`
+ }).join('')
+ say(line)
+ if(!round&&!step)$("choices").firstElementChild.classList.add("hint")
+}
+function celebrate(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ for(let i=0;i<42;i++){
+  const bit=document.createElement('i')
+  bit.style.cssText='position:absolute;pointer-events:none;top:-5%;width:1.5vh;height:2.6vh;border-radius:4px;left:'+Math.random()*100+'%;background:'+['#ff658d','#ffbd20','#6d57de','#2acbb7'][i%4]
+  main.append(bit)
+  bit.animate([{transform:'none'},{transform:'translate(7vw,110vh) rotate(580deg)'}],{duration:1400+Math.random()*1400,delay:Math.random()*500}).onfinish=()=>bit.remove()
+ }
+}
+$('choices').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b||busy)return
+ const i=Number(b.dataset.id),target=orders[round][step]
+ if(target!==null&&i!==target){
+  $('choices').children[target%3].classList.add('hint')
+  say(Math.min(13,10+target))
+  return
+ }
+ busy=true
+ const top=i>=3
+ $('stack').insertAdjacentHTML('beforeend',item(i,true))
+ const layer=$('stack').lastElementChild
+ layer.style.bottom=(84+step*41)+'%'
+ if(top){layer.style.width='59%';layer.style.left='20.5%'}
+ step++
+ chime(top?[523,659,784,1047]:[440+step*80,660+step*80])
+ if(!top){
+  setTimeout(()=>{busy=false;promptOrder()},370)
+  return
+ }
+ $('choices').replaceChildren()
+ $('ask').hidden=true
+ score(Math.min(round+1,5))
+ celebrate()
+ line=round===5?21:14+round%4
+ say(line)
+ if(round===5){
+  $('again').hidden=false
+  return
+ }
+ setTimeout(()=>main.classList.add('won'),620)
+ setTimeout(()=>{round++;start()},4750)
+}
+$('again').onclick=()=>{
+ round=0
+ for(let r=1;r<5;r++)orders[r]=orders[r].map(k=>(k+1)%3+(k>=3?3:0))
+ start()
+ say(line)
+}
+volume()
+start()
+</script>
+</html>

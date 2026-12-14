@@ -2,7 +2,7 @@
 
 Educational web games for Ipek, learning in Turkish and English.
 Every game works on phones, tablets and desktops, uses touch controls and opens in English by default and can be switched to Turkish (TR) with the
-EN/TR toggle (Letter Islands is Turkish only; Little House follows the Turkish menu link).
+EN/TR toggle (Letter Islands and Ice Cream Shop are Turkish only; Little House follows the Turkish menu link).
 
 **Play:** https://sguven.github.io/ipek-games/
 
@@ -24,6 +24,7 @@ EN/TR toggle (Letter Islands is Turkish only; Little House follows the Turkish m
 | `agac/` | Ipek's New Year Tree | Decorating a pine tree for a 4-year-old: a voice asks for an ornament by colour, shape, number, size or what comes next in a row; a wrong tap is never punished, no reading needed |
 | `sayi-treni/` | Ipek's Number Train | Numbers 1 to 20 for a 4-year-old on a map of 20 stations (a finished station opens the next number). Each number is taught three ways: seeing (meet the number in ten-frame wagons, write it with a finger, match it to a dot card), hearing (count by touch, count drum beats, find the number you hear) and thinking (more or fewer, one more / one less, adding two wagons, the missing number). Stars, points, badges and saved progress; one calm recorded Turkish voice that never talks over itself; no reading needed |
 | `evcilik/` | Ipek’s Little House | Open-ended pretend play in the living room, kitchen and garden; nine animated activities, optional spoken hints and sound effects |
+| `dondurma/` | Ipek’s Ice Cream Shop | Five illustrated orders and a free-play sundae, with recorded Turkish prompts, touch controls and animated hints |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
@@ -56,6 +57,7 @@ node direksiyon-test.js   # Ipek at the Wheel
 node agac-test.js         # New Year Tree
 node sayi-test.js         # Number Train
 node evcilik-test.js      # Little House
+node dondurma-test.js    # Ice Cream Shop
 ```
 
 Screenshots from a run are written to `tests/out/` (git-ignored).

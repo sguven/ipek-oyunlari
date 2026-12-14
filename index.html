@@ -204,7 +204,8 @@ const T={
       {href:'direksiyon/',name:'İpek Direksiyonda',desc:'Arabanı seç; denize, çiftliğe, ormana ya da oyun parkına sür. Yıldız topla, trafik ışığında dur, yoldaki hayvanlara korna çal.',tags:['Araba sürme','Renkler','Trafik ışığı','Okuma gerekmez']},
       {href:'agac/',name:"İpek'in Yılbaşı Ağacı",desc:'Sesi dinle, istenen süsü bul ve ağaca as: renkler, şekiller, sayma, büyük-küçük ve sıradaki renk. Sonunda yıldızı tak, ışıklar yansın!',tags:['Renkler','Şekiller','Sayılar','Büyük-küçük','Okuma gerekmez']},
       {href:'sayi-treni/',name:"İpek'in Sayı Treni",desc:'1’den 20’ye sayıları gör, dinle ve düşünerek öğren: her durak yeni bir sayı açar. Nokta kartları, davul sayma, bir fazlası-bir eksiği, toplama, yıldızlar ve rozetler.',tags:['Sayılar 1-20','Sayma','Toplama','Rakam yazma','Okuma gerekmez'],isNew:true},
-      {href:'evcilik/',name:"İpek’in Minik Evi",desc:'Kediyi besle, kurabiye pişir, bahçedeki çiçekleri sula. Evin üç odası dokunuşlarınla canlansın.',tags:['Evcilik','Animasyon','Serbest oyun'],isNew:true}
+      {href:'evcilik/',name:"İpek’in Minik Evi",desc:'Kediyi besle, kurabiye pişir, bahçedeki çiçekleri sula. Evin üç odası dokunuşlarınla canlansın.',tags:['Evcilik','Animasyon','Serbest oyun']},
+      {href:'dondurma/',name:'İpek’in Dondurmacısı',desc:'Siparişi dinle, dondurma toplarını üst üste diz ve kendi dondurmanı süsle!',tags:['Renkler', 'Evcilik', 'Türkçe'],isNew:true}
     ]},
   en:{title:"Ipek's Games",arch:'Archive',archSub:'Older games live here. You can still play them.',hello:'Hi Ipek! Which game do you want to play? Tap a card to start.',play:'Play',nw:'New!',
     foot:'The “Games” button inside each game brings you back here. Progress is saved separately on each device.',
@@ -221,10 +222,11 @@ const T={
       {href:'direksiyon/',name:'Ipek at the Wheel',desc:'Pick a car and drive to the beach, the farm, the forest or the playground. Collect stars, stop at the traffic light and honk at the animals on the road.',tags:['Driving','Colours','Traffic light','No reading needed']},
       {href:'agac/',name:"Ipek's New Year Tree",desc:'Listen, find the ornament and hang it on the tree: colours, shapes, counting, big and small, and what comes next. Then put the star on top and the lights come on!',tags:['Colours','Shapes','Numbers','Big & small','No reading needed']},
       {href:'sayi-treni/',name:"Ipek's Number Train",desc:'Learn the numbers 1 to 20 by seeing, listening and thinking: every station opens a new number. Dot cards, drum counting, one more and one less, adding, stars and badges.',tags:['Numbers 1-20','Counting','Adding','Tracing','No reading needed'],isNew:true},
-      {href:'evcilik/',name:"Ipek’s Little House",desc:'Feed the cat, bake cookies and water the flowers. Bring the house and garden to life with a tap.',tags:['Pretend play','Animation','Free play'],isNew:true}
+      {href:'evcilik/',name:"Ipek’s Little House",desc:'Feed the cat, bake cookies and water the flowers. Bring the house and garden to life with a tap.',tags:['Pretend play','Animation','Free play']},
+      {href:'dondurma/',name:'Ipek’s Ice Cream Shop',desc:'Listen to each order, stack the scoops and decorate your own ice cream!',tags:['Colors', 'Pretend play', 'Turkish audio'],isNew:true}
     ]}
 };
-const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13];
+const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">'];
 let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
@@ -236,7 +238,7 @@ function render(){
   document.getElementById('hello').textContent=l.hello;
   document.getElementById('foot').textContent=l.foot;
   const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${g.href==='evcilik/'&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
-  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch).sort((a,b)=>Number(b.g.href==='evcilik/')-Number(a.g.href==='evcilik/')).map(({g,i})=>card(g,i)).join('');
+  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch).sort((a,b)=>Number(b.g.href==='dondurma/')-Number(a.g.href==='dondurma/')).map(({g,i})=>card(g,i)).join('');
   document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch?card(g,i):'').join('');
   document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch).length+')';
   document.getElementById('archS').textContent=l.archSub;
