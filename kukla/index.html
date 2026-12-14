@@ -20,7 +20,7 @@ p{margin:12px 0 16px}
 @media(max-width:520px){button,a{padding:10px 9px;font-size:15px}}
 </style>
 <main>
-<header><a href="../" id="home">⌂</a><h1></h1><button id="lang"></button></header>
+<header><a href="../" id="home">⌂</a><h1></h1><button id="sound">🔊</button><button id="lang"></button></header>
 <svg viewBox="0 0 640 470" id="stage" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#25194d"/><stop offset="1" stop-color="#8356a3"/></linearGradient>
@@ -66,7 +66,52 @@ let tr=new URLSearchParams(location.search).get('lang')==='tr'
 let pose=[320,278,-120,-65,120,-65], mode='', frames=[], start
 const grips=new Map()
 const choose=(a,b)=>tr?a:b
+let audio, output, soundOn=true, beat=-1, events=[], cursor=0
+function unlock(){
+ const Context=window.AudioContext||window.webkitAudioContext
+ if(!Context||!soundOn)return
+ if(!audio){
+  audio=new Context()
+  output=audio.createGain()
+  output.connect(audio.destination)
+ }
+ if(audio.state!=='running')audio.resume().catch(()=>{})
+}
+document.addEventListener('pointerdown',unlock)
+document.addEventListener('click',unlock,true)
+function note(hz,duration=.32){
+ if(!soundOn||!audio||document.hidden)return
+ const osc=audio.createOscillator(), gain=audio.createGain(), now=audio.currentTime
+ osc.frequency.value=hz
+ osc.type='triangle'
+ gain.gain.setValueAtTime(0,now)
+ gain.gain.linearRampToValueAtTime(.105,now+.012)
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration)
+ osc.connect(gain).connect(output)
+ osc.start(now)
+ osc.stop(now+duration)
+}
+$('sound').onclick=()=>{
+ soundOn=!soundOn
+ unlock()
+ if(output)output.gain.setTargetAtTime(soundOn?1:0,audio.currentTime,.008)
+ note(660)
+ labels()
+}
+const tune=[523,659,784,659,880,784,659,587,494,587,784,587,659,587,523,392]
+function movement(grip){
+ const i=grip.i, y=pose[i+1], now=performance.now()
+ if(now-grip.last<120||Math.abs(y-grip.yNote)<14)return
+ grip.last=now
+ grip.yNote=y
+ const scale=[392,440,523,587,659,784,880]
+ const hz=i?scale[limit(Math.round((87-y)/37),0,6)]:y<240?330:262
+ note(hz)
+ if(mode==='record')events.push([now-start,hz])
+}
 function labels(){
+ $('sound').textContent=soundOn?'🔊':'🔇'
+ $('sound').ariaLabel=soundOn?choose('Sesi kapat','Mute'):choose('Sesi aç','Unmute')
  document.documentElement.lang=choose('tr','en')
  document.title=document.querySelector('h1').textContent=choose('Kukla Sahnesi','Puppet Theatre')
  $('home').ariaLabel=choose('Oyunlar','Games')
@@ -108,7 +153,8 @@ stage.onpointerdown=e=>{
  if(!part||mode==='play')return
  if(mode==='dance')switchMode('')
  const i=Number(part.dataset.part)||0,p=point(e)
- grips.set(e.pointerId,{i,x:p.x-pose[i],y:p.y-pose[i+1]})
+ grips.set(e.pointerId,{i,last:-Infinity,yNote:Infinity,x:p.x-pose[i],y:p.y-pose[i+1]})
+ movement(grips.get(e.pointerId))
  stage.setPointerCapture(e.pointerId)
 }
 stage.onlostpointercapture=e=>grips.delete(e.pointerId)
@@ -118,6 +164,7 @@ stage.onpointermove=e=>{
  const p=point(e),i=g.i
  pose[i]=limit(p.x-g.x,i?(i===2?-145:60):235,i?(i===2?-60:145):405)
  pose[i+1]=limit(p.y-g.y,i?-135:205,i?87:278)
+ movement(g)
  draw()
 }
 let animation
@@ -127,7 +174,10 @@ function switchMode(next){
  if(mode==='record')frames.push([Math.min(20000,performance.now()-start),pose.slice()])
  mode=next
  start=performance.now()
- if(mode==='record')frames=[]
+ beat=-1
+ cursor=0
+ if(mode==='record'){frames=[];events=[];note(784)}
+ if(mode==='play')note(523)
  labels()
  if(mode)tick()
 }
@@ -137,9 +187,16 @@ function tick(){
   frames.push([t,pose.slice()])
   if(t>=20000)return switchMode('')
  }else if(mode==='play'){
+  while(cursor<events.length&&events[cursor][0]<=t)note(events[cursor++][1])
   pose=(frames.find(f=>f[0]>=t)||frames.at(-1))[1].slice()
   if(t>=frames.at(-1)[0]){draw();return switchMode('')}
  }else{
+  const step=Math.floor(t/(Math.PI*55))
+  if(step!==beat){
+   beat=step
+   note(tune[beat%16],.36)
+   if(beat%2===0)note([131,196,175,196,147,196,131,196][beat/2%8],.45)
+  }
   const wave=Math.sin(t/220)
   pose=[320+64*wave,278-55*wave*wave,-117,-50+80*wave,117,-50-80*wave]
  }
