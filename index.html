@@ -240,7 +240,7 @@ function render(){
   document.getElementById('hello').textContent=l.hello;
   document.getElementById('foot').textContent=l.foot;
   const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${['evcilik/','kukla/'].includes(g.href)&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
-  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch).sort((a,b)=>Number(b.g.href==='dondurma/')-Number(a.g.href==='dondurma/')).map(({g,i})=>card(g,i)).join('');
+  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch).sort((a,b)=>Number(b.g.href==='kukla/')-Number(a.g.href==='kukla/')).map(({g,i})=>card(g,i)).join('');
   document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch?card(g,i):'').join('');
   document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch).length+')';
   document.getElementById('archS').textContent=l.archSub;
