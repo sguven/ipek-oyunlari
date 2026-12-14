@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,16 +27,18 @@ main,header{width:min(960px,100%);margin-inline:auto;padding-inline:clamp(12px,3
 .tail,.eyes,.flower,.bounce,.butterfly,.bubble,.wind{transform-box:fill-box;transform-origin:center}.tail{animation:wag 2.2s ease-in-out infinite;transform-origin:15% 80%}.eyes{animation:blink 5.2s ease-in-out infinite}.flower{animation:grow .8s cubic-bezier(.15,1.5,.42,1) both;transform-origin:center bottom}.bounce{animation:pop .65s ease-in-out}.butterfly{animation:bob .75s ease-in-out infinite;transform-origin:center}.wind{animation:chime 1.4s ease-in-out infinite;transform-origin:center top}.bubble{animation:bubble 1.4s linear infinite}.particle{position:absolute;pointer-events:none;font-size:clamp(15px,4vw,31px);animation:float 1.45s ease-out both;z-index:3;color:#9a3670;text-shadow:0 1px white}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="back" href="../" id="back">‹ Games</a><div class="tools"><button class="tool" id="sound" aria-pressed="false" aria-label="Enable sound">♪</button><button class="tool" id="speech" aria-label="Read the hint">🗣</button><button class="tool" id="language" aria-label="Türkçe">TR</button></div></header>
+<header><a class="back" href="../" id="back">‹ Games</a><h1 id="title"></h1><div class="tools"><button class="tool" id="sound" aria-pressed="false" aria-label="Enable sound">♪</button><button class="tool" id="language" aria-label="Türkçe">TR</button></div></header>
 <main>
-<div class="title"><div><small id="eyebrow">Pretend play</small><h1 id="title">Ipek’s Little House</h1></div><span class="patch" aria-hidden="true">✿</span></div>
 <div class="tabs" role="group" aria-label="Rooms" id="tabs"></div>
 <div class="board" id="board"></div>
-<p id="feedback" role="status" aria-live="polite"><b aria-hidden="true">✦</b><span id="message">Pick anything in the room to play.</span></p>
+<p id="feedback" role="status" aria-live="polite"><button id="speech">🔊</button><span id="message">Pick anything in the room to play.</span><span id="score"></span></p>
 <div class="actions" id="actions" role="group" aria-label="Things to do"></div>
 </main>
+<script src="../cesnigir/three.min.js"></script>
+<script src="house.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -50,7 +52,7 @@ tr:{title:'İpek’in Minik Evi',back:'‹ Oyunlar',sub:'Evcilik oyunu',rooms:['
 };
 const icon=['🐱','💡','♫','🥣','🍪','🫖','💧','🦋','🐦'];
 const actions=[[0,1,2],[3,4,5],[6,7,8]],pos=[[26,67],[77,33],[67,66],[38,43],[83,66],[78,35],[33,69],[58,36],[80,47]];
-let lang=new URLSearchParams(location.search).get('lang')==='tr'?'tr':'en', room=0, sound=false, ctx;
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'tr', room=0, sound=true, ctx;
 const state={lamp:false,fed:false,music:false,dough:false,cookies:false,tea:false,flowers:false,butterfly:false,bird:false};
 const pen='#503653',stroke=(w=3)=>`stroke="${pen}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
 const g=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`;
@@ -137,24 +139,80 @@ function btn(i,where){
  b.addEventListener('click',()=>act(i));return b;
 }
 function setMessage(s){$('message').textContent=s;}
+
+const canvas=document.createElement('canvas'), voice=new Audio(), done=new Set()
+const speechLines=["Miyav! Kedinin karnı doydu.", "Lamba ışıl ışıl.", "Lamba söndü.", "Müzik kutusu çalıyor.", "Hamur dönüyor, dönüyor!", "Kurabiyeler hazır! Hadi paylaşalım.", "Çay demlendi.", "Bak, çiçekler açtı!", "Merhaba, minik kelebek!", "Kuş yemeğini buldu.", "Merhaba İpek! Minik kedi acıkmış. Ona mama verir misin?", "Lambaya dokunup ışığı yakalım.", "Biraz müzik dinleyelim mi? Müzik kutusuna dokun.", "Hadi İpek, kurabiye hamurunu karıştıralım.", "Şimdi fırına dokun. Kurabiyeler pişsin!", "Çayın yanına kurabiye çok yakışır. Çay hazırlar mısın?", "Çiçekler susamış. Onları sulayalım mı?", "Rengârenk kelebek nerede? Hadi bulalım!", "Minik kuşa yem verir misin?", "Salondaki üç yıldızı da topladın! Hadi mutfağa gidelim.", "Mutfakta her şey hazır! Şimdi bahçeye çıkalım.", "Bahçe ne güzel oldu! Salona uğrayalım mı?", "Tebrikler İpek! Dokuz yıldızı da topladın! Şimdi istediğin gibi oynayabilirsin.", "Salondaki yıldızları bulalım mı? Salon düğmesine dokun.", "Mutfakta başka neler var? Mutfak düğmesine dokun.", "Hadi bahçeye çıkalım. Bahçe düğmesine dokun."]
+const clipIds=["1c71622329bb", "0e80499340b8", "670c1e2b3867", "9471217b19ec", "632ea6970fea", "22addf535bdb", "12fcc3d0d485", "f7ce101ccb38", "a8d595ee6607", "f41b7f0ba311", "fd67494fb2c5", "da6cee0a2a6f", "7c541ee475e3", "ca1306dd9021", "f9094524dc25", "2c90dbcdd6d0", "d87b0556d0c6", "dbc0c2e6a4a6", "ee333721b08d", "11c3fd2ae59f", "eecec8faf5f5", "2c949f40eaee", "ffabb6aca859", "c899e383d143", "0b16077f6488", "0d4b1720330f"]
+const english=['The kitten is hungry. Can you feed it?', 'Turn on the lamp.', 'Tap the music box.', 'Mix the cookie dough.', 'Bake the cookies.', 'Make some tea.', 'Water the flowers.', 'Find the butterfly.', 'Feed the bird.', 'Three stars! Let’s visit the kitchen.', 'Let’s go to the garden!', 'Let’s visit the living room!', 'Nine stars! Now play wherever you like.', 'Tap the living room.', 'Tap the kitchen.', 'Tap the garden.']
+let house,follow,lastLine,sequence=0
+try{
+ house=makeHouse(canvas,(i,x,y,size)=>{
+  pos[i]=[x,y]
+  const b=document.querySelector('.hot[data-action="'+i+'"]')
+  if(b)Object.assign(b.style,{left:x+'%',top:y+'%',width:size+'px',height:size+'px'})
+ })
+ $('board').classList.add('is3d')
+}catch(error){console.warn('Using illustrated rooms',error)}
+function stopVoice(){
+ sequence++;clearTimeout(follow);voice.pause();voice.onended=null;window.speechSynthesis?.cancel()
+}
+function speak(n,next){
+ stopVoice()
+ lastLine=n
+ const text=lang==='tr'?speechLines[n]:n<10?copy.en.msg[n]:english[n-10]
+ setMessage(text)
+ const current=sequence
+ const after=()=>{if(current===sequence&&next)follow=setTimeout(next,450)}
+ if(!sound){if(next)follow=setTimeout(next,2300);return}
+ if(lang==='tr'){
+  voice.src='audio/kadin/'+clipIds[n]+'.mp3'
+  voice.onended=after
+  voice.play().catch(e=>{if(e.name!=='AbortError')after()})
+ }else if(window.speechSynthesis){
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;u.onend=after;u.onerror=after;speechSynthesis.speak(u)
+ }else if(next)follow=setTimeout(next,2500)
+}
+function guide(){
+ const i=actions[room].find(i=>!done.has(i))
+ if(i!==undefined)return speak(10+i)
+ if(done.size===9)return speak(22)
+ const next=[1,2].map(offset=>(room+offset)%3).find(r=>actions[r].some(id=>!done.has(id)))
+ if(next===(room+1)%3)speak(19+room)
+ else speak(23+next)
+}
+function progress(){
+ $('score').textContent='⭐ '+done.size+'/9'
+ const goal=actions[room].find(i=>!done.has(i))
+ document.querySelectorAll('[data-action]').forEach(b=>{
+  const i=+b.dataset.action
+  b.classList.toggle('done',done.has(i))
+  b.classList.toggle('next',i===goal)
+ })
+ document.querySelectorAll('[data-room]').forEach(b=>{
+  const complete=actions[b.dataset.room].every(i=>done.has(i))
+  b.classList.toggle('done',complete)
+  b.classList.toggle('suggest',goal===undefined&&!complete)
+ })
+}
 function scene(rebuild) {
+
  const board=$('board');
- if(rebuild){board.innerHTML='<div class="scene" id="scene"></div>';actions[room].forEach(i=>board.append(btn(i,'hot')));
+ if(rebuild){if(house){if(!canvas.parentElement)board.append(canvas);board.querySelectorAll('button,.particle').forEach(b=>b.remove());house.show(room)}else board.innerHTML='<div class="scene" id="scene"></div>';actions[room].forEach(i=>board.append(btn(i,'hot')));
  $('actions').replaceChildren(...actions[room].map(i=>btn(i,'panel')));}
- $('scene').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+arts[room]()+'</svg>';
+ progress();if(!house)$('scene').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+arts[room]()+'</svg>';
  for(const b of document.querySelectorAll('[data-action="1"]'))b.setAttribute('aria-pressed',String(state.lamp));
 }
 function ui(){
  const c=copy[lang];
- document.documentElement.lang=lang;document.title=c.title;$('title').textContent=c.title;$('eyebrow').textContent=c.sub;$('back').textContent=c.back;$('language').textContent=lang==='en'?'TR':'EN';
+ document.documentElement.lang=lang;document.title=c.title;$('title').textContent=c.title;$('back').textContent=c.back;$('language').textContent=lang==='en'?'TR':'EN';
  $('language').setAttribute('aria-label',lang==='en'?'Türkçe':'English');$('sound').setAttribute('aria-label',sound?c.on:c.off);
  $('speech').setAttribute('aria-label',c.voice);$('tabs').setAttribute('aria-label',c.roomLabel);$('actions').setAttribute('aria-label',c.actionLabel);
  $('tabs').replaceChildren(...c.rooms.map((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.room=i;b.setAttribute('aria-pressed',String(i===room));b.onclick=()=>move(i,b);return b;}));
- scene(true);setMessage(c.hints[room]);
+ scene(true);volume();guide();
 }
 function move(i,button){
  room=i;window.speechSynthesis?.cancel?.();$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.room===room)));
- scene(true);setMessage(copy[lang].hints[room]);if(button)button.focus({preventScroll:true});
+ scene(true);guide();if(button)button.focus({preventScroll:true});
 }
 function tones(ns){
  if(!sound)return;
@@ -172,13 +230,27 @@ function particles(i){
 function act(i){
  const key=['fed','lamp','music','dough','cookies','tea','flowers','butterfly','bird'][i];state[key]=i===1?!state[key]:true;
  const msg= i===0?0:i===1?(state.lamp?1:2):i+1;
+ const fresh=!done.has(i);done.add(i);house?.play(i);
  scene(false);if(i===0)$('board').querySelector('.pet')?.classList.add('bounce');particles(i);
- setMessage(copy[lang].msg[msg]);tones(i===2?[523,659,784,659,698,784,1047]:i===1?[440,660]:[523,659,784]);
+ if(fresh&&done.size===9&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let j=0;j<27;j++){
+   const star=document.createElement('span')
+   star.textContent='⭐'
+   star.style.cssText='position:absolute;pointer-events:none;top:-40px;font-size:26px;left:'+Math.random()*96+'%'
+   $('board').append(star)
+   star.animate([{transform:'none'},{transform:'translateY(100vh) rotate(440deg)'}],{duration:2600,delay:j*53}).onfinish=()=>star.remove()
+  }
+ }
+ speak(msg,fresh?guide:null);tones(i===2?[523,659,784,659,698,784,1047]:i===1?[440,660]:[523,659,784]);
 }
 $('language').onclick=()=>{window.speechSynthesis?.cancel?.();lang=lang==='en'?'tr':'en';ui();};
-$('sound').onclick=()=>{sound=!sound;const b=$('sound');b.setAttribute('aria-pressed',String(sound));b.setAttribute('aria-label',sound?copy[lang].on:copy[lang].off);b.textContent=sound?'♫':'♪';if(sound)tones([660]);};
-$('speech').onclick=()=>{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
- const vo=new SpeechSynthesisUtterance($('message').textContent);vo.lang=lang==='tr'?'tr-TR':'en-US';vo.rate=.85;window.speechSynthesis.cancel();window.speechSynthesis.speak(vo);};
+
+function volume(){
+ const b=$('sound');b.setAttribute('aria-pressed',String(sound));b.setAttribute('aria-label',sound?copy[lang].on:copy[lang].off);b.textContent=sound?'🔊':'🔇'
+ $('speech').textContent='🔈'
+}
+$('sound').onclick=()=>{sound=!sound;volume();if(sound)guide();else stopVoice()}
+$('speech').onclick=()=>{sound=true;volume();speak(lastLine,lastLine<10?guide:null)}
 ui();
 </script>
 </body>
