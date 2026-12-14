@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puppet Theatre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff3dc;color:#412342;font:bold 17px 'Trebuchet MS',sans-serif;text-align:center}
+main{width:min(96%,840px);margin:auto;padding:12px 0}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+footer{justify-content:center;flex-wrap:wrap}
+h1{font-size:clamp(20px,4vw,34px);margin:0}
+button,a{border:3px solid #412342;border-radius:18px;color:inherit;background:white;font:inherit;text-decoration:none;padding:10px 14px;box-shadow:0 4px #412342;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:active{transform:translateY(3px);box-shadow:none}
+#record{background:#ff958e}#play{background:#77e4cc}#dance{background:#ffcf59}
+svg{display:block;width:100%;max-height:65vh;margin:18px auto 0;touch-action:none;user-select:none}
+[data-part]{cursor:grab}
+p{margin:12px 0 16px}
+@media(max-width:520px){button,a{padding:10px 9px;font-size:15px}}
+</style>
+<main>
+<header><a href="../" id="home">⌂</a><h1></h1><button id="lang"></button></header>
+<svg viewBox="0 0 640 470" id="stage" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#25194d"/><stop offset="1" stop-color="#8356a3"/></linearGradient>
+<linearGradient id="velvet"><stop stop-color="#9b174f"/><stop offset=".5" stop-color="#ff5061"/><stop offset="1" stop-color="#b62050"/></linearGradient>
+<g id="wing" fill="url(#velvet)" stroke="#731b42" stroke-width="4">
+<path d="M4 34Q4 4 34 4H158Q140 171 52 246Q94 312 89 408Q49 433 4 410Z"/>
+<path d="M68 6Q82 138 28 238M23 265Q60 356 45 418" fill="none"/>
+<path d="M4 238L57 226L62 249L4 266Z" fill="#ffc547"/>
+</g>
+<path id="star" fill="#ffdf81" d="M0-12Q2-2 9 0Q2 2 0 12Q-2 2-9 0Q-2-2 0-12"/>
+</defs>
+<rect x="4" y="4" width="632" height="462" rx="30" fill="url(#sky)" stroke="#412342" stroke-width="7"/>
+<path fill="#fff2af" d="M478 63a39 39 0 1 0 37 54Q463 120 478 63"/>
+<g id="stars"></g>
+<path fill="#cb7046" d="M6 391H634V438Q634 463 608 463H32Q6 463 6 438Z"/>
+<path stroke="#ffcd79" stroke-width="8" d="M6 396H634M6 439H634"/>
+<ellipse id="shadow" cy="417" rx="86" ry="11" fill="#582139" opacity=".42"/>
+<g id="bear" stroke="#422436" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path id="strings" stroke="#ffeebc" stroke-width="2" fill="none"/>
+<g fill="#df874b">
+<g id="legs"></g>
+<path id="arms" fill="none" stroke-width="32"/>
+<path id="fur" fill="none" stroke="#df874b" stroke-width="22"/>
+<g data-part="body">
+<rect x="-56" y="-38" width="112" height="115" rx="43" fill="#43c8bb"/>
+<path d="M-53 43H53" stroke="#baffdf" stroke-width="12"/>
+<use href="#star" y="12"/>
+<image href="ayi.svg" x="-84" y="-153" width="168" height="142"/>
+<path fill="#ff5468" d="M0-22L-30-36V-6L0-19L30-6V-36Z"/>
+<circle cy="-21" r="10" fill="#ffcf59"/>
+</g>
+<g id="hands"></g>
+</g></g>
+<use href="#wing"/><use href="#wing" transform="translate(640) scale(-1 1)"/>
+<path fill="url(#velvet)" stroke="#ffcb55" stroke-width="6" d="M16 9H624Q520 96 420 26Q320 101 220 26Q120 96 16 9Z"/>
+</svg>
+<p id="hint" aria-live="polite"></p>
+<footer><button id="dance"></button><button id="record"></button><button id="play"></button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), stage=$('stage')
+let tr=new URLSearchParams(location.search).get('lang')==='tr'
+let pose=[320,278,-120,-65,120,-65], mode='', frames=[], start
+const grips=new Map()
+const choose=(a,b)=>tr?a:b
+function labels(){
+ document.documentElement.lang=choose('tr','en')
+ document.title=document.querySelector('h1').textContent=choose('Kukla Sahnesi','Puppet Theatre')
+ $('home').ariaLabel=choose('Oyunlar','Games')
+ $('lang').textContent=choose('EN','TR')
+ $('dance').textContent=mode==='dance'?'■ '+choose('Dur','Stop'):'♫ '+choose('Dans et','Dance')
+ $('record').textContent=mode==='record'?'■ '+choose('Bitir','Finish'):'● '+choose('Kaydet','Record')
+ $('play').textContent=mode==='play'?'■ '+choose('Dur','Stop'):'▶ '+choose('İzle','Replay')
+ $('play').disabled=!frames.length||mode==='record'
+ $('dance').disabled=mode==='play'
+ $('record').disabled=mode==='play'
+ $('hint').textContent=mode==='play'?choose('Gösteri zamanı!','Showtime!'):mode==='record'?choose('Hareketler kaydediliyor • 20 saniye','Recording moves • 20 seconds'):choose('Ayıcığın ellerini ve gövdesini sürükle!','Drag the bear’s paws and body!')
+}
+$('lang').onclick=()=>{tr=!tr;labels()}
+for(let i=0;i<28;i++) $('stars').innerHTML+='<use href="#star" transform="translate('+(105+i*137%430)+' '+(62+i*83%310)+') scale('+(i%3+1)/3+')"/>'
+for(const s of [-1,1]){
+ $('legs').innerHTML+='<g id="foot'+s+'"><rect x="-17" y="57" width="34" height="66" rx="17"/><ellipse cy="119" rx="29" ry="18"/></g>'
+ $('hands').innerHTML+='<g data-part="'+(s<0?2:4)+'" id="paw'+s+'"><circle r="24"/><circle r="12" fill="#ffca94" stroke="none"/><circle r="35" fill="transparent" stroke="none"/></g>'
+}
+function draw(){
+ const [x,y,l,h,r,k]=pose
+ $('bear').setAttribute('transform','translate('+x+' '+y+')')
+ $('shadow').setAttribute('cx',x)
+ $('strings').setAttribute('d','M0 -140V-500M'+l+' '+h+'V-500M'+r+' '+k+'V-500')
+ let arms=''
+ for(const s of [-1,1]){
+  const a=s<0?l:r,b=s<0?h:k
+  arms+='M'+42*s+' 0Q'+(a+55*s)/2+' '+(b/2+36)+' '+a+' '+b
+  $('paw'+s).setAttribute('transform','translate('+a+' '+b+')')
+  $('foot'+s).setAttribute('transform','translate('+32*s+' 0) rotate('+(-s*(278-y)/3+(x-320)/6)+' 0 60)')
+ }
+ for(const id of ['arms','fur']) $(id).setAttribute('d',arms)
+}
+function point(e){
+ return new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse())
+}
+const limit=(n,a,b)=>Math.max(a,Math.min(b,n))
+stage.onpointerdown=e=>{
+ const part=e.target.closest('[data-part]')
+ if(!part||mode==='play')return
+ if(mode==='dance')switchMode('')
+ const i=Number(part.dataset.part)||0,p=point(e)
+ grips.set(e.pointerId,{i,x:p.x-pose[i],y:p.y-pose[i+1]})
+ stage.setPointerCapture(e.pointerId)
+}
+stage.onlostpointercapture=e=>grips.delete(e.pointerId)
+stage.onpointermove=e=>{
+ const g=grips.get(e.pointerId)
+ if(!g)return
+ const p=point(e),i=g.i
+ pose[i]=limit(p.x-g.x,i?(i===2?-145:60):235,i?(i===2?-60:145):405)
+ pose[i+1]=limit(p.y-g.y,i?-135:205,i?87:278)
+ draw()
+}
+let animation
+function switchMode(next){
+ cancelAnimationFrame(animation)
+ grips.clear()
+ if(mode==='record')frames.push([Math.min(20000,performance.now()-start),pose.slice()])
+ mode=next
+ start=performance.now()
+ if(mode==='record')frames=[]
+ labels()
+ if(mode)tick()
+}
+function tick(){
+ const t=performance.now()-start
+ if(mode==='record'){
+  frames.push([t,pose.slice()])
+  if(t>=20000)return switchMode('')
+ }else if(mode==='play'){
+  pose=(frames.find(f=>f[0]>=t)||frames.at(-1))[1].slice()
+  if(t>=frames.at(-1)[0]){draw();return switchMode('')}
+ }else{
+  const wave=Math.sin(t/220)
+  pose=[320+64*wave,278-55*wave*wave,-117,-50+80*wave,117,-50-80*wave]
+ }
+ draw()
+ animation=requestAnimationFrame(tick)
+}
+for(const name of ['dance','record','play']) $(name).onclick=()=>switchMode(mode===name?'':name)
+labels()
+draw()
+</script>
+</html>
