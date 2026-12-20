@@ -26,6 +26,7 @@ EN/TR toggle (Letter Islands and Ice Cream Shop are Turkish only; Little House s
 | `evcilik/` | Ipek’s Little House | Rotatable 3D play sets with nine animated activities, Turkish voice clips, stars and an illustrated fallback |
 | `kukla/` | Puppet Theatre | Drag the bear, dance and replay a 20-second puppet show |
 | `dondurma/` | Ipek’s Ice Cream Shop | Five illustrated orders and a free-play sundae, with recorded Turkish prompts, touch controls and animated hints |
+| `saklambac/` | Ipek’s Hide & Seek | Tap or hold to count to 5, 7 or 10. Look for Ece, Can and Defne in three illustrated scenes. Replays move every child. The Turkish version reuses Number Train’s voice clips. |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
@@ -59,6 +60,7 @@ node agac-test.js         # New Year Tree
 node sayi-test.js         # Number Train
 node evcilik-test.js      # Little House
 node dondurma-test.js    # Ice Cream Shop
+node --test saklambac-test.js # Hide & Seek rules and assets (Node only)
 ```
 
 Screenshots from a run are written to `tests/out/` (git-ignored).

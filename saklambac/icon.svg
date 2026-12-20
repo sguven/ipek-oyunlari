@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5ddfff"/><stop offset="1" stop-color="#fffabc"/></linearGradient><clipPath id="tile"><rect width="128" height="128" rx="30"/></clipPath></defs>
+<g clip-path="url(#tile)">
+ <rect width="128" height="128" fill="url(#sky)"/>
+ <g transform="rotate(-9 64 64)"><circle cx="66" cy="73" r="45" fill="#72351e"/>
+ <ellipse cx="67" cy="80" rx="43" ry="38" fill="#ffc180"/>
+ <path fill="#783a1d" d="M23 75Q22 38 55 38L103 38Q112 52 109 72L91 55Q86 64 67 62L73 52Q64 64 46 67L50 57Z"/>
+ <path fill="#ff473a" d="M22 57Q20 13 60 12Q96 12 107 45Q58 40 22 57"/><circle cx="58" cy="12" r="5" fill="#d22b31"/>
+ <path fill="#c42433" d="M107 45Q34 43 14 68Q7 74 5 65Q8 46 36 39Q77 30 107 45"/>
+ <path fill="none" stroke="white" stroke-width="4" stroke-linecap="round" d="M37 29Q41 22 51 21"/>
+ <g fill="#512626"><ellipse cx="48" cy="78" rx="7" ry="9"/><ellipse cx="85" cy="78" rx="7" ry="9"/></g>
+ <g fill="white"><circle cx="50" cy="75" r="2.7"/><circle cx="87" cy="75" r="2.7"/></g>
+ <g fill="#f88d62"><ellipse cx="36" cy="89" rx="8" ry="5"/><ellipse cx="96" cy="89" rx="8" ry="5"/></g>
+ <path d="M53 90Q67 95 80 90Q68 114 53 90" fill="#8f2f29"/>
+ </g>
+ <path fill="#208b5d" d="M0 80Q29 78 34 110Q56 98 67 109Q83 94 98 100Q106 72 128 77V128H0Z"/>
+ <path fill="#6ec841" d="M0 97Q13 86 24 106Q33 104 40 117Q59 105 72 113Q88 105 97 114Q109 91 128 94V128H0Z"/>
+ <g fill="#ffe043"><circle cx="22" cy="113" r="5"/><circle cx="110" cy="104" r="6"/></g>
+</g></svg>

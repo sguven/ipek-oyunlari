@@ -22,11 +22,12 @@ async function run() {
     page.on('pageerror', e => errors.push(e.message))
     await new Promise(r=>server.listen(0,'127.0.0.1',r))
     await page.goto(process.env.GAME_BASE || 'http://127.0.0.1:'+server.address().port+'/')
+    const shop = page.locator('#games a').filter({ hasText: /Dondurmacısı|Ice Cream Shop/ })
     for (const lang of ['tr', 'en']) {
       await page.locator('[data-lang="'+lang+'"]').first().tap()
-      assert.equal(await page.locator('#games a').first().getAttribute('href'), 'dondurma/')
+      assert.equal(await shop.getAttribute('href'), 'dondurma/')
     }
-    await page.locator('#games a').first().tap()
+    await shop.tap()
     await page.waitForURL('**/dondurma/')
 
     for (const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[1280,720]]) {
