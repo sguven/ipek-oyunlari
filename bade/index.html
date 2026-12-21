@@ -134,18 +134,34 @@ const toys=new Image();toys.src='toys.webp';
 const tau=Math.PI*2, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
 function smooth(a,b,v){let t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 const curve=(a,b,c,d,t)=>smooth(a,b,t)*smooth(d,c,t);
-const keys=['start','walk','stop','turn','sit','rest','lick','look','sniff','idle','pet','rub','eat','jump','bat'];
-const sizes=[16,28,16,44,32,62,36,70,58,56,42,50,94,40,34];
-let total=0;
 const clips={};
-keys.forEach((name,i)=>{clips[name]={at:total,size:sizes[i]}; total+=sizes[i]});
 const entries=[], cache=new Map();
+// Each pack contains two independent views. The markings on Bade's face are asymmetric.
+function addPack(bytes,layout){
+ const table=new DataView(bytes.buffer), frames=[];
+ const stride=Object.values(layout).reduce((n,[count])=>n+count,0);
+ for(let i=0;i<stride*2;i++){
+  const p=i*16,off=table.getUint32(p,true),len=table.getUint32(p+4,true);
+  if(off<stride*32||off+len>bytes.length||len<16)throw Error('Bad frame '+i);
+  frames.push({data:bytes.subarray(off,off+len),x:table.getInt16(p+8,true),y:table.getInt16(p+10,true),w:table.getUint16(p+12,true),h:table.getUint16(p+14,true)});
+ }
+ let at=entries.length;
+ for(const [key,[size,fps=24]] of Object.entries(layout)){
+  clips[key]={at,size,stride,fps};at+=size;
+ }
+ entries.push(...frames);
+}
+async function loadGestures(){
+ const r=await fetch('gestures.bin');
+ if(!r.ok)throw Error(r.status);
+ addPack(new Uint8Array(await r.arrayBuffer()),{down:[42],nap:[42,12],wash:[94],tail:[29,12],nuzzle:[23,12]});
+}
 const mask=document.createElement('canvas');mask.width=4;mask.height=4;
 const sample=mask.getContext('2d',{willReadFrequently:true});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const embedded='';
-let bytes;
 async function load(){
+ let bytes;
  if(standalone){
    const raw=atob(embedded);bytes=new Uint8Array(raw.length);
    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
@@ -153,17 +169,12 @@ async function load(){
    const r=await fetch('bade.bin');if(!r.ok)throw Error(r.status);
    bytes=new Uint8Array(await r.arrayBuffer());
  }
- const tab=new DataView(bytes.buffer);
- for(let i=0;i<total*2;i++){
-   let p=i*16,off=tab.getUint32(p,true),len=tab.getUint32(p+4,true);
-   if(off+len>bytes.length||len<16)throw Error('Bad frame '+i);
-   entries.push({off,len,x:tab.getInt16(p+8,true),y:tab.getInt16(p+10,true),w:tab.getUint16(p+12,true),h:tab.getUint16(p+14,true)});
- }
+ addPack(bytes,{start:[16],walk:[28],stop:[16],turn:[44],sit:[32],rest:[62],lick:[36],look:[70],sniff:[58],idle:[56],pet:[42],rub:[50],eat:[94],jump:[40],bat:[34]});
  await Promise.all([toys.decode(),...Array.from({length:9},(_,i)=>frame(clips.rest.at+i).ready)]);
 }
 function frame(id){
  if(cache.has(id))return cache.get(id);
- const f=entries[id],img=new Image(),url=URL.createObjectURL(new Blob([bytes.subarray(f.off,f.off+f.len)],{type:'image/webp'}));
+ const f=entries[id],img=new Image(),url=URL.createObjectURL(new Blob([f.data],{type:'image/webp'}));
  img.src=url;
  const obj={img,ok:false};
  obj.ready=img.decode().then(()=>obj.ok=true).finally(()=>URL.revokeObjectURL(url));
@@ -217,7 +228,7 @@ function bell(){note(1710,.32,.045);note(2260,.19,.03,.03);note(3320,.25,.023,.0
 let W=0,H=0,floor=0,normal=1,close=1,topY=0,now=0,last=0,ready=false;
 let dir=1,x=.5,scale=1,cx,catBox,ball=null,holding=null,pressed=null,trace=null;
 let mood='rest',age=0,rate=1,rev=false,job='',pending='',goal=null,route=null,bitmap=null,renderIndex=-1,starTime=-10;
-let still=0,nextIdle=6.2,lastPet=-5,lastHit=-5,auto=false,toastUntil=0;
+let still=0,nextIdle=2.4,lastPet=-5,lastHit=-5,toastUntil=0;
 const fx=[];
 function resize(){
  const d=Math.min(devicePixelRatio||1,2);
@@ -226,40 +237,44 @@ function resize(){
  ctx.setTransform(d,0,0,d,0,0);ctx.imageSmoothingQuality='high';
  topY=$('header').getBoundingClientRect().bottom+12;
  floor=$('nav').getBoundingClientRect().top-Math.max(28,Math.min(66,H*.061));
- normal=Math.max(.15,Math.min((floor-topY)/447,(W-14)/770,1.83));
+ normal=Math.max(.15,Math.min((floor-topY)/447,(W-14)/1050,1.83));
  close=Math.max(.15,Math.min((floor-topY)*.975/357,(W-28)/376,1.96));
+ x=clamp(x,347*normal/W,1-347*normal/W);
  if(ball){ball.x=clamp(ball.x,16,W-16);ball.y=Math.min(floor,ball.y)}
 }
-const sitClips=['rest','lick','pet'];
+const sitClips=['rest','lick','pet','wash','tail'];
 function seated(){return sitClips.includes(mood)}
-function resting(){return ['rest','look','sniff','idle','lick'].includes(mood)}
-function duration(){return clips[mood].size/(24*rate)}
+function lying(){return mood==='nap'||mood==='nuzzle'}
+function resting(){return ['rest','look','sniff','idle','lick','nap','tail','wash'].includes(mood)}
+function duration(){return clips[mood].size/(clips[mood].fps*rate)}
 function pose(t){
  let z=seated()?1:mood==='sit'?smooth(.05,.98,rev?1-t:t):0;
+ const low=lying()?1:mood==='down'?smooth(.05,.98,rev?1-t:t):0;
  let zoom=mood==='jump'?curve(.01,.33,.67,.97,t):0;
- let sc=lerp(normal,close,z);
+ let sc=lerp(lerp(normal,close,z),Math.min((W-18)/627,(floor-topY)/323,1.96),low);
  scale=lerp(sc,Math.min(sc,(floor-topY)/606),zoom);
  cx=clamp(x*W,normal*347,W-normal*347);
  cx=lerp(cx,clamp(x*W+dir*26*close,close*(dir===1?203:156),W-close*(dir===1?156:203)),z);
- const i=Math.min(clips[mood].size-1,Math.floor(t*clips[mood].size)), first=clips[mood].at+(dir<0?total:0);
+ cx=lerp(cx,clamp(x*W+dir*28*sc,sc*(dir===1?342:266),W-sc*(dir===1?266:342)),low);
+ const i=Math.min(clips[mood].size-1,Math.floor(t*clips[mood].size)), first=clips[mood].at+(dir<0?clips[mood].stride:0);
  const id=first+(rev?clips[mood].size-1-i:i);
  const f=frame(id);
  for(let j=1;j<10&&i+j<clips[mood].size;j++)frame(id+(rev?-j:j));
  if(!f.ok)return false;
  bitmap=f.img;renderIndex=id;
- backdrop.style.transform=reduced?'none':'scale('+(1.09+.046*z-.09*zoom).toFixed(4)+')';
+ backdrop.style.transform=reduced?'none':'scale('+(1.09+.046*z+.03*low-.09*zoom).toFixed(4)+')';
  return true;
 }
 function setClip(name,speed=1,reverse=false){
  mood=name;age=0;rate=speed;rev=reverse;
  canvas.dataset.pose=name;
  if(ready){
-  const {at,size}=clips[name];
-  for(let j=0;j<6;j++)frame((dir<0?total:0)+at+(reverse?size-1-j:j));
+  const {at,size,stride}=clips[name];
+  for(let j=0;j<6;j++)frame((dir<0?stride:0)+at+(reverse?size-1-j:j));
  }
 }
 function idle(isSitting=false){
- setClip(isSitting?'rest':'idle');job='';auto=false;still=0;nextIdle=4+Math.random()*4;
+ setClip(isSitting?'rest':'idle');job='';still=0;nextIdle=1.8+Math.random()*2;
  paintControls();
 }
 function paintControls(){
@@ -269,7 +284,13 @@ function wish(name){
  if(!ready)return;
  if(name==='pet'&&job==='pet'){sound('purr');return}
  if(name!=='walk')goal=null;
- pending=name;auto=false;still=0;paintControls();
+ pending=name;still=0;paintControls();
+ if(job==='groom'||mood==='nap'){
+  // Finish lifting the head or putting the paw down before changing posture.
+  let t=age/duration();
+  if(mood==='nap'&&t>.33&&t<.77)t=.77;
+  rate=2;age=t*duration();return;
+ }
  if(resting()&&!job)dispatch();
 }
 function dispatch(){
@@ -277,15 +298,26 @@ function dispatch(){
  const a=pending;
  if(a!=='ball'&&a!=='walk')ball=null;
  if(a==='pet'){
-  pending='';job='pet';setClip(seated()?'pet':'rub');sound('purr');
+  pending='';job='pet';setClip(lying()?'nuzzle':seated()?'pet':'rub');sound('purr');
+ }else if(lying()){
+  job='rise';setClip('down',1.45,true);
+ }else if(a==='wash'||a==='tail'){
+  if(!seated()){job='settle';setClip('sit')}
+  else{pending='';job='groom';setClip(a)}
  }else if(seated()){
-  job='rise';setClip('sit',1.45,true);
+  job='rise';setClip('sit',1.3,true);
  }else if(a==='walk'){
   pending='';travel();
  }else{
   pending='';job=a;
   if(a==='ball')ball=null;
   if(a==='jump'){setClip('jump');bell()}
+  if(a==='pounce'){
+   const margin=347*normal/W;
+   route={start:x,end:clamp(x+dir*(90+Math.random()*116)*normal/W,margin,1-margin)};
+   setClip('jump',.95+Math.random()*.13);
+  }
+  if(a==='nap')setClip('down');
   if(a==='feed'){setClip('eat');note(560,.17,.08);note(880,.17,.04,.09)}
   if(a==='ball'){setClip('bat');sound('tap')}
  }
@@ -311,6 +343,23 @@ function moveAlong(t){
  const distance=mood==='start'?ramp(t)*16/28:mood==='walk'?8/28+m.index+t:m.n+16/28-ramp(1-t)*16/28;
  x=lerp(m.start,m.end,clamp(distance/m.weight));
 }
+// Shuffle a small repertoire without replacement. Only a player action earns a heart.
+let habits=[],previousHabit='';
+function explore(){
+ if(!habits.length){
+  habits=clips.nap?['walk','pounce','nap','walk','wash','tail']:['walk','pounce','walk','lick'];
+ }
+ const choices=habits.filter(h=>h!==previousHabit);
+ const habit=choices.length?choices[Math.floor(Math.random()*choices.length)]:habits[0];
+ habits.splice(habits.indexOf(habit),1);previousHabit=habit;still=0;
+ if(habit==='lick'){if(seated())setClip('lick');else setClip('sit');return}
+ if(habit==='walk'){
+  const margin=347*normal/W;
+  const offset=margin+Math.random()*.2*(1-2*margin);
+  goal=x<.5?1-offset:offset;
+ }
+ pending=habit;dispatch();
+}
 function after(){
  if(mood==='turn'){
   dir*=-1;job='';
@@ -332,21 +381,23 @@ function after(){
  if(mood==='sit'){
   idle(!rev);dispatch();return;
  }
+ if(mood==='down'){
+  if(rev)idle();
+  else{job='';setClip('nap',.78+Math.random()*.21)}
+  dispatch();return;
+ }
+ if(lying()){
+  job='';
+  if(pending)dispatch();
+  else{job='rise';setClip('down',1.03,true)}
+  return;
+ }
  if(job){
-  const sit=mood==='pet';idle(sit);dispatch();return;
+  idle(seated());dispatch();return;
  }
  if(pending){dispatch();return}
  if(still>nextIdle&&!reduced&&!holding){
-  still=0;nextIdle=5+Math.random()*5;
-  if(seated()||Math.random()<.5){
-   if(W/normal<840&&Math.random()<.65){
-    if(seated()){job='rise';setClip('sit',1.08,true)}
-    else setClip('turn',1.1);
-   }else{
-    goal=x<.5?.69+Math.random()*.19:.08+Math.random()*.22;
-    pending='walk';auto=true;dispatch();
-   }
-  }else setClip('sit');
+  explore();
  }else if(seated())setClip(mood==='rest'&&Math.random()<.28?'lick':'rest');
  else setClip(mood==='idle'?(Math.random()<.64?'look':'sniff'):'idle');
 }
@@ -369,7 +420,11 @@ function reward(index){
 }
 function events(a,t){
  const crosses=v=>a<v&&t>=v;
- if(job==='pet'&&crosses(.23)){reward(0);scatter('heart',cx+dir*(seated()?82:158)*scale,floor-275*scale,3)}
+ if(job==='pet'&&crosses(.23)){reward(0);scatter('heart',cx+dir*(seated()?82:158)*scale,floor-(lying()?161:275)*scale,3)}
+ if(job==='pounce'){
+  x=lerp(route.start,route.end,clamp((t-.32)/.348));
+  if(crosses(.67))sound('land');
+ }
  if(job==='jump'){
   if(crosses(.48)){bell();reward(1);scatter('star',cx+dir*228*scale,floor-436*scale,5)}
   if(crosses(.67))sound('land');
@@ -624,6 +679,7 @@ resize();
 load().then(()=>{
  ready=true;$('#loading').hidden=true;
  setClip('rest');pose(0);draw(0,0);last=performance.now();requestAnimationFrame(update);
+ if(!standalone&&!reduced)loadGestures().catch(()=>{}); // Optional, keep playing on a slow or failed download.
 }).catch(err=>{
  console.error(err);
  const box=$('#loading');box.textContent=words[lang].error;box.style.width='240px';box.style.padding='15px';box.onclick=()=>location.reload();

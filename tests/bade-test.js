@@ -67,6 +67,34 @@ const root=path.resolve(__dirname,'..')
     await page.reload();await page.waitForFunction(()=>ready)
     assert.equal((await state()).stars,1)
     assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false')
+    await page.waitForFunction(()=>clips.nap)
+    // Step the idle planner at clip boundaries while the dialog pauses the real clock.
+    await page.locator('#help').tap()
+    const activity=await page.evaluate(async()=>{
+      const seen=new Set(), positions=new Set()
+      for(let i=0;i<65;i++){
+        seen.add(mood)
+        positions.add(x.toFixed(2))
+        const {at,size,stride}=clips[mood]
+        await frame(at+(dir<0?stride:0)+Math.floor(size/2)).ready
+        events(0,1)
+        still=nextIdle+1
+        after()
+        if(!habits.length && seen.has('nap') && !job && !pending && seen.has('wash') && seen.has('tail') && seen.has('jump'))break
+      }
+      return {seen:[...seen],positions:positions.size,done,stars}
+    })
+    for(const pose of ['walk','sit','wash','tail','jump','down','nap'])assert.ok(activity.seen.includes(pose),pose)
+    assert.ok(activity.positions>1)
+    assert.equal(activity.done,0)
+    assert.equal(activity.stars,1)
+    await page.evaluate(()=>{
+      pending='';job='';setClip('nap');age=duration()*.5
+    })
+    await page.locator('#resume').tap()
+    await page.locator('[data-action=pet]').tap()
+    await page.waitForFunction(()=>mood==='nuzzle'&&done===1)
+    await page.waitForFunction(()=>mood==='down'&&rev)
     await page.locator('#home').tap()
     await page.waitForURL('https://ipek.test/')
     assert.equal(page.url(),'https://ipek.test/')
