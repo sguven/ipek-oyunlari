@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İpek'in Oyunları</title>
-<meta name="description" content="İpek için eğitici oyunlar: Minik Kâşif, Pırıl'ın Gökkuşağı, Kelebek Bahçesi, Araba Gezisi, Yardım Köyü, Harf Adaları, Boyama Kitabı, Zekâ Oyunları, Hayvan Hastanesi, İpek Direksiyonda, Yılbaşı Ağacı, Sayı Treni ve Saklambaç. Learning games for Ipek, including Hide & Seek.">
+<meta name="description" content="İpek için eğitici oyunlar: Minik Kâşif, Pırıl'ın Gökkuşağı, Kelebek Bahçesi, Araba Gezisi, Yardım Köyü, Harf Adaları, Boyama Kitabı, Zekâ Oyunları, Hayvan Hastanesi, İpek Direksiyonda, Yılbaşı Ağacı, Sayı Treni, Saklambaç ve “İpek ve Bade”. Learning games for Ipek, including Hide & Seek and Ipek &amp; Bade.">
 <meta name="theme-color" content="#fff3e6">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -63,6 +63,8 @@ h1{margin:0;font:700 clamp(28px,7vw,48px)/1.05 var(--display);text-wrap:balance}
 .g16 .grass:last-of-type{left:auto;right:-4%}
 .g16 .grass.center{left:50%;bottom:-36%;transform:translateX(-50%)}
 .g16 .new{z-index:3}
+.g17 .art{background:#f2cd99 url("bade/room.webp") center/cover}
+.g17 .art img{position:absolute;bottom:6%;height:86%;max-width:95%;object-fit:contain;filter:drop-shadow(0 4px 3px #64381c29)}
 .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body b{font:700 26px/1.1 var(--display);text-wrap:balance}
 .body p{margin:0;font-weight:700;color:var(--ink2);line-height:1.45}
@@ -217,7 +219,8 @@ const T={
       {href:'evcilik/',name:"İpek’in Minik Evi",desc:'Minik evi parmağınla çevir. Kediyi besle, kurabiye pişir ve dokuz yıldızı topla!',tags:['Evcilik','Animasyon','3D']},
       {href:'dondurma/',name:'İpek’in Dondurmacısı',desc:'Siparişi dinle, dondurma toplarını üst üste diz ve kendi dondurmanı süsle!',tags:['Renkler', 'Evcilik', 'Türkçe'],isNew:true},
       {href:'kukla/',name:'Kukla Sahnesi',desc:'Ayıcığın ellerini oynat, gösterini kaydet ve izle!',tags:['Kukla','Dans'],isNew:true},
-      {href:'saklambac/',name:'İpek’le Saklambaç',desc:'Sen ebesin! Say, sonra ormanda, sahilde ve göl kıyısında saklanan üç arkadaşını bul.',tags:['Sayma','Dikkat','Saklambaç'],isNew:true}
+      {href:'saklambac/',name:'İpek’le Saklambaç',desc:'Sen ebesin! Say, sonra ormanda, sahilde ve göl kıyısında saklanan üç arkadaşını bul.',tags:['Sayma','Dikkat','Saklambaç'],isNew:true},
+      {href:'bade/',name:'İpek ve Bade',desc:'Bade’yi okşa, mamasını ver, tüyle oynat ve ona top at. Dört kalbi de doldur!',tags:['Hayvan bakımı','Oyun','Sevgi'],isNew:true}
     ]},
   en:{title:"Ipek's Games",arch:'Archive',archSub:'Older games live here. You can still play them.',hello:'Hi Ipek! Which game do you want to play? Tap a card to start.',play:'Play',nw:'New!',
     foot:'The “Games” button inside each game brings you back here. Progress is saved separately on each device.',
@@ -237,22 +240,23 @@ const T={
       {href:'evcilik/',name:"Ipek’s Little House",desc:'Turn the little house, feed the kitten and earn nine stars. Tap EN for English.',tags:['Pretend play','Animation','3D']},
       {href:'dondurma/',name:'Ipek’s Ice Cream Shop',desc:'Listen to each order, stack the scoops and decorate your own ice cream!',tags:['Colors', 'Pretend play', 'Turkish audio'],isNew:true},
       {href:'kukla/',name:'Puppet Theatre',desc:'Move the bear’s paws, record your show and play it back!',tags:['Puppets','Dance'],isNew:true},
-      {href:'saklambac/',name:'Ipek’s Hide & Seek',desc:'You’re it! Count, then find three friends hiding in the forest, on the beach and by the lake.',tags:['Counting','Observation','Hide & Seek'],isNew:true}
+      {href:'saklambac/',name:'Ipek’s Hide & Seek',desc:'You’re it! Count, then find three friends hiding in the forest, on the beach and by the lake.',tags:['Counting','Observation','Hide & Seek'],isNew:true},
+      {href:'bade/',name:'Ipek & Bade',desc:'Pet Bade, feed her, make her jump for a feather and play catch. Fill all four hearts!',tags:['Pet care','Play','Kindness'],isNew:true}
     ]}
 };
-const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">','<div style="background:linear-gradient(105deg,#ef3960 15%,#453274 16% 84%,#ef3960 85%);height:100%;width:100%;text-align:center"><img class="bob" src="kukla/ayi.svg" alt="" style="height:95%"></div>','<div class="seek-kids" aria-hidden="true"><i></i><i></i><i></i></div><i class="grass"></i><i class="grass center"></i><i class="grass"></i>'];
+const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">','<div style="background:linear-gradient(105deg,#ef3960 15%,#453274 16% 84%,#ef3960 85%);height:100%;width:100%;text-align:center"><img class="bob" src="kukla/ayi.svg" alt="" style="height:95%"></div>','<div class="seek-kids" aria-hidden="true"><i></i><i></i><i></i></div><i class="grass"></i><i class="grass center"></i><i class="grass"></i>','<img src="bade/bade.webp" alt="">'];
 let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
 lang='en'; /* the site always opens in English */
-const featuredOrder={'saklambac/':2,'kukla/':1};
+const featuredOrder={'bade/':3,'saklambac/':2,'kukla/':1};
 function render(){
   const l=T[lang];
   document.documentElement.lang=lang;document.title=l.title;
   document.getElementById('title').textContent=l.title;
   document.getElementById('hello').textContent=l.hello;
   document.getElementById('foot').textContent=l.foot;
-  const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${['evcilik/','kukla/','saklambac/'].includes(g.href)&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
+  const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${['evcilik/','kukla/','saklambac/','bade/'].includes(g.href)&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
   document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch).sort((a,b)=>(featuredOrder[b.g.href]||0)-(featuredOrder[a.g.href]||0)).map(({g,i})=>card(g,i)).join('');
   document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch?card(g,i):'').join('');
   document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch).length+')';

@@ -1,0 +1,10 @@
+{
+  "name": "İpek ve Bade / Ipek & Bade",
+  "short_name": "Bade",
+  "scope": "./",
+  "start_url": "./?lang=tr",
+  "display": "standalone",
+  "background_color": "#ffedce",
+  "theme_color": "#fff1da",
+  "icons": [{"src":"icon.png","type":"image/png","sizes":"192x192"}]
+}

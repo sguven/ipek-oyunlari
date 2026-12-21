@@ -1,0 +1,76 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const fs=require('node:fs')
+const root=path.resolve(__dirname,'..')
+;(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
+  try{
+    const page=await browser.newPage({viewport:{width:1060,height:740},hasTouch:true})
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    await page.route('**/*',route=>{
+      const u=new URL(route.request().url())
+      if(u.host!=='ipek.test')return route.abort()
+      const file=path.resolve(root,'.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''))
+      if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.fulfill({status:404,body:'Missing'})
+      return route.fulfill({path:file})
+    })
+    await page.goto('https://ipek.test/')
+    const card=page.locator('#games a').first()
+    for(const l of ['en','tr']){
+      await page.locator('[data-lang='+l+']').tap()
+      assert.match(await card.innerText(),/Bade/)
+      assert.equal(await card.getAttribute('href'),l==='tr'?'bade/?lang=tr':'bade/')
+      assert.ok(await card.locator('img').evaluate(i=>i.naturalWidth>0))
+    }
+    await card.tap()
+    await page.waitForFunction(()=>document.querySelector('#loading').hidden)
+    assert.equal(await page.title(),'İpek ve Bade')
+    assert.ok(await page.locator('#home').isVisible())
+    await page.locator('#sound').tap()
+    assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false')
+    await page.locator('#help').tap()
+    assert.ok(await page.locator('#tips').isVisible())
+    await page.locator('#resume').tap()
+    const state=()=>page.evaluate(()=>({x:cx,y:floor-154*scale,job,mood,done,dir,ready,scale,stars,idx:renderIndex}))
+    const pet=await state()
+    await page.touchscreen.tap(pet.x,pet.y)
+    await page.waitForFunction(()=>done===1)
+    for(const [act,score] of [['jump',3],['feed',7],['ball',15]]){
+      await page.locator('[data-action='+act+']').tap()
+      await page.waitForFunction(d=>done===d,score)
+      console.log('After',act,await state())
+    }
+    assert.equal((await state()).stars,1)
+    await page.waitForFunction(()=>ball!==null&&!job)
+    await page.evaluate(()=>{ball.vx=0;ball.vy=0;lastHit=now})
+    const b=await page.evaluate(()=>({x:ball.x,y:ball.y}))
+    await page.mouse.move(b.x,b.y);await page.mouse.down()
+    assert.equal(await page.evaluate(()=>holding!==null),true)
+    await page.mouse.move(210,250,{steps:5});await page.mouse.up()
+    assert.equal(await page.evaluate(()=>holding===null),true)
+    await page.touchscreen.tap(15,430)
+    await page.waitForFunction(()=>dir<0&&x<.49)
+    for(const [width,height] of [[320,568],[390,844],[768,1024],[740,360],[1440,900]]){
+      await page.setViewportSize({width,height})
+      for(const l of ['en','tr']){
+        await page.locator('#lang').tap()
+        assert.equal(await page.locator('html').getAttribute('lang'),l)
+        const bad=await page.evaluate(()=>[...document.querySelectorAll('header>*:not([hidden]),nav button')].filter(el=>{
+          const b=el.getBoundingClientRect()
+          return b.x<-.3||b.right>innerWidth+.3||b.bottom>innerHeight||b.top<0||el.scrollWidth>el.clientWidth+5
+        }).map(el=>[el.id||el.innerText,el.getBoundingClientRect().x]))
+        assert.deepEqual(bad,[],width+' '+l+' '+JSON.stringify(bad))
+      }
+    }
+    await page.reload();await page.waitForFunction(()=>ready)
+    assert.equal((await state()).stars,1)
+    assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false')
+    await page.locator('#home').tap()
+    await page.waitForURL('https://ipek.test/')
+    assert.equal(page.url(),'https://ipek.test/')
+    assert.deepEqual(errors,[])
+    console.log('Bade tests OK')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
