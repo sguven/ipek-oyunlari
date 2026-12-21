@@ -98,8 +98,8 @@ nav{bottom:max(var(--space),env(safe-area-inset-bottom));left:50%;transform:tran
 const standalone=false;
 const $=s=>document.querySelector(s), buttons=[...document.querySelectorAll('.tile')];
 const words={
- tr:{title:'İpek ve Bade',help:'Nasıl oynanır?',sound:'Ses',home:'Oyunlar',play:'Oyna',buttons:['Sev','Zıpla','Mama ver','Top at'],messages:['Bade mırıldanıyor','Bade tüyü yakaladı','Afiyet olsun Bade!','Bade pas verdi!'],tips:['Bade’nin başını ya da sırtını parmağınla okşa. Mırıltısını duyuyor musun?','Tüye dokun, Bade zıplasın. Mama kabına dokun, karnını doyursun.','Yumağı at. Bade patiyle sana geri göndersin! Yumağı tutup istediğin yere atabilirsin.','Halıya dokunursan Bade oraya yürür. Dört farklı hareketle kalpleri doldur ve bir yıldız kazan.'],win:'Bir yıldız kazandın İpek!',error:'Oyun yüklenemedi. Tekrar dene.'},
- en:{title:'Ipek & Bade',help:'How to play',sound:'Sound',home:'Games',play:'Play',buttons:['Pet','Jump','Feed','Toss'],messages:['Bade is purring','Bade caught the feather','Enjoy your meal, Bade!','Bade passed it back!'],tips:['Stroke Bade’s head or back with your finger. Can you hear her purr?','Tap the feather to make her jump. Tap her bowl to give her dinner.','Toss the ball of yarn and she’ll bat it back. You can also drag it and let go!','Tap the rug to call her over. Try all four activities to fill the hearts and earn a star.'],win:'You earned a star, Ipek!',error:'Couldn’t load the game. Try again.'}
+ tr:{title:'İpek ve Bade',help:'Nasıl oynanır?',sound:'Ses',home:'Oyunlar',play:'Oyna',buttons:['Sev','Zıpla','Mama ver','Top at'],messages:['Bade mırıldanıyor','Bade tüyü yakaladı','Afiyet olsun Bade!','Bade pas verdi!'],tips:['Bade’nin başını ya da sırtını parmağınla okşa. Mırıltısını duyuyor musun?','Zıpla’ya bas, tüyü parmağınla gezdir. Bade peşinden koşup tüye zıplasın! Mama kabına dokun, karnını doyursun.','Yumağı at. Bade patiyle sana geri göndersin! Yumağı tutup istediğin yere atabilirsin.','Halıya dokunursan Bade oraya yürür. Dört farklı hareketle kalpleri doldur ve bir yıldız kazan.'],win:'Bir yıldız kazandın İpek!',error:'Oyun yüklenemedi. Tekrar dene.'},
+ en:{title:'Ipek & Bade',help:'How to play',sound:'Sound',home:'Games',play:'Play',buttons:['Pet','Jump','Feed','Toss'],messages:['Bade is purring','Bade caught the feather','Enjoy your meal, Bade!','Bade passed it back!'],tips:['Stroke Bade’s head or back with your finger. Can you hear her purr?','Tap Jump, then drag the feather around. Bade will chase it and leap for it! Tap her bowl to give her dinner.','Toss the ball of yarn and she’ll bat it back. You can also drag it and let go!','Tap the rug to call her over. Try all four activities to fill the hearts and earn a star.'],win:'You earned a star, Ipek!',error:'Couldn’t load the game. Try again.'}
 };
 const stored=(k,d)=>{try{return localStorage.getItem('bade.'+k)??d}catch{return d}};
 function save(k,v){try{localStorage.setItem('bade.'+k,v)}catch{}}
@@ -230,6 +230,8 @@ let dir=1,x=.5,scale=1,cx,catBox,ball=null,holding=null,pressed=null,trace=null;
 let mood='rest',age=0,rate=1,rev=false,job='',pending='',goal=null,route=null,bitmap=null,renderIndex=-1,starTime=-10;
 let still=0,nextIdle=2.4,lastPet=-5,lastHit=-5,toastUntil=0;
 const fx=[];
+// The wand feather: once Jump is pressed it stays up and follows the child's finger; Bade chases it.
+let teaser=null,teaserHold=null;
 function resize(){
  const d=Math.min(devicePixelRatio||1,2);
  W=canvas.clientWidth;H=canvas.clientHeight;
@@ -282,6 +284,7 @@ function paintControls(){
 }
 function wish(name){
  if(!ready)return;
+ if(teaser&&!['jump','walk','pet'].includes(name))dropTeaser();
  if(name==='pet'&&job==='pet'){sound('purr');return}
  if(name!=='walk')goal=null;
  pending=name;still=0;paintControls();
@@ -373,7 +376,7 @@ function after(){
    route.start=x;route.n=-8/28;route.weight=8/28;
    setClip('stop',1.3);return;
   }
-  if(mood==='walk')route.index++;
+  if(mood==='walk'){route.index++;if(teaser)retarget()}
   if(mood!=='stop'){setClip(route.index<route.n?'walk':'stop',1.19);return}
   x=route.end;route=null;if(pending!=='walk')goal=null;
   idle();dispatch();return;
@@ -396,7 +399,7 @@ function after(){
   idle(seated());dispatch();return;
  }
  if(pending){dispatch();return}
- if(still>nextIdle&&!reduced&&!holding){
+ if(still>nextIdle&&!reduced&&!holding&&!teaser){
   explore();
  }else if(seated())setClip(mood==='rest'&&Math.random()<.28?'lick':'rest');
  else setClip(mood==='idle'?(Math.random()<.64?'look':'sniff'):'idle');
@@ -426,7 +429,7 @@ function events(a,t){
   if(crosses(.67))sound('land');
  }
  if(job==='jump'){
-  if(crosses(.48)){bell();reward(1);scatter('star',cx+dir*228*scale,floor-436*scale,5)}
+  if(crosses(.48)){bell();reward(1);const p=teaserAt(t);scatter('star',p.x,p.y,5);if(teaser){teaser.jumpX=teaser.x;teaser.jumpY=teaser.y;teaser.jumped=now}}
   if(crosses(.67))sound('land');
  }
  if(job==='feed'){
@@ -493,15 +496,80 @@ function bowl(t,front){
  }
  ctx.restore();
 }
-function feather(t){
- const a=curve(0,.14,.67,.95,t);if(!a)return;
- let hit=smooth(.45,.67,t),tx=cx+dir*scale*(233+Math.sin(13*t)*10+hit*56);
- let ty=floor-scale*(453+Math.cos(17*t)*12+107*hit)-(1-a)*110;
- tx=clamp(tx,41,W-41);ty=Math.max(ty,topY+31);
+function catchPoint(t){
+ const hit=smooth(.45,.67,t);
+ return {x:cx+dir*scale*(233+Math.sin(13*t)*10+hit*56),y:floor-scale*(453+Math.cos(17*t)*12+107*hit),hit};
+}
+function teaserLimits(){return {minY:topY+31,maxY:floor-230*normal}}
+function startTeaser(){
+ const L=teaserLimits();
+ const p={x:clamp(x*W+dir*233*normal,41,W-41),y:clamp(floor-453*normal,L.minY,Math.max(L.minY,L.maxY))};
+ teaser={x:p.x,y:p.y,show:0,touched:now,jumped:-10,jumpX:-999,jumpY:-999,leave:0};
+}
+function dropTeaser(){if(teaser&&!teaser.leave)teaser.leave=now;teaserHold=null}
+function moveTeaser(px,py){
+ const L=teaserLimits();
+ teaser.x=clamp(px,30,W-30);teaser.y=clamp(py,L.minY,Math.max(L.minY,L.maxY));
+ teaser.touched=now;teaser.leave=0;still=0;
+}
+// Where the feather is drawn: at the finger, pulled into Bade's paws while she is in the air.
+function teaserAt(t){
+ const base=teaser?{x:teaser.x,y:teaser.y}:catchPoint(t);
+ if(!teaser||job!=='jump')return base;
+ const p=catchPoint(t),k=teaserHold!=null?.82*curve(.3,.46,.6,.8,t):curve(.28,.46,.62,.9,t);
+ return {x:lerp(base.x,p.x,k),y:lerp(base.y,p.y,k)};
+}
+function nearTeaser(px,py){
+ if(!teaser||teaser.leave)return false;
+ const p=teaserAt(age/duration());
+ return Math.hypot(p.x-px,p.y-py)<Math.max(70,60*scale);
+}
+function drawTeaser(t,dt){
+ if(!teaser)return;
+ teaser.show=Math.min(1,teaser.show+dt*3.2);
+ let a=teaser.show;
+ if(teaser.leave){
+  const u=(now-teaser.leave)/.9;a*=clamp(1-u);teaser.y-=dt*260;
+  if(u>=1){teaser=null;return}
+ }
+ const p=teaserAt(t),sway=teaserHold!=null?0:Math.sin(now*2.3);
+ let tx=p.x+sway*6,ty=p.y-(1-teaser.show)*110+Math.cos(now*3.1)*4;
+ const hit=job==='jump'?catchPoint(t).hit:0;
  ctx.save();ctx.globalAlpha=a;
- ctx.beginPath();ctx.moveTo(tx+dir*93,-6);ctx.quadraticCurveTo(tx+dir*28,ty*.65,tx,ty);
+ ctx.beginPath();ctx.moveTo(tx+40,-6);ctx.quadraticCurveTo(tx+12,ty*.62,tx,ty);
  ctx.strokeStyle='#765139ba';ctx.lineWidth=1.8;ctx.stroke();ctx.restore();
- prop(1,tx,ty,78*scale,2.7+dir*.3*Math.sin(12*t)+hit*.82,a);
+ prop(1,tx,ty,Math.max(56,78*scale),2.7+.25*Math.sin(now*4.1)+hit*.82,a);
+}
+// Bade walks under the feather, turns to face it and leaps once it is in reach.
+function chase(){
+ if(!teaser||teaser.leave)return;
+ if(teaserHold==null&&now-teaser.touched>14){dropTeaser();return}
+ if(job||pending||!resting())return;
+ const want=teaser.x>=x*W?1:-1;
+ const margin=347*normal;
+ const px=clamp(teaser.x-want*233*normal,margin,W-margin);
+ const near=Math.abs(px-x*W)<normal*40;
+ if(near&&dir===want){
+  const moved=Math.hypot(teaser.x-teaser.jumpX,teaser.y-teaser.jumpY)>45;
+  if(moved?now-teaser.jumped>.35:now-teaser.jumped>2.6)wish('jump');
+ }else if(near&&!seated()&&!lying()){
+  goal=null;job='turn';setClip('turn',1.36);paintControls();
+ }else{
+  goal=px/W;wish('walk');
+ }
+}
+// At each step boundary, stretch or shorten a walk toward a feather that moved the same way.
+function retarget(){
+ const m=route;if(!m||pending)return;
+ const want=teaser.x>=x*W?1:-1;
+ const margin=347*normal/W;
+ const end=clamp((teaser.x-want*233*normal)/W,margin,1-margin);
+ if(Math.abs(end-m.end)*W<normal*30)return;
+ if(Math.sign(end-x)!==dir||Math.abs(end-x)*W<normal*60){goal=end;pending='walk';return}
+ const k=m.index,f0=8/28+k;
+ const r=clamp(Math.round(Math.abs(end-x)*W/(232*normal)-8/28),0,8);
+ const n=k+r,weight=n+16/28,f=f0/weight;
+ m.end=end;m.n=n;m.weight=weight;m.start=(x-end*f)/(1-f);
 }
 function drawBall(t){
  if(job==='ball'&&t<.46){
@@ -568,7 +636,7 @@ function drawEffects(dt){
 function draw(t,dt){
  ctx.clearRect(0,0,W,H);
  if(job==='feed')bowl(t,false);
- if(job==='jump')feather(t);
+ drawTeaser(t,dt);
  if(bitmap){
   let f=entries[renderIndex];
   const x0=cx+f.x*scale,y0=floor+f.y*scale,w=f.w*scale,h=f.h*scale;
@@ -590,7 +658,7 @@ function update(stamp){
  if(!pose(t)){age-=dt;return}
  events(before,t);
  if(t>=1){after();t=0;if(!pose(t))return}
- physics(dt);draw(t,dt);
+ physics(dt);chase();draw(t,dt);
 }
 function petAt(px,py){
  if(now-lastPet>.16){
@@ -616,7 +684,9 @@ canvas.onpointerdown=e=>{
  if(!ready||!e.isPrimary)return;
  audio();canvas.setPointerCapture(e.pointerId);
  const {clientX:px,clientY:py}=e;
- if(nearBall(px,py)){
+ if(teaser&&!teaser.leave&&(nearTeaser(px,py)||!onCat(px,py))){
+  teaserHold=e.pointerId;moveTeaser(px,py);sound('tap');
+ }else if(nearBall(px,py)){
   holding=e.pointerId;trace={x:px,y:py,t:e.timeStamp};ball.vx=ball.vy=0;
  }else if(onCat(px,py)){
   pressed=e.pointerId;trace={x:px,y:py};petAt(px,py);
@@ -626,8 +696,10 @@ canvas.onpointerdown=e=>{
 };
 canvas.onpointermove=e=>{
  const {clientX:px,clientY:py}=e;
- canvas.style.cursor=holding?'grabbing':nearBall(px,py)?'grab':onCat(px,py)?'pointer':'default';
- if(e.pointerId===holding&&ball){
+ canvas.style.cursor=holding||teaserHold!=null?'grabbing':nearBall(px,py)||nearTeaser(px,py)?'grab':onCat(px,py)?'pointer':'default';
+ if(e.pointerId===teaserHold&&teaser){
+  moveTeaser(px,py);
+ }else if(e.pointerId===holding&&ball){
   const dt=Math.max(10,e.timeStamp-trace.t)*.001;
   ball.vx=clamp((px-trace.x)/dt,-980,980);ball.vy=clamp((py-trace.y)/dt,-880,720);
   ball.x=px;ball.y=py;ball.rot+=.055;trace={x:px,y:py,t:e.timeStamp};
@@ -641,10 +713,12 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
   if(ball&&(Math.abs(ball.vx)<30||e.timeStamp-trace.t>110)){ball.vx=Math.sign(cx-ball.x)*240*normal;ball.vy=-125*normal}
  }
  if(e.pointerId===pressed)pressed=null;
+ if(e.pointerId===teaserHold){teaserHold=null;if(teaser)teaser.touched=now}
 };
 buttons.forEach(b=>b.onclick=()=>{
- audio();holding=null;pressed=null;
+ audio();holding=null;pressed=null;teaserHold=null;
  if(b.dataset.action!=='ball')ball=null;
+ if(b.dataset.action==='jump'){startTeaser();wish('jump');return}
  wish(b.dataset.action);
 });
 $('#lang').onclick=()=>{lang=lang==='tr'?'en':'tr';translate()};
