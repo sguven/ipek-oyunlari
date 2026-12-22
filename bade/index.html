@@ -139,7 +139,7 @@ nav{bottom:max(var(--space),env(safe-area-inset-bottom));left:50%;transform:tran
 </dialog>
 </main>
 <script src="motion.js"></script>
-<script src="cat-mesh.js"></script>
+<script src="cat-mesh.js?v=2"></script>
 <script src="cat-gl.js"></script>
 <script src="litter.js"></script>
 <script>
@@ -336,14 +336,15 @@ function resize(){
  topY=$('header').getBoundingClientRect().bottom+12;
  floor=$('nav').getBoundingClientRect().top-Math.max(28,Math.min(66,H*.061));
  normal=Math.max(.15,Math.min((floor-topY)/447,(W-14)/1050,1.83));
- close=Math.max(.15,Math.min((floor-topY)*.975/357,(W-28)/376,1.96));
+ // Leave room above her ears when the 3D neck extends to follow the hand.
+ close=Math.max(.15,Math.min((floor-topY)*.975/(model?383:357),(W-28)/376,1.96));
  x=clamp(x,347*normal/W,1-347*normal/W);
  const depth=floor-topY;
  const compact=W<depth*1.39;
  const small=Math.min(W*.46,Math.max(W*.31,274),depth*.92);
  const large=Math.min(W*.95,depth*1.85,1340);
  const back=topY+depth*(compact?.501:.67);
- if(compact)close=Math.min(close,depth*.439/335);
+ if(compact)close=Math.min(close,depth*.439/(model?363:335));
  bedHome={x:W*.045+small/2,y:back,w:small};
  bedClose={x:W*.5,y:Math.min(floor-large*.15,topY+depth*.76),w:large};
  const width=Math.min(W*(compact?.37:.265),depth*.72);
@@ -915,7 +916,7 @@ async function switchToFrames(){
  ready=false;model=null;bitmap=null;$('#loading').hidden=false;
  try{
   await loadFrames();await loadGestures();await loadTray();
-  ready=true;$('#loading').hidden=true;last=performance.now();
+  resize();ready=true;$('#loading').hidden=true;last=performance.now();
  }catch(err){loadError(err)}
 }
 function drawModel(){
@@ -1036,7 +1037,7 @@ coverButton.onclick=e=>{if(!coverDrag||e.detail===0)toggleCover();coverDrag=fals
 function followHand(e){
  if(!model||reduced||!e.isPrimary)return;
  hand.x=clamp((e.clientX-cx)/Math.max(90,W*.32),-1,1);
- hand.y=clamp((baseY-235*scale-e.clientY)/Math.max(95,H*.32),-1,1);
+ hand.y=clamp((baseY-(seated()?266:235)*scale-e.clientY)/Math.max(95,H*.32),-1,1);
  hand.until=now+2.6;
 }
 canvas.onpointerdown=e=>{
@@ -1120,7 +1121,7 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('resize',resize);
 resize();
 load().then(()=>{
- ready=true;$('#loading').hidden=true;
+ resize();ready=true;$('#loading').hidden=true;
  setClip('rest');pose(0);draw(0,0);last=performance.now();requestAnimationFrame(update);
  if(!model&&!standalone&&ready)loadGestures().catch(()=>{}); // Keep the four main activities playable if the extra pack is unavailable.
  if(!model&&!standalone&&ready)loadTray().catch(()=>{});

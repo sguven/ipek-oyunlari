@@ -193,13 +193,26 @@ function createBadeMesh(){
     const headY=mix(mix(27.85,30.85,s)+br*.21+w*.34*cos(2*ph-1.77)+a.look*1.6
       -a.sniff*7.6-6.33*a.crouch-13.86*a.eat+.48*a.chew+.86*a.lean,
       14.88+br*.24-6.03*a.chin,lie)-(4.55+a.dip*1.82)*a.wash;
+    // Lengthen the cervical arc when alert, folding it back for contact with
+    // the bowl, the grooming paw or the bed. Striding reaches forward more.
+    const tucked=max(lie,a.wash,a.eat,a.sniff,a.crouch,a.rock,a.flex);
+    const extension=1-smooth(0,.82,tucked);
+    const neckReach=extension*mix(2.35+.65*w,.62,s);
+    const alert=smooth(2,14,a.pitch);
+    const neckLift=extension*(mix(2.35-.67*w,3.7,s)+.53*alert+.38*a.look+.13*br);
     const look=sin(rad*(a.face-a.body));
-    const head=[hx-.16*abs(look),headY+.34*abs(look),-sway+2.17*look-a.lean*1.13];
+    const head=[hx+neckReach-.16*abs(look),headY+neckLift+.34*abs(look),-sway+2.17*look-a.lean*1.13];
     // Follow the skull at the atlas joint, behind the center of the eye line.
     const forward=cos(rad*(a.face-a.body));
     const atlas=add(head,-1.72*forward,.2,-1.72*look);
     const base=[shoulder-2.14,sh,-sway];
-    const neck=(t,r,d,bias)=>[...add(lerp(base,atlas,t),bias,0,0),r,d];
+    // Broad at the shoulders, narrow just below the ears. The nape bows
+    // gently back into the shoulder blades as the head rises.
+    const taper=t=>1-.13*extension*bell((t-.66)/.28);
+    function neck(t,r,d,bias){
+      const bend=extension*bell((t-.54)/.26);
+      return [...add(lerp(base,atlas,t),bias-.83*bend,.48*bend*(1-s),0),r*taper(t),d*taper(t)];
+    }
     sweep([neck(-.28,2.8,2.36,0),neck(0,6.46,5.82,0),neck(.28,6.88,6.31,.13),
       neck(.54,6.49,6.19,.06),neck(.75,6.17,5.94,0),neck(.94,5.88,5.64,0),
       neck(1.17,3.69,3.61,.19),neck(1.27,.1,.1,.22)],36,24,3,[-.38,-1,0]);
@@ -210,7 +223,7 @@ function createBadeMesh(){
     const relaxed=(1-.88*max(a.eat,a.sniff,a.wash,lie*a.chin))*(1-.29*s);
     function ruff(t,offset,r,d){
       const q=lerp(ruffBase,head,t),k=offset*relaxed;
-      return [q[0]+forward*k, q[1]-k*.38, q[2]+look*k, r,d];
+      return [q[0]+forward*k, q[1]-k*.38, q[2]+look*k, r*taper(t),d*taper(t)];
     }
     sweep([ruff(-.14,0,1,1),ruff(.1,.45,4.54,4.17),ruff(.31,1.17,5.58,5.32),
       ruff(.55,1.74,5.18,5.04),ruff(.71,1.81,4.46,4.57),ruff(.84,1.57,3.34,3.23),
