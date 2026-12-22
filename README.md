@@ -34,8 +34,11 @@ Folder names are Turkish because they are part of each game's web address.
 
 ## How it's built
 
-- Each game is a single self-contained `index.html` (HTML, CSS and JavaScript), with its own
+- Each game opens from its own `index.html` (HTML, CSS and JavaScript), with a
   `manifest.webmanifest` so it can be added to a home screen.
+- Bade moves in real time using WebGL 2. `bade/motion.js` controls the joints,
+  `bade/cat-mesh.js` builds the posed surfaces, and `bade/cat-gl.js` draws the fur,
+  eyes and whiskers. Browsers without WebGL 2 load the pre-rendered animation packs.
 - Recorded voice lines live in each game's `audio/` folder, listed in `audio/manifest.json`.
 - `zeka/index.html` is generated: `zeka/build.py` combines `zeka/src.html` with the jigsaw
   pictures and sound engine from the Coloring Book. Edit `src.html`, then run

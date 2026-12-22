@@ -138,6 +138,9 @@ nav{bottom:max(var(--space),env(safe-area-inset-bottom));left:50%;transform:tran
  <p class="surface" id="cleanHint" role="status"></p>
 </dialog>
 </main>
+<script src="motion.js"></script>
+<script src="cat-mesh.js"></script>
+<script src="cat-gl.js"></script>
 <script src="litter.js"></script>
 <script>
 'use strict';
@@ -191,6 +194,18 @@ const tau=Math.PI*2, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=
 function smooth(a,b,v){let t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 const curve=(a,b,c,d,t)=>smooth(a,b,t)*smooth(d,c,t);
 const clips={};
+const activities={start:[16],walk:[28],stop:[16],turn:[44],sit:[32],rest:[62],lick:[36],look:[70],sniff:[58],idle:[56],pet:[42],rub:[50],eat:[94],jump:[40],bat:[34]};
+const gestures={down:[42],nap:[42,12],wash:[94],tail:[29,12],nuzzle:[23,12]};
+const digging={dig:[88,20]};
+let model=null,modelTime=0;
+const hand={x:0,y:0,until:0};
+function register(layout,views,at){
+ const stride=Object.values(layout).reduce((n,[count])=>n+count,0);
+ for(const [key,[size,fps=24]] of Object.entries(layout)){
+  clips[key]={at,size,stride:views===1?0:stride,fps};at+=size;
+ }
+ return stride*views;
+}
 const entries=[], cache=new Map();
 // Two-way clips need independent views because Bade's face is asymmetric.
 function addPack(bytes,layout,views=2){
@@ -201,10 +216,7 @@ function addPack(bytes,layout,views=2){
   if(off<stride*views*16||off+len>bytes.length||len<16)throw Error('Bad frame '+i);
   frames.push({data:bytes.subarray(off,off+len),x:table.getInt16(p+8,true),y:table.getInt16(p+10,true),w:table.getUint16(p+12,true),h:table.getUint16(p+14,true)});
  }
- let at=entries.length;
- for(const [key,[size,fps=24]] of Object.entries(layout)){
-  clips[key]={at,size,stride:views===1?0:stride,fps};at+=size;
- }
+ register(layout,views,entries.length);
  entries.push(...frames);
 }
 async function loadGestures(){
@@ -212,19 +224,37 @@ async function loadGestures(){
  const r=await fetch('gestures.bin');
  if(!r.ok)throw Error(r.status);
  const [bytes]=await Promise.all([r.arrayBuffer(),cushion.decode()]);
- addPack(new Uint8Array(bytes),{down:[42],nap:[42,12],wash:[94],tail:[29,12],nuzzle:[23,12]});
+ addPack(new Uint8Array(bytes),gestures);
 }
 async function loadTray(){
  const r=await fetch('dig.bin');
  if(!r.ok)throw Error(r.status);
  const [bytes]=await Promise.all([r.arrayBuffer(),litter.sheet.decode()]);
- addPack(new Uint8Array(bytes),{dig:[88,20]},1);
+ addPack(new Uint8Array(bytes),digging,1);
 }
 const mask=document.createElement('canvas');mask.width=4;mask.height=4;
 const sample=mask.getContext('2d',{willReadFrequently:true});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const embedded='';
 async function load(){
+ if(!standalone&&typeof createBadeRenderer==='function'){
+  try{
+   model=await createBadeRenderer();
+   if(model){
+    cushion.src='bed.webp';
+    await Promise.all([toys.decode(),cushion.decode(),litter.sheet.decode()]);
+    let at=register(activities,2,0);
+    at+=register(gestures,2,at);
+    register(digging,1,at);
+    canvas.dataset.renderer='webgl2';
+    return;
+   }
+  }catch(err){console.warn('Bade 3D',err);model=null}
+ }
+ await loadFrames();
+}
+async function loadFrames(){
+ canvas.dataset.renderer='frames';
  let bytes;
  if(standalone){
    const raw=atob(embedded);bytes=new Uint8Array(raw.length);
@@ -233,7 +263,7 @@ async function load(){
    const r=await fetch('bade.bin');if(!r.ok)throw Error(r.status);
    bytes=new Uint8Array(await r.arrayBuffer());
  }
- addPack(bytes,{start:[16],walk:[28],stop:[16],turn:[44],sit:[32],rest:[62],lick:[36],look:[70],sniff:[58],idle:[56],pet:[42],rub:[50],eat:[94],jump:[40],bat:[34]});
+ addPack(bytes,activities);
  await Promise.all([toys.decode(),...Array.from({length:9},(_,i)=>frame(clips.rest.at+i).ready)]);
 }
 function frame(id){
@@ -312,7 +342,7 @@ function resize(){
  const compact=W<depth*1.39;
  const small=Math.min(W*.46,Math.max(W*.31,274),depth*.92);
  const large=Math.min(W*.95,depth*1.85,1340);
- const back=topY+depth*(compact?.535:.67);
+ const back=topY+depth*(compact?.501:.67);
  if(compact)close=Math.min(close,depth*.439/335);
  bedHome={x:W*.045+small/2,y:back,w:small};
  bedClose={x:W*.5,y:Math.min(floor-large*.15,topY+depth*.76),w:large};
@@ -382,17 +412,22 @@ function pose(t){
  if(clips.dig)positionTray(t,low);
  const i=Math.min(clips[mood].size-1,Math.floor(t*clips[mood].size)), first=clips[mood].at+(dir<0?clips[mood].stride:0);
  const id=first+(rev?clips[mood].size-1-i:i);
- const f=frame(id);
- for(let j=1;j<10&&i+j<clips[mood].size;j++)frame(id+(rev?-j:j));
- if(!f.ok)return false;
- bitmap=f.img;renderIndex=id;
+ renderIndex=id;
+ if(model){
+  modelTime=rev?1-t:t;
+ }else{
+  const f=frame(id);
+  for(let j=1;j<10&&i+j<clips[mood].size;j++)frame(id+(rev?-j:j));
+  if(!f.ok)return false;
+  bitmap=f.img;
+ }
  backdrop.style.transform=reduced?'none':'scale('+(1.09+.046*z+.22*low-.09*zoom).toFixed(4)+')';
  return true;
 }
 function setClip(name,speed=1,reverse=false){
  mood=name;age=0;rate=speed;rev=reverse;
  canvas.dataset.pose=name;
- if(ready){
+ if(ready&&!model){
   const {at,size,stride}=clips[name];
   for(let j=0;j<6;j++)frame((dir<0?stride:0)+at+(reverse?size-1-j:j));
  }
@@ -875,13 +910,43 @@ function trayArt(front){
  }
  ctx.restore();
 }
+// Preserve game progress if the GPU context is lost (e.g. on a sleeping phone).
+async function switchToFrames(){
+ ready=false;model=null;bitmap=null;$('#loading').hidden=false;
+ try{
+  await loadFrames();await loadGestures();await loadTray();
+  ready=true;$('#loading').hidden=true;last=performance.now();
+ }catch(err){loadError(err)}
+}
+function drawModel(){
+ const aim=now<hand.until&&!reduced?hand:{x:0,y:0};
+ const pose=clips[mood];
+ const view=model.draw(mood,modelTime,dir,pose.size/pose.fps,now,scale*canvas.width/W,aim);
+ if(!view){switchToFrames();return}
+ const a=view.pose,z=scale*8;
+ const fade=1/(1+a.airborne*.1);
+ if(!inBed&&!onTray){
+  shadow(cx,baseY+z*.27,z*(23-a.sit*4+a.airborne*.3),z*(3.35+.15*a.airborne),.34*fade);
+  if(a.sit)shadow(cx-dir*9*z,baseY+.63*z,z*12,z*2.4,.49*a.sit);
+  for(const [x,y,d] of view.contacts){
+   const lift=Math.max(0,y-1.3);
+   shadow(cx+z*x,baseY+z*(.115*d+.28),z*(4.9+lift*.3),z*(.81+.19*lift),.62/(1+lift));
+  }
+ }
+ bitmap=view.canvas;
+ const x=cx+view.x*scale,y=baseY+view.y*scale,ratio=view.scale*scale;
+ const w=view.w*ratio,h=view.h*ratio,sy=bitmap.height-view.h;
+ catBox={x,y,w,h,ratio,sy};
+ ctx.drawImage(bitmap,0,sy,view.w,view.h,x,y,w,h);
+}
 function draw(t,dt){
  ctx.clearRect(0,0,W,H);
  ctx.save();ctx.globalAlpha=1-(tray?.zoom||0);drawBed(false);ctx.restore();
  trayArt(false);
  if(job==='feed')bowl(t,false);
  drawTeaser(t,dt);
- if(bitmap){
+ if(model)drawModel();
+ else if(bitmap){
   let f=entries[renderIndex];
   const x0=cx+f.x*scale,y0=baseY+f.y*scale,w=f.w*scale,h=f.h*scale;
   catBox={x:x0,y:y0,w,h};
@@ -895,7 +960,7 @@ function draw(t,dt){
 }
 function update(stamp){
  requestAnimationFrame(update);
- const dt=Math.min(.065,(stamp-last)/1000);last=stamp;
+ const dt=clamp((stamp-last)/1000,0,model?.15:.065);last=stamp;
  if(!ready||!$('#tips').hidden||document.hidden||litter.cleaning)return;
  now+=dt;still+=dt;
  if(toastUntil&&now>toastUntil){$('#toast').hidden=true;toastUntil=0}
@@ -922,9 +987,10 @@ function onCat(x,y){
  const b=catBox;
  if(!b||x<b.x-10||x>b.x+b.w+10||y<b.y-10||y>b.y+b.h+10)return false;
  if(!bitmap)return false;
- const r=12/scale;
+ if(model&&(x<b.x||x>b.x+b.w||y<b.y||y>b.y+b.h))return false;
+ const ratio=b.ratio||scale,r=12/ratio;
  sample.clearRect(0,0,4,4);
- sample.drawImage(bitmap,(x-b.x)/scale-r,(y-b.y)/scale-r,2*r,2*r,0,0,4,4);
+ sample.drawImage(bitmap,(x-b.x)/ratio-r,(b.sy||0)+(y-b.y)/ratio-r,2*r,2*r,0,0,4,4);
  const pixels=sample.getImageData(0,0,4,4).data;
  for(let i=3;i<pixels.length;i+=4)if(pixels[i]>130)return true;
  return false;
@@ -967,7 +1033,14 @@ coverButton.onpointermove=e=>{
  }
 };
 coverButton.onclick=e=>{if(!coverDrag||e.detail===0)toggleCover();coverDrag=false};
+function followHand(e){
+ if(!model||reduced||!e.isPrimary)return;
+ hand.x=clamp((e.clientX-cx)/Math.max(90,W*.32),-1,1);
+ hand.y=clamp((baseY-235*scale-e.clientY)/Math.max(95,H*.32),-1,1);
+ hand.until=now+2.6;
+}
 canvas.onpointerdown=e=>{
+ followHand(e);
  if(!ready||!e.isPrimary)return;
  audio();canvas.setPointerCapture(e.pointerId);
  const {clientX:px,clientY:py}=e;
@@ -986,6 +1059,7 @@ canvas.onpointerdown=e=>{
  }
 };
 canvas.onpointermove=e=>{
+ followHand(e);
  const {clientX:px,clientY:py}=e;
  canvas.style.cursor=holding||teaserHold!=null?'grabbing':nearBall(px,py)||nearTeaser(px,py)?'grab':nearTray(px,py)||nearBed(px,py)||onCat(px,py)?'pointer':'default';
  if(e.pointerId===teaserHold&&teaser){
@@ -1048,12 +1122,13 @@ resize();
 load().then(()=>{
  ready=true;$('#loading').hidden=true;
  setClip('rest');pose(0);draw(0,0);last=performance.now();requestAnimationFrame(update);
- if(!standalone)loadGestures().catch(()=>{}); // Keep the four main activities playable if the extra pack is unavailable.
- if(!standalone)loadTray().catch(()=>{});
-}).catch(err=>{
+ if(!model&&!standalone&&ready)loadGestures().catch(()=>{}); // Keep the four main activities playable if the extra pack is unavailable.
+ if(!model&&!standalone&&ready)loadTray().catch(()=>{});
+}).catch(loadError);
+function loadError(err){
  console.error(err);
  const box=$('#loading');box.textContent=words[lang].error;box.style.width='240px';box.style.padding='15px';box.onclick=()=>location.reload();
-});
+}
 </script>
 </body>
 </html>

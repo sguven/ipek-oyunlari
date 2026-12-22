@@ -77,6 +77,9 @@ const root=path.resolve(__dirname,'..')
         assert.deepEqual(bad,[],width+' '+l+' '+JSON.stringify(bad))
       }
     }
+    // Even the shortest random trip from the center must have space for a
+    // complete stride between the start and stop animations.
+    await page.setViewportSize({width:1920,height:720})
     await page.reload();await page.waitForFunction(()=>ready)
     assert.equal((await state()).stars,1)
     assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false')
@@ -90,11 +93,11 @@ const root=path.resolve(__dirname,'..')
         jobs.add(job)
         positions.add(x.toFixed(2))
         const {at,size,stride}=clips[mood]
-        await frame(at+(dir<0?stride:0)+Math.floor(size/2)).ready
+        if(!model)await frame(at+(dir<0?stride:0)+Math.floor(size/2)).ready
         events(0,1)
         still=nextIdle+1
         after()
-        if(!habits.length && seen.has('nap') && !job && !pending && seen.has('wash') && seen.has('tail') && seen.has('jump'))break
+        if(!habits.length && seen.has('walk') && seen.has('nap') && !job && !pending && seen.has('wash') && seen.has('tail') && seen.has('jump'))break
       }
       return {seen:[...seen],jobs:[...jobs],positions:positions.size,done,stars}
     })
