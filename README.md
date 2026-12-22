@@ -38,7 +38,8 @@ Folder names are Turkish because they are part of each game's web address.
   `manifest.webmanifest` so it can be added to a home screen.
 - Bade moves in real time using WebGL 2. `bade/motion.js` controls the joints,
   `bade/cat-mesh.js` builds the posed surfaces, and `bade/cat-gl.js` draws the fur,
-  eyes and whiskers. Browsers without WebGL 2 load the pre-rendered animation packs.
+  eyes and whiskers. The body wears two photos, `bade/sit.webp` and `bade/stand.webp`; the outline
+  tables in `cat-mesh.js` fit the mesh to them, so change both together. Browsers without WebGL 2 load the pre-rendered animation packs.
 - Recorded voice lines live in each game's `audio/` folder, listed in `audio/manifest.json`.
 - `zeka/index.html` is generated: `zeka/build.py` combines `zeka/src.html` with the jigsaw
   pictures and sound engine from the Coloring Book. Edit `src.html`, then run
