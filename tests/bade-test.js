@@ -84,9 +84,10 @@ const root=path.resolve(__dirname,'..')
     // Step the idle planner at clip boundaries while the dialog pauses the real clock.
     await page.locator('#help').tap()
     const activity=await page.evaluate(async()=>{
-      const seen=new Set(), positions=new Set()
+      const seen=new Set(), positions=new Set(),jobs=new Set()
       for(let i=0;i<65;i++){
         seen.add(mood)
+        jobs.add(job)
         positions.add(x.toFixed(2))
         const {at,size,stride}=clips[mood]
         await frame(at+(dir<0?stride:0)+Math.floor(size/2)).ready
@@ -95,19 +96,30 @@ const root=path.resolve(__dirname,'..')
         after()
         if(!habits.length && seen.has('nap') && !job && !pending && seen.has('wash') && seen.has('tail') && seen.has('jump'))break
       }
-      return {seen:[...seen],positions:positions.size,done,stars}
+      return {seen:[...seen],jobs:[...jobs],positions:positions.size,done,stars}
     })
     for(const pose of ['walk','sit','wash','tail','jump','down','nap'])assert.ok(activity.seen.includes(pose),pose)
     assert.ok(activity.positions>1)
+    assert.ok(activity.jobs.includes('hopIn'))
     assert.equal(activity.done,0)
     assert.equal(activity.stars,1)
-    await page.evaluate(()=>{
-      pending='';job='';setClip('nap');age=duration()*.5
-    })
-    await page.locator('#resume').tap()
-    await page.locator('[data-action=pet]').tap()
+    // Start a real nap by tapping the cushion, then wake Bade with a stroke.
+    await page.setViewportSize({width:390,height:844})
+    await page.reload()
+    await page.waitForSelector('#sleep:visible')
+    const pillow=await page.evaluate(()=>[bed.x-.13*bed.w,bed.y])
+    await page.touchscreen.tap(...pillow)
+    await page.waitForFunction(()=>mood==='nap'&&age/duration()>.19)
+    assert.ok(await page.evaluate(()=>inBed&&Math.abs(cx-bed.x)<.1*bed.w&&baseY===bed.y&&done===0))
+    assert.ok(await page.locator('#sleep').isHidden())
+    const cheek=await page.evaluate(()=>[cx+dir*120*scale,baseY-88*scale])
+    await page.touchscreen.tap(...cheek)
     await page.waitForFunction(()=>mood==='nuzzle'&&done===1)
     await page.waitForFunction(()=>mood==='down'&&rev)
+    await page.waitForFunction(()=>job==='hopOut')
+    await page.locator('#sleep').tap()
+    await page.waitForFunction(()=>job==='hopIn')
+    assert.equal((await state()).stars,1)
     await page.locator('#home').tap()
     await page.waitForURL('https://ipek.test/')
     assert.equal(page.url(),'https://ipek.test/')

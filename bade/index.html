@@ -28,6 +28,9 @@ header{top:max(var(--space),env(safe-area-inset-top));left:max(var(--space),env(
 .circle{width:var(--height);height:var(--height);flex:none;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--height)*.37);font-weight:800;transition:transform .14s}
 .circle svg{width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
 .circle:active,.tile:active{transform:translateY(3px) scale(.96)}
+#sleep{position:absolute;display:grid;place-items:center;width:clamp(40px,6vmin,54px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+#sleep svg{width:67%;filter:drop-shadow(0 1px 1px #a9662633)}
+#sleep:active{transform:translate(-50%,-44%) scale(.94)}
 #name{height:var(--height);display:flex;align-items:center;gap:calc(.2 * var(--height));padding:0 calc(.34 * var(--height)) 0 calc(.26 * var(--height));border-radius:50px;margin-right:auto;cursor:help}
 #name b{font-size:calc(var(--height)*.52);letter-spacing:-.035em;font-weight:800;line-height:1;padding-top:.09em}
 .paw{width:calc(.53 * var(--height));transform:rotate(-13deg);fill:#d97d53}
@@ -71,6 +74,9 @@ nav{bottom:max(var(--space),env(safe-area-inset-bottom));left:50%;transform:tran
 <main id="room">
 <div id="wall"></div>
 <canvas id="stage" aria-label="Bade"></canvas>
+<button class="surface" id="sleep" type="button" hidden aria-keyshortcuts="5">
+<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M29 24A14 14 0 1 1 13 4a14 14 0 0 0 16 20Z" fill="#ffc557" stroke="#d78734" stroke-width="1.6" stroke-linejoin="round"/><path d="m23 4 1.8 5.2L30 11l-5.2 1.8L23 18l-1.8-5.2L16 11l5.2-1.8ZM31 15l1.2 3.1L35 19l-2.8 1L31 23l-1-3-3-1 3-1Z" fill="#cc7051"/></svg>
+</button>
 <header>
 <a class="circle surface" id="home" href="../" aria-label="Oyunlar"><svg viewBox="0 0 24 24"><path d="m2 11 9-8q1-1 2 0l9 8m-18-1v10q0 1 1 1h4v-7h6v7h4q1 0 1-1V10"/></svg></a>
 <button id="name" class="surface" aria-label="Nasıl oynanır?">
@@ -98,8 +104,8 @@ nav{bottom:max(var(--space),env(safe-area-inset-bottom));left:50%;transform:tran
 const standalone=false;
 const $=s=>document.querySelector(s), buttons=[...document.querySelectorAll('.tile')];
 const words={
- tr:{title:'İpek ve Bade',help:'Nasıl oynanır?',sound:'Ses',home:'Oyunlar',play:'Oyna',buttons:['Sev','Zıpla','Mama ver','Top at'],messages:['Bade mırıldanıyor','Bade tüyü yakaladı','Afiyet olsun Bade!','Bade pas verdi!'],tips:['Bade’nin başını ya da sırtını parmağınla okşa. Mırıltısını duyuyor musun?','Zıpla’ya bas, tüyü parmağınla gezdir. Bade peşinden koşup tüye zıplasın! Mama kabına dokun, karnını doyursun.','Yumağı at. Bade patiyle sana geri göndersin! Yumağı tutup istediğin yere atabilirsin.','Halıya dokunursan Bade oraya yürür. Dört farklı hareketle kalpleri doldur ve bir yıldız kazan.'],win:'Bir yıldız kazandın İpek!',error:'Oyun yüklenemedi. Tekrar dene.'},
- en:{title:'Ipek & Bade',help:'How to play',sound:'Sound',home:'Games',play:'Play',buttons:['Pet','Jump','Feed','Toss'],messages:['Bade is purring','Bade caught the feather','Enjoy your meal, Bade!','Bade passed it back!'],tips:['Stroke Bade’s head or back with your finger. Can you hear her purr?','Tap Jump, then drag the feather around. Bade will chase it and leap for it! Tap her bowl to give her dinner.','Toss the ball of yarn and she’ll bat it back. You can also drag it and let go!','Tap the rug to call her over. Try all four activities to fill the hearts and earn a star.'],win:'You earned a star, Ipek!',error:'Couldn’t load the game. Try again.'}
+ tr:{title:'İpek ve Bade',help:'Nasıl oynanır?',sound:'Ses',home:'Oyunlar',play:'Oyna',buttons:['Sev','Zıpla','Mama ver','Top at'],messages:['Bade mırıldanıyor','Bade tüyü yakaladı','Afiyet olsun Bade!','Bade pas verdi!'],tips:['Bade’nin başını ya da sırtını parmağınla okşa. Mırıltısını duyuyor musun?','Zıpla’ya bas, tüyü parmağınla gezdir. Bade peşinden koşup tüye zıplasın! Mama kabına dokun, karnını doyursun.','Yumağı at. Bade patiyle sana geri göndersin! Yumağı tutup istediğin yere atabilirsin.','Yatağa ya da ay düğmesine dokun, Bade yatağına girip uyusun. Uyandırmak için onu okşa.','Halıya dokunursan Bade oraya yürür. Dört farklı hareketle kalpleri doldur ve bir yıldız kazan.'],win:'Bir yıldız kazandın İpek!',error:'Oyun yüklenemedi. Tekrar dene.'},
+ en:{title:'Ipek & Bade',help:'How to play',sound:'Sound',home:'Games',play:'Play',buttons:['Pet','Jump','Feed','Toss'],messages:['Bade is purring','Bade caught the feather','Enjoy your meal, Bade!','Bade passed it back!'],tips:['Stroke Bade’s head or back with your finger. Can you hear her purr?','Tap Jump, then drag the feather around. Bade will chase it and leap for it! Tap her bowl to give her dinner.','Toss the ball of yarn and she’ll bat it back. You can also drag it and let go!','Tap the bed or the moon to tuck Bade in. Stroke her to wake her up.','Tap the rug to call her over. Try all four activities to fill the hearts and earn a star.'],win:'You earned a star, Ipek!',error:'Couldn’t load the game. Try again.'}
 };
 const stored=(k,d)=>{try{return localStorage.getItem('bade.'+k)??d}catch{return d}};
 function save(k,v){try{localStorage.setItem('bade.'+k,v)}catch{}}
@@ -109,6 +115,7 @@ let muted=stored('muted','0')==='1', stars=Number(stored('stars',0))||0, done=0;
 const label=(el,s)=>{el.setAttribute('aria-label',s);el.title=s};
 function translate(){
  const t=words[lang]; document.documentElement.lang=lang;document.title=t.title;
+ label($('#sleep'),lang==='tr'?'Bade’yi yatağına yatır':'Put Bade to bed');
  buttons.forEach((b,i)=>b.lastElementChild.textContent=t.buttons[i]);
  $('#lang').textContent=lang==='tr'?'EN':'TR';label($('#lang'),lang==='tr'?'English':'Türkçe');
  for(const id of ['help','sound','home'])label($('#'+id),t[id]);
@@ -131,6 +138,7 @@ translate();
 const backdrop=$('#wall');
 const canvas=$('#stage'), ctx=canvas.getContext('2d');
 const toys=new Image();toys.src='toys.webp';
+const cushion=new Image(),sleepButton=$('#sleep');
 const tau=Math.PI*2, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
 function smooth(a,b,v){let t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 const curve=(a,b,c,d,t)=>smooth(a,b,t)*smooth(d,c,t);
@@ -152,9 +160,11 @@ function addPack(bytes,layout){
  entries.push(...frames);
 }
 async function loadGestures(){
+ cushion.src='bed.webp';
  const r=await fetch('gestures.bin');
  if(!r.ok)throw Error(r.status);
- addPack(new Uint8Array(await r.arrayBuffer()),{down:[42],nap:[42,12],wash:[94],tail:[29,12],nuzzle:[23,12]});
+ const [bytes]=await Promise.all([r.arrayBuffer(),cushion.decode()]);
+ addPack(new Uint8Array(bytes),{down:[42],nap:[42,12],wash:[94],tail:[29,12],nuzzle:[23,12]});
 }
 const mask=document.createElement('canvas');mask.width=4;mask.height=4;
 const sample=mask.getContext('2d',{willReadFrequently:true});
@@ -232,6 +242,7 @@ let still=0,nextIdle=2.4,lastPet=-5,lastHit=-5,toastUntil=0;
 const fx=[];
 // The wand feather: once Jump is pressed it stays up and follows the child's finger; Bade chases it.
 let teaser=null,teaserHold=null;
+let bed,bedHome,bedClose,headingForBed=false,baseY=0,inBed=false;
 function resize(){
  const d=Math.min(devicePixelRatio||1,2);
  W=canvas.clientWidth;H=canvas.clientHeight;
@@ -242,6 +253,13 @@ function resize(){
  normal=Math.max(.15,Math.min((floor-topY)/447,(W-14)/1050,1.83));
  close=Math.max(.15,Math.min((floor-topY)*.975/357,(W-28)/376,1.96));
  x=clamp(x,347*normal/W,1-347*normal/W);
+ const depth=floor-topY;
+ const small=Math.min(W*.54,Math.max(W*.31,274),depth*.92);
+ const large=Math.min(W*.95,depth*1.85,1340);
+ bedHome={x:W*.045+small/2,y:topY+depth*.67,w:small};
+ bedClose={x:W*.5,y:Math.min(floor-large*.15,topY+depth*.76),w:large};
+ sleepButton.style.left=bedHome.x-small*.365+'px';
+ sleepButton.style.top=bedHome.y-small*.177+'px';
  if(ball){ball.x=clamp(ball.x,16,W-16);ball.y=Math.min(floor,ball.y)}
 }
 const sitClips=['rest','lick','pet','wash','tail'];
@@ -249,22 +267,47 @@ function seated(){return sitClips.includes(mood)}
 function lying(){return mood==='nap'||mood==='nuzzle'}
 function resting(){return ['rest','look','sniff','idle','lick','nap','tail','wash'].includes(mood)}
 function duration(){return clips[mood].size/(clips[mood].fps*rate)}
+function bedding(t,low){
+ const snug=lying()||mood==='down'||job==='turnOut';
+ const hop=job==='hopIn'||job==='hopOut';
+ const progress=clamp((t-.32)/.348);
+ const on=snug?1:hop?(job==='hopIn'?progress:1-progress):0;
+ const k=reduced?0:low;
+ bed={x:lerp(bedHome.x,bedClose.x,k),y:lerp(bedHome.y,bedClose.y,k),w:lerp(bedHome.w,bedClose.w,k)};
+ bed.h=bed.w*cushion.naturalHeight/cushion.naturalWidth;
+ bed.top=bed.y-bed.h*.61;
+ baseY=lerp(floor,bed.y,on);
+ inBed=on>.5;
+ const hideButton=snug||hop||headingForBed||pending==='nap';
+ if(sleepButton.hidden!==hideButton)sleepButton.hidden=hideButton;
+ if(!on)return;
+ // Keep the paws on the fleece as the camera moves in. The tail takes up extra room.
+ scale=lerp(scale,bed.w/748,on);
+ cx=lerp(cx,bed.x+(dir>0?38:-12)*low*scale,on);
+}
 function pose(t){
+ // Repeat just the breathing part of the nap, keeping the eyes closed between breaths.
+ if(mood==='nap'){
+  if(t<.15)t=t*.35/.15;
+  else if(t>.85)t=.73+(t-.85)*.27/.15;
+  else t=.35+.38*(1-Math.abs(((t-.15)/.14)%2-1));
+ }
  let z=seated()?1:mood==='sit'?smooth(.05,.98,rev?1-t:t):0;
  const low=lying()?1:mood==='down'?smooth(.05,.98,rev?1-t:t):0;
  let zoom=mood==='jump'?curve(.01,.33,.67,.97,t):0;
- let sc=lerp(lerp(normal,close,z),Math.min((W-18)/627,(floor-topY)/323,1.96),low);
+ let sc=lerp(normal,close,z);
  scale=lerp(sc,Math.min(sc,(floor-topY)/606),zoom);
  cx=clamp(x*W,normal*347,W-normal*347);
  cx=lerp(cx,clamp(x*W+dir*26*close,close*(dir===1?203:156),W-close*(dir===1?156:203)),z);
- cx=lerp(cx,clamp(x*W+dir*28*sc,sc*(dir===1?342:266),W-sc*(dir===1?266:342)),low);
+ baseY=floor;
+ if(clips.nap)bedding(t,low);
  const i=Math.min(clips[mood].size-1,Math.floor(t*clips[mood].size)), first=clips[mood].at+(dir<0?clips[mood].stride:0);
  const id=first+(rev?clips[mood].size-1-i:i);
  const f=frame(id);
  for(let j=1;j<10&&i+j<clips[mood].size;j++)frame(id+(rev?-j:j));
  if(!f.ok)return false;
  bitmap=f.img;renderIndex=id;
- backdrop.style.transform=reduced?'none':'scale('+(1.09+.046*z+.03*low-.09*zoom).toFixed(4)+')';
+ backdrop.style.transform=reduced?'none':'scale('+(1.09+.046*z+.22*low-.09*zoom).toFixed(4)+')';
  return true;
 }
 function setClip(name,speed=1,reverse=false){
@@ -284,6 +327,7 @@ function paintControls(){
 }
 function wish(name){
  if(!ready)return;
+ if(name!=='nap')headingForBed=false;
  if(teaser&&!['jump','walk','pet'].includes(name))dropTeaser();
  if(name==='pet'&&job==='pet'){sound('purr');return}
  if(name!=='walk')goal=null;
@@ -291,8 +335,8 @@ function wish(name){
  if(job==='groom'||mood==='nap'){
   // Finish lifting the head or putting the paw down before changing posture.
   let t=age/duration();
-  if(mood==='nap'&&t>.33&&t<.77)t=.77;
-  rate=2;age=t*duration();return;
+  if(mood==='nap')t=Math.max(t,.85);
+  rate=mood==='nap'?1.2:2;age=t*duration();return;
  }
  if(resting()&&!job)dispatch();
 }
@@ -311,6 +355,8 @@ function dispatch(){
   job='rise';setClip('sit',1.3,true);
  }else if(a==='walk'){
   pending='';travel();
+ }else if(a==='nap'){
+  pending='';approachBed();
  }else{
   pending='';job=a;
   if(a==='ball')ball=null;
@@ -320,11 +366,28 @@ function dispatch(){
    route={start:x,end:clamp(x+dir*(90+Math.random()*116)*normal/W,margin,1-margin)};
    setClip('jump',.95+Math.random()*.13);
   }
-  if(a==='nap')setClip('down');
   if(a==='feed'){setClip('eat');note(560,.17,.08);note(880,.17,.04,.09)}
   if(a==='ball'){setClip('bat');sound('tap')}
  }
  paintControls();
+}
+function approachBed(){
+ // Walk up to the front edge on wide screens, then hop over the bolster.
+ const margin=347*normal/W;
+ const edge=clamp((bedHome.x+.64*bedHome.w)/W,margin,1-margin);
+ headingForBed=true;
+ if((x-edge)*W>normal*96){goal=edge;travel();return}
+ goal=null;
+ if((bedHome.x-x*W)*dir<-normal*18){
+  job='turn';setClip('turn',1.32);return;
+ }
+ headingForBed=false;job='hopIn';setClip('jump',1.22);
+}
+function leaveBed(){
+ if(dir<0){job='turnOut';setClip('turn',1.4);return}
+ const margin=347*normal/W;
+ x=clamp((bedHome.x+.65*bedHome.w)/W,margin,1-margin);
+ job='hopOut';setClip('jump',1.24);
 }
 function travel(){
  const min=347*normal/W,max=1-min;
@@ -365,8 +428,11 @@ function explore(){
 }
 function after(){
  if(mood==='turn'){
-  dir*=-1;job='';
+  dir*=-1;
+  if(job==='turnOut'){leaveBed();return}
+  job='';
   if(pending){dispatch();return}
+  if(headingForBed){approachBed();return}
   if(goal!=null){travel();return}
   idle();return;
  }
@@ -376,23 +442,29 @@ function after(){
    route.start=x;route.n=-8/28;route.weight=8/28;
    setClip('stop',1.3);return;
   }
-  if(mood==='walk'){route.index++;if(teaser)retarget()}
+  if(mood==='walk'){route.index++;if(teaser&&!teaser.leave)retarget()}
   if(mood!=='stop'){setClip(route.index<route.n?'walk':'stop',1.19);return}
   x=route.end;route=null;if(pending!=='walk')goal=null;
+  if(headingForBed){approachBed();return}
   idle();dispatch();return;
+ }
+ if(job==='hopIn'){
+  if(pending){leaveBed();return}
+  job='nap';setClip('down');return;
  }
  if(mood==='sit'){
   idle(!rev);dispatch();return;
  }
  if(mood==='down'){
-  if(rev)idle();
-  else{job='';setClip('nap',.78+Math.random()*.21)}
+  if(rev){leaveBed();return}
+  job='';setClip('nap',.25+Math.random()*.04);
+  $('#announce').textContent=lang==='tr'?'Bade yatağında uyuyor.':'Bade is asleep in her bed.';
   dispatch();return;
  }
  if(lying()){
   job='';
   if(pending)dispatch();
-  else{job='rise';setClip('down',1.03,true)}
+  else{job='rise';setClip('down',1.18,true)}
   return;
  }
  if(job){
@@ -423,7 +495,8 @@ function reward(index){
 }
 function events(a,t){
  const crosses=v=>a<v&&t>=v;
- if(job==='pet'&&crosses(.23)){reward(0);scatter('heart',cx+dir*(seated()?82:158)*scale,floor-(lying()?161:275)*scale,3)}
+ if(job==='pet'&&crosses(.23)){reward(0);scatter('heart',cx+dir*(seated()?82:158)*scale,baseY-(lying()?161:275)*scale,3)}
+ if((job==='hopIn'||job==='hopOut')&&crosses(.67))sound('land');
  if(job==='pounce'){
   x=lerp(route.start,route.end,clamp((t-.32)/.348));
   if(crosses(.67))sound('land');
@@ -633,16 +706,35 @@ function drawEffects(dt){
   }
  }
 }
+// Trace the front piping in the original 2142 x 734 image. The tail and paws
+// can sink behind the near edge without covering the back of the bed.
+const rim=new Path2D('M0 105 L105 155 C103 245 225 212 283 319 C345 423 396 496 1071 503 C1746 496 1797 423 1859 319 C1917 212 2039 245 2037 155 L2142 105 V734 H0Z');
+function drawBed(front){
+ if(!bed)return;
+ const {x,y,w,h,top}=bed;
+ ctx.save();
+ if(!front){
+  shadow(x,top+h*.935,w*.55,h*.127,.34);
+  shadow(x,top+h*.932,w*.44,h*.084,.51);
+ }
+ ctx.translate(x-w/2,top);ctx.scale(w/2142,h/734);
+ if(front)ctx.clip(rim);
+ ctx.drawImage(cushion,0,0,2142,734);
+ ctx.restore();
+ if(!front&&inBed&&mood!=='jump')shadow(cx,y,w*.34,h*.128,lying()?.44:.22);
+}
 function draw(t,dt){
  ctx.clearRect(0,0,W,H);
+ drawBed(false);
  if(job==='feed')bowl(t,false);
  drawTeaser(t,dt);
  if(bitmap){
   let f=entries[renderIndex];
-  const x0=cx+f.x*scale,y0=floor+f.y*scale,w=f.w*scale,h=f.h*scale;
+  const x0=cx+f.x*scale,y0=baseY+f.y*scale,w=f.w*scale,h=f.h*scale;
   catBox={x:x0,y:y0,w,h};
   ctx.drawImage(bitmap,x0,y0,w,h);
  }
+ if(inBed)drawBed(true);
  if(job==='feed')bowl(t,true);
  drawBall(t);drawEffects(dt);
 }
@@ -680,11 +772,22 @@ function onCat(x,y){
  return false;
 }
 function nearBall(x,y){return ball&&Math.hypot(ball.x-x,ball.y-y)<Math.max(32,ball.r*1.5)}
+function nearBed(px,py){
+ return bed&&!sleepButton.hidden && Math.hypot((px-bed.x)/(.50*bed.w),(py-bed.top-bed.h*.52)/(.5*bed.h))<=1;
+}
+function putToBed(){
+ if(!ready||!clips.nap||sleepButton.hidden)return;
+ audio();holding=pressed=teaserHold=null;ball=null;
+ wish('nap');note(523,.28,.04);note(392,.42,.045,.14);
+}
+sleepButton.onclick=putToBed;
 canvas.onpointerdown=e=>{
  if(!ready||!e.isPrimary)return;
  audio();canvas.setPointerCapture(e.pointerId);
  const {clientX:px,clientY:py}=e;
- if(teaser&&!teaser.leave&&(nearTeaser(px,py)||!onCat(px,py))){
+ if(nearBed(px,py)&&!onCat(px,py)&&!nearBall(px,py)&&!nearTeaser(px,py)){
+  putToBed();
+ }else if(teaser&&!teaser.leave&&(nearTeaser(px,py)||!onCat(px,py))){
   teaserHold=e.pointerId;moveTeaser(px,py);sound('tap');
  }else if(nearBall(px,py)){
   holding=e.pointerId;trace={x:px,y:py,t:e.timeStamp};ball.vx=ball.vy=0;
@@ -696,7 +799,7 @@ canvas.onpointerdown=e=>{
 };
 canvas.onpointermove=e=>{
  const {clientX:px,clientY:py}=e;
- canvas.style.cursor=holding||teaserHold!=null?'grabbing':nearBall(px,py)||nearTeaser(px,py)?'grab':onCat(px,py)?'pointer':'default';
+ canvas.style.cursor=holding||teaserHold!=null?'grabbing':nearBall(px,py)||nearTeaser(px,py)?'grab':nearBed(px,py)||onCat(px,py)?'pointer':'default';
  if(e.pointerId===teaserHold&&teaser){
   moveTeaser(px,py);
  }else if(e.pointerId===holding&&ball){
@@ -730,7 +833,7 @@ $('#sound').onclick=()=>{
 };
 function tips(enabled){
  $('#tips').hidden=!enabled;
- for(const target of [$('nav'),$('header')])target.inert=enabled;
+ for(const target of [$('nav'),$('header'),sleepButton])target.inert=enabled;
  if(enabled){$('#resume').focus();if(ac)ac.suspend().catch(()=>{})}
  else {audio();$('#help').focus()}
 }
@@ -740,6 +843,7 @@ $('#tips').onclick=e=>{if(e.target===$('#tips'))tips(false)};
 window.onkeydown=e=>{
  if(!$('#tips').hidden){if(e.key==='Escape')tips(false);return}
  if(e.repeat)return;
+ if(e.key==='5')putToBed();
  const i=['1','2','3','4'].indexOf(e.key);
  if(i!==-1)buttons[i].click();
  if(e.key===' '&&document.activeElement===document.body){e.preventDefault();buttons[1].click()}
@@ -753,7 +857,7 @@ resize();
 load().then(()=>{
  ready=true;$('#loading').hidden=true;
  setClip('rest');pose(0);draw(0,0);last=performance.now();requestAnimationFrame(update);
- if(!standalone&&!reduced)loadGestures().catch(()=>{}); // Optional, keep playing on a slow or failed download.
+ if(!standalone)loadGestures().catch(()=>{}); // Keep the four main activities playable if the extra pack is unavailable.
 }).catch(err=>{
  console.error(err);
  const box=$('#loading');box.textContent=words[lang].error;box.style.width='240px';box.style.padding='15px';box.onclick=()=>location.reload();

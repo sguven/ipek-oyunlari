@@ -27,7 +27,7 @@ EN/TR toggle (Letter Islands and Ice Cream Shop are Turkish only; Little House s
 | `kukla/` | Puppet Theatre | Drag the bear, dance and replay a 20-second puppet show |
 | `dondurma/` | Ipek’s Ice Cream Shop | Five illustrated orders and a free-play sundae, with recorded Turkish prompts, touch controls and animated hints |
 | `saklambac/` | Ipek’s Hide & Seek | Tap or hold to count to 5, 7 or 10. Look for Ece, Can and Defne in three illustrated scenes. Replays move every child. The Turkish version reuses Number Train’s voice clips. |
-| `bade/` | Ipek & Bade | Stroke a calico cat, feed her, help her jump and play with a ball of yarn. Try all four to earn a star. |
+| `bade/` | Ipek & Bade | Stroke Bade, feed her, help her jump and play with a ball of yarn to earn a star. Tap her bed or the moon to tuck her in for a nap. |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
