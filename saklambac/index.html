@@ -836,6 +836,7 @@ window.addEventListener('keydown',e=>{
 $('prev').onclick=()=>{unlock();pick(-1)};
 $('next').onclick=()=>{unlock();pick(1)};
 $('lang').onclick=()=>{
+  stopVoice();
   state.lang=tr()?'en':'tr';
   const url=new URL(location.href);url.searchParams.set('lang',state.lang);
   try{history.replaceState(null,'',url)}catch{}
