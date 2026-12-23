@@ -32,7 +32,7 @@ const assert=require('node:assert/strict')
         for(const side of [-1,1]){
           const a=badeMotion(name,.45,side,clip.size/clip.fps,{x:0,y:0,chest:0})
           const m=rig(a)
-          if(!m.vertices.every(Number.isFinite)||!m.indices.every(i=>i<m.vertices.length/14))throw Error(name)
+          if(!m.vertices.every(Number.isFinite)||!m.indices.every(i=>i<m.vertices.length/16))throw Error(name)
           if(m.bounds[2]-m.bounds[0]>10&&m.bounds[3]-m.bounds[1]>10)visible++
         }
       }
