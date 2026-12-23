@@ -210,21 +210,24 @@ function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 const CLIPS={base:'audio/',map:null};
+/* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
+const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
+const voiceDir=()=>S.lang==='tr'?curVoice():'en';
 try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;renderVoiceSel()}}).catch(()=>{})}catch(e){}
 function curVoice(){const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]}
-const ownVoice=()=>S.lang==='tr'&&!!CLIPS.map;
+const ownVoice=()=>!!CLIPS.map;
 const clipBufs={};
-function clipBuf(id){const a=audioCtx(),k=curVoice()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
+function clipBuf(id){const a=audioCtx(),k=voiceDir()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
   if(!clipBufs[k]){clipBufs[k]=fetch(CLIPS.base+k+'.mp3').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));clipBufs[k].catch(()=>{delete clipBufs[k]})}
   return clipBufs[k]}
 let clipGen=0,clipSrc=null,clipChain=Promise.resolve();
 function stopClips(){clipGen++;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null}
 function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res()};clipSrc=s;try{s.start()}catch(e){res()}})}
-function playClips(parts,queue){if(!queue){stopClips();clipChain=Promise.resolve()}const gen=clipGen,loads=parts.map(p=>clipBuf(CLIPS.map.clips[p]));loads.forEach(p=>p.catch(()=>{}));
+function playClips(parts,queue){if(!queue){stopClips();clipChain=Promise.resolve()}const gen=clipGen,loads=parts.map(p=>clipBuf(clipMap()[p]));loads.forEach(p=>p.catch(()=>{}));
   clipChain=clipChain.then(async()=>{for(let i=0;i<loads.length;i++){if(gen!==clipGen)return;let b;try{b=await loads[i]}catch(e){continue}await playBuf(b,gen);if(i<loads.length-1)await new Promise(r=>setTimeout(r,140))}}).catch(()=>{})}
 function say(t,queue){
   if(!S.sound)return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean);if(!parts.length)return;
-  if(ownVoice()&&parts.every(p=>CLIPS.map.clips[p])){try{speechSynthesis.cancel()}catch(e){}playClips(parts,queue);return}
+  if(ownVoice()&&parts.every(p=>clipMap()[p])){try{speechSynthesis.cancel()}catch(e){}playClips(parts,queue);return}
   if(!hasTTS)return;const v=VOICE[S.lang];if(!v)return;if(!queue)stopClips();
   try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(parts.join(' '));u.voice=v;u.lang=v.lang;u.rate=S.lang==='tr'?.9:.92;u.pitch=1.12;speechSynthesis.speak(u)}catch(e){}
 }

@@ -144,6 +144,8 @@ const canvas=document.createElement('canvas'), voice=new Audio(), done=new Set()
 const speechLines=["Miyav! Kedinin karnı doydu.", "Lamba ışıl ışıl.", "Lamba söndü.", "Müzik kutusu çalıyor.", "Hamur dönüyor, dönüyor!", "Kurabiyeler hazır! Hadi paylaşalım.", "Çay demlendi.", "Bak, çiçekler açtı!", "Merhaba, minik kelebek!", "Kuş yemeğini buldu.", "Merhaba İpek! Minik kedi acıkmış. Ona mama verir misin?", "Lambaya dokunup ışığı yakalım.", "Biraz müzik dinleyelim mi? Müzik kutusuna dokun.", "Hadi İpek, kurabiye hamurunu karıştıralım.", "Şimdi fırına dokun. Kurabiyeler pişsin!", "Çayın yanına kurabiye çok yakışır. Çay hazırlar mısın?", "Çiçekler susamış. Onları sulayalım mı?", "Rengârenk kelebek nerede? Hadi bulalım!", "Minik kuşa yem verir misin?", "Salondaki üç yıldızı da topladın! Hadi mutfağa gidelim.", "Mutfakta her şey hazır! Şimdi bahçeye çıkalım.", "Bahçe ne güzel oldu! Salona uğrayalım mı?", "Tebrikler İpek! Dokuz yıldızı da topladın! Şimdi istediğin gibi oynayabilirsin.", "Salondaki yıldızları bulalım mı? Salon düğmesine dokun.", "Mutfakta başka neler var? Mutfak düğmesine dokun.", "Hadi bahçeye çıkalım. Bahçe düğmesine dokun."]
 const clipIds=["1c71622329bb", "0e80499340b8", "670c1e2b3867", "9471217b19ec", "632ea6970fea", "22addf535bdb", "12fcc3d0d485", "f7ce101ccb38", "a8d595ee6607", "f41b7f0ba311", "fd67494fb2c5", "da6cee0a2a6f", "7c541ee475e3", "ca1306dd9021", "f9094524dc25", "2c90dbcdd6d0", "d87b0556d0c6", "dbc0c2e6a4a6", "ee333721b08d", "11c3fd2ae59f", "eecec8faf5f5", "2c949f40eaee", "ffabb6aca859", "c899e383d143", "0b16077f6488", "0d4b1720330f"]
 const english=['The kitten is hungry. Can you feed it?', 'Turn on the lamp.', 'Tap the music box.', 'Mix the cookie dough.', 'Bake the cookies.', 'Make some tea.', 'Water the flowers.', 'Find the butterfly.', 'Feed the bird.', 'Three stars! Let’s visit the kitchen.', 'Let’s go to the garden!', 'Let’s visit the living room!', 'Nine stars! Now play wherever you like.', 'Tap the living room.', 'Tap the kitchen.', 'Tap the garden.']
+// recorded English lines, in the same order as speak(n) reads them
+const enIds=["fb4450f1f5d1", "e2e6dcfedc8b", "70422b6617bc", "3ee9e5c8212c", "b1546273b38a", "021efd420546", "19bc0927a1fc", "2c0d36e5493e", "15253be9fdd7", "e52436e6ac5b", "4c631a6ae707", "bf962fb0fb46", "8ce64cc99a78", "81def7126d31", "d940bfe130f5", "2682de1b20b7", "aa6c6990edd5", "a88f07a57f67", "c36fee9b8281", "759a63e4d4f1", "5b6d153c27a9", "c3dd7e4780a5", "946d9ba3032f", "a2446ff278e5", "a0c6d0b161c1", "d04320c8abf3"]
 let house,follow,lastLine,sequence=0
 try{
  house=makeHouse(canvas,(i,x,y,size)=>{
@@ -164,13 +166,9 @@ function speak(n,next){
  const current=sequence
  const after=()=>{if(current===sequence&&next)follow=setTimeout(next,450)}
  if(!sound){if(next)follow=setTimeout(next,2300);return}
- if(lang==='tr'){
-  voice.src='audio/kadin/'+clipIds[n]+'.mp3'
-  voice.onended=after
-  voice.play().catch(e=>{if(e.name!=='AbortError')after()})
- }else if(window.speechSynthesis){
-  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;u.onend=after;u.onerror=after;speechSynthesis.speak(u)
- }else if(next)follow=setTimeout(next,2500)
+ voice.src=lang==='tr'?'audio/kadin/'+clipIds[n]+'.mp3':'audio/en/'+enIds[n]+'.mp3'
+ voice.onended=after
+ voice.play().catch(e=>{if(e.name!=='AbortError')after()})
 }
 function guide(){
  const i=actions[room].find(i=>!done.has(i))

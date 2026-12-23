@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Record Turkish lines for a game with the same natural female voice as the other games.
+"""Record spoken lines for a game with a Microsoft Edge neural voice.
+
+English lines (SES_LANG=en) are all made with this tool. The main Turkish voice of the games is
+made with tools/ses-anne.py; here Turkish is Emel, used for letters and syllables (harf/) and drafts.
 
 Usage:
     pip install edge-tts          (ffmpeg must be installed too)
@@ -16,17 +19,28 @@ A line can pick another voice and/or speed with a prefix, e.g.
 "@tr-TR-AhmetNeural|Ben Yılmaz!" or "@-30%|ba" (slower, for letters and syllables);
 the prefix is not part of the text. Defaults for a whole run can be set with the
 environment variables SES_DIR (the voice folder, e.g. emma), SES_VOICE, SES_RATE (e.g. -10%) and SES_PITCH (e.g. -2Hz);
+SES_LANG=en records English lines: audio/en/<id>.mp3, listed under "en" in the manifest, voice
+en-US-AvaMultilingualNeural at -8%.
 SES_JOBS=8 records several lines at once, SES_PRUNE=1 removes the game's clips whose
 sentence is not in the given lines (use it with the full list of a game's lines). Audio is trimmed, loudness normalised to
 -16 LUFS and saved as 24 kHz mono MP3, like the existing clips.
 """
 import asyncio, hashlib, json, os, subprocess, sys, tempfile
 
-VOICE = os.environ.get('SES_VOICE', 'tr-TR-EmelNeural')
-RATE = os.environ.get('SES_RATE', '+0%')
+EN = os.environ.get('SES_LANG') == 'en'
+VOICE = os.environ.get('SES_VOICE', 'en-US-AvaMultilingualNeural' if EN else 'tr-TR-EmelNeural')
+RATE = os.environ.get('SES_RATE', '-8%' if EN else '+0%')
 PITCH = os.environ.get('SES_PITCH', '+0Hz')
 # a game can offer several voices: each is a folder in <game>/audio/ (default 'kadin'), listed in the manifest's "voices"
-DIR = os.environ.get('SES_DIR', 'kadin')
+DIR = 'en' if EN else os.environ.get('SES_DIR', 'kadin')
+
+
+def spoken(text):
+    """What the voice reads: Turkish names spelled so an English voice says them right (not 'eye-pek')."""
+    if EN:
+        for name, say in {'Ipek': 'Eepek', 'Yılmaz': 'Yilmaz', 'Bıcır': 'Bijir'}.items():
+            text = text.replace(name, say)
+    return text
 
 
 def clip_id(text):
@@ -40,7 +54,7 @@ async def synth(text, voice, out_mp3, rate='+0%', pitch='+0Hz'):
         raw = os.path.join(td, 'raw.mp3')
         for attempt in range(4):
             try:
-                await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, proxy=proxy).save(raw)
+                await edge_tts.Communicate(spoken(text), voice, rate=rate, pitch=pitch, proxy=proxy).save(raw)
                 if os.path.getsize(raw) > 0:
                     break
             except Exception as e:  # network hiccup: retry
@@ -71,7 +85,8 @@ async def main():
     man = {'voices': ['kadin'], 'clips': {}}
     if os.path.exists(mpath):
         man = json.load(open(mpath, encoding='utf-8'))
-    if DIR not in man.setdefault('voices', []):
+    clips = man.setdefault('en', {}) if EN else man['clips']
+    if not EN and DIR not in man.setdefault('voices', []):
         man['voices'].append(DIR)
     todo = []
     keep = set()
@@ -87,7 +102,7 @@ async def main():
         cid = clip_id(line)
         keep.add(line)
         out = os.path.join(audio, DIR, cid + '.mp3')
-        if man['clips'].get(line) == cid and os.path.exists(out):
+        if clips.get(line) == cid and os.path.exists(out):
             continue
         todo.append((line, voice, rate, cid, out))
     sem = asyncio.Semaphore(int(os.environ.get('SES_JOBS', '1')))
@@ -96,21 +111,21 @@ async def main():
         line, voice, rate, cid, out = item
         async with sem:
             await synth(line, voice, out, rate, PITCH)
-        man['clips'][line] = cid
+        clips[line] = cid
         print('  +', line)
     await asyncio.gather(*(one(t) for t in todo))
     made = len(todo)
     if os.environ.get('SES_PRUNE') == '1':
-        for line in [l for l in man['clips'] if l not in keep]:
-            cid = man['clips'].pop(line)
-            for v in man['voices']:
+        for line in [l for l in clips if l not in keep]:
+            cid = clips.pop(line)
+            for v in (['en'] if EN else man['voices']):
                 f = os.path.join(audio, v, cid + '.mp3')
                 if os.path.exists(f):
                     os.remove(f)
             print('  -', line)
     with open(mpath, 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
-    print(f'{game}: {made} new clip(s), {len(man["clips"])} in total')
+    print(f'{game}: {made} new clip(s), {len(clips)} in total')
 
 
 asyncio.run(main())

@@ -444,9 +444,10 @@ function burst(x,y,large=false){
     bit.animate(move,{duration:large?1650+Math.random()*1350:725,delay:large?Math.random()*660:0,easing:large?'ease-in':'ease-out',fill:'both'}).onfinish=()=>bit.remove();
   }
 }
-// Turkish numbers and encouragement come from the same recordings as Number Train.
+// Numbers and encouragement come from the same recordings as Number Train, in both languages.
 // Web Audio also works without a speech voice installed. Never queue two narrators.
 const clips=["a13f6988fb0f","cac36e0af2f4","f8db3c4ffcd9","6a31bc8cdd3f","83523ca590b2","563768d0dc1d","cc5be61b16b8","db640938e0b3","855541a61470","a1d9c04ea506","92b7bcbac139","ed0636017a22","b9db92aa9242","b7da535d0f28","b7546e9dde51","48d72dba43d2"];
+const enClips=["fe05bcdcdc49", "ad782ecdac77", "b802f384302c", "9f8f7eec5dea", "4db2c1df4610", "bec9703f7a45", "a00bbe560e6b", "d479fa0ef925", "b4ddce182ecf", "dd3562449147", "12a69e97d586", "a2d4f4d7785d", "e65e8c750455", "b7da535d0f28", "559b1abf4a98", "12532d83ae47"];
 const words=['one','two','three','four','five','six','seven','eight','nine','ten','Ready or not, here I come!','Great job!','Wonderful!','Bravo!','You did it!','Well done!'];
 const turkish=['bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on','Gözlerini aç, dikkatle bak.','Aferin!','Harika!','Bravo!','Süpersin!','Çok güzel!'];
 const recordings=new Map();
@@ -469,15 +470,16 @@ function unlock(){
   }catch{}
 }
 function loadVoice(i){
-  if(!context || !state.sound || !tr())return;
-  if(!recordings.has(i)){
-    const task=fetch('../sayi-treni/audio/kadin/'+clips[i]+'.mp3').then(r=>{
+  if(!context || !state.sound)return;
+  const key=(tr()?'kadin/'+clips[i]:'en/'+enClips[i]);
+  if(!recordings.has(key)){
+    const task=fetch('../sayi-treni/audio/'+key+'.mp3').then(r=>{
       if(!r.ok)throw new Error('No audio');
       return r.arrayBuffer();
-    }).then(data=>context.decodeAudioData(data)).catch(()=>{recordings.delete(i);return null});
-    recordings.set(i,task);
+    }).then(data=>context.decodeAudioData(data)).catch(()=>{recordings.delete(key);return null});
+    recordings.set(key,task);
   }
-  return recordings.get(i);
+  return recordings.get(key);
 }
 function stopVoice(){
   voiceId++;
@@ -603,7 +605,7 @@ function start(){
     preload.src=src+'.webp';
   }
   const limit=world().goal;
-  if(tr())for(let n=0;n<clips.length;n++)if(n<limit||n>=10)loadVoice(n);
+  for(let n=0;n<clips.length;n++)if(n<limit||n>=10)loadVoice(n);
   $('counting').classList.add('closing');
   $('counting').getBoundingClientRect();
   $('counting').classList.remove('closing');
