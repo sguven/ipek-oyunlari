@@ -92,6 +92,8 @@ const fails = []; const check = (ok, m) => { if (!ok) fails.push(m); };
           if (wrongs) { await draw([{ x: tb.x + 10, y: tb.y + tb.height - 10 }, { x: tb.x + 30, y: tb.y + tb.height - 15 }]); await stays(s, 'köşeye karalama çizim sayıldı'); }
           const pts = await page.evaluate(() => __sayi.tracePath());
           check(new Set(pts.map(p => p.s)).size === await page.evaluate(N => __sayi.strokes(N).length, N), `${tag}: ${N}: çizgi sayısı`);
+          // a numeral drawn only most of the way (each stroke stops before its last bit) is not finished yet
+          if (wrongs) { for (const stn of [...new Set(pts.map(p => p.s))]) { const a = pts.filter(p => p.s === stn); await draw(a.slice(0, Math.max(2, Math.floor(a.length * 0.8)))); } await stays(s, `${N}: yarım çizim tamamlandı sayıldı`); }
           for (const stn of [...new Set(pts.map(p => p.s))]) await draw(pts.filter(p => p.s === stn));
           await until(i => __sayi.G.i > i || __sayi.G.q.ok, s.i, 3000).catch(() => fails.push(`${tag}: ${N}: sayı yazma tamamlanmadı`));
         } else if (k === 'match') {
