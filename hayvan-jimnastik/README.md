@@ -43,6 +43,14 @@ içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({
   2. yanlışta doğru kart parlar, 3. yanlışta gösterilir ve çocuk dokunarak tamamlar. 5 turun 4'ü ilk denemede doğruysa seviye artar,
   arka arkaya 2 zorlanılan turda sessizce iner. Kurallar `games/dil/rounds.js` ve `core/adaptive.js` içinde.
 
+## Fen: "Kim Nerede Yaşar, Ne Yer?"
+
+- Ortadaki hayvan kartı doğru eve ya da yiyeceğe sürüklenir; sürüklemeden hedefe dokunmak da yeter (hayvana dokunup sonra hedefe dokunmak da çalışır).
+- 1. seviye: 2 ev, 2. seviye: 3 ev, 3. seviye: yiyecek eşleştirme. Eşler `content/fen.json` içinde.
+- Bir turda savunulabilir iki cevap olmaz: ev turunda `notWith`, yiyecek turunda yalnızca `distractors` gösterilir (ör. ayı fındık ve ot da yer, onun turunda yalnızca bambu çıkar). Testler bunu 900 rastgele turda dener.
+- Her doğru eşleşme kısa, şaşırtıcı bir bilgiyle biter; her bilginin kaynağı `content/FACTS.md` içinde (test, kaynaksız bilgi cümlesi kalırsa düşer).
+- Yeni hayvanlar (arı, balık, kuş, ayı, panda, sincap) Dil oyununa girmez; Dil yalnızca `lines.name` olan hayvanları kullanır.
+
 ## Ses
 
 - Anlatıcı: projenin seçtiği "sevecen anne" sesi (VoxCPM2, sabit bir referans kaydın devamı olarak üretilir; gerçek bir kişiye ait değildir).

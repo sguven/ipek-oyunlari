@@ -78,6 +78,30 @@ async function unit() {
   // hiç sesi olmayan bir hayvan listesinde 1. seviye 2. seviye gibi oynanır
   assert.strictEqual(makeRound(1, zoo, { rnd, soundOk: () => false }).level, 2);
 
+
+  // Fen: hiçbir turda savunulabilir ikinci cevap yok; seçenek sayıları; bilgi cümlesi her eşte var
+  const { makeFenRound, ambiguous } = await imp('hayvan-jimnastik/games/fen/rounds.js');
+  const fen = JSON.parse(fs.readFileSync(path.join(GAME, 'content/fen.json'), 'utf8'));
+  const lineIds = new Set(lines.map((l) => l.id));
+  for (const p of [...fen.homes, ...fen.meals]) { assert(Z[p.animal], 'fen hayvanı animals.json içinde yok: ' + p.animal); for (const k of ['ask', 'right', 'fact']) assert(lineIds.has(p.lines[k]), 'fen cümlesi yok: ' + p.lines[k]); }
+  for (const t of [...fen.places, ...fen.foods]) assert(lineIds.has(t.line), 'fen cümlesi yok: ' + t.line);
+  const facts = fs.readFileSync(path.join(GAME, 'content/FACTS.md'), 'utf8');
+  for (const p of [...fen.homes, ...fen.meals]) { const txt = lines.find((l) => l.id === p.lines.fact).text; assert(facts.includes(txt), 'bilgi FACTS.md içinde kaynaksız: ' + txt); }
+  last = null;
+  for (let i = 0; i < 900; i++) {
+    const lv = 1 + (i % 3), rd = makeFenRound(lv, fen, { rnd, last });
+    assert(rd.options.includes(rd.target)); assert.strictEqual(new Set(rd.options).size, rd.options.length); assert(rd.options.length >= 2 && rd.options.length <= 4);
+    assert(!ambiguous(rd, fen), 'iki savunulabilir cevap: ' + JSON.stringify(rd));
+    if (lv < 3) { assert.strictEqual(rd.kind, 'home'); assert.strictEqual(rd.options.length, lv + 1); }
+    else { assert.strictEqual(rd.kind, 'meal'); assert(rd.options.every((o) => fen.foods.some((f) => f.id === o))); }
+    if (rd.kind === 'meal' && rd.animal === 'ayi') assert(!rd.options.includes('findik') && !rd.options.includes('ot'), 'ayı turunda fındık/ot');
+    if (rd.kind === 'meal' && rd.animal === 'panda') assert(!rd.options.includes('balik_yem') && !rd.options.includes('ot'), 'panda turunda balık/ot');
+    if (rd.kind === 'home' && rd.animal === 'kus') assert(!rd.options.includes('ahir') && !rd.options.includes('in'), 'kuş turunda ahır/in');
+    last = rd.animal;
+  }
+  // Dil yalnızca adı kayıtlı hayvanları kullanır
+  assert(zoo.filter((a) => a.lines && a.lines.name).every((a) => !['ari', 'balik', 'kus', 'ayi', 'panda', 'sincap'].includes(a.id)));
+
   const { check: kontrol } = await imp('tools/hayvan-jimnastik-kontrol.mjs');
   const k = kontrol();
   check(!k.errors.length, 'eksik dosya kontrolü: ' + k.errors.join(' | '));
@@ -134,7 +158,7 @@ async function run(browser, base, dev) {
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-2-kapilar.png`) });
 
     // hazır olmayan kapı: nazik cümle, modül yüklenmez
-    await tapEl('.door[data-game="fen"]');
+    await tapEl('.door[data-game="mantik"]');
     await page.waitForFunction(() => __hj.audio.played.at(-1) === 'kapi_yakinda', null, { timeout: 5000 }).catch(() => fails.push(`${tag}: yakında cümlesi yok`));
     check(await H(() => __hj.screen) === 'home', `${tag}: hazır olmayan kapı açıldı`);
 
@@ -142,7 +166,7 @@ async function run(browser, base, dev) {
     await tapEl('.door[data-game="dil"]');
     await page.waitForFunction(() => __hj.dil && __hj.dil.round && document.querySelectorAll('.choice').length, null, { timeout: 8000 });
     check(reqs.some((u) => /games\/dil\/index\.js/.test(u)), `${tag}: oyun modülü yüklenmedi`);
-    check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\//.test(u)), `${tag}: başka oyun modülü yüklendi`);
+    check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\/|content\/fen\.json/.test(u)), `${tag}: başka oyun modülü yüklendi`);
     const R = () => H(() => ({ ...__hj.dil.round, mistakes: __hj.dil.mistakes, busy: __hj.dil.busy, level: __hj.ctx.level.level }));
     let r = await R();
     check(r.level === 1 && r.kind === 'sound' && r.options.length === 2, `${tag}: 1. seviye turu yanlış ${JSON.stringify(r)}`);
@@ -262,6 +286,79 @@ async function run(browser, base, dev) {
   await ctx.close();
 }
 
+// Fen oyunu: 2 ev, ipucu basamakları, sürükleyerek doğru eve götürme, bilgi cümlesi, 3 ev, yiyecek turu
+async function fenRun(browser, base, dev) {
+  const tag = dev.name + '/fen';
+  const ctx = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, hasTouch: dev.mobile, isMobile: dev.mobile, locale: 'tr-TR' });
+  const page = await ctx.newPage(), errs = [], reqs = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+  page.on('request', (q) => reqs.push(q.url()));
+  const H = (fn, arg) => page.evaluate(fn, arg);
+  const tapEl = async (sel) => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error('görünmüyor: ' + sel); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); };
+  const R = () => H(() => ({ ...__hj.fen.round, mistakes: __hj.fen.mistakes, busy: __hj.fen.busy, level: __hj.ctx.level.level }));
+  const next = async (prev) => { await page.waitForFunction((p) => __hj.fen && __hj.fen.round && !__hj.fen.busy && JSON.stringify(__hj.fen.round) !== p && document.querySelectorAll('.target:not(.dim)').length > 1, prev, { timeout: 25000 }); return R(); };
+  const J = () => H(() => JSON.stringify(__hj.fen.round));
+  const drag = async (to) => H((to) => {
+    const m = document.querySelector('.mover'), t = document.querySelector(`.target[data-target="${to}"]`).getBoundingClientRect(), a = m.getBoundingClientRect();
+    const ev = (type, x, y) => m.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, clientX: x, clientY: y, pointerType: 'touch' }));
+    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = t.left + t.width / 2, y1 = t.top + t.height / 2;
+    ev('pointerdown', x0, y0); for (let i = 1; i <= 6; i++) ev('pointermove', x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6); ev('pointerup', x1, y1);
+  }, to);
+  try {
+    await page.goto(base + '/hayvan-jimnastik/'); await page.waitForFunction(() => window.__hj && __hj.ready);
+    await tapEl('#startBtn'); await page.waitForFunction(() => __hj.screen === 'home');
+    await tapEl('.door[data-game="fen"]');
+    await page.waitForFunction(() => __hj.fen && __hj.fen.round && document.querySelectorAll('.target').length, null, { timeout: 8000 });
+    check(reqs.some((u) => /games\/fen\/index\.js/.test(u)) && !reqs.some((u) => /games\/dil\//.test(u)), `${tag}: modüller yanlış yüklendi`);
+    let r = await R();
+    check(r.level === 1 && r.kind === 'home' && r.options.length === 2, `${tag}: 1. seviye turu yanlış ${JSON.stringify(r)}`);
+    await page.waitForFunction((a) => __hj.audio.played.includes('fen_giris') && __hj.audio.played.includes(a), r.lines.ask, { timeout: 15000 }).catch(() => fails.push(`${tag}: giriş/soru cümlesi yok`));
+    await sleep(300);
+    const bad = await H(() => { const out = []; if (document.documentElement.scrollWidth > innerWidth + 1 || document.documentElement.scrollHeight > innerHeight + 1) out.push('sayfa taşıyor');
+      for (const e of document.querySelectorAll('.target,.mover,#replayBtn')) { const b = e.getBoundingClientRect(); if (b.width < 96 || b.height < 96) out.push(e.className + ' küçük ' + Math.round(b.width));
+        if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1) out.push(e.className + ' ekran dışında'); } return out; });
+    bad.forEach((m) => fails.push(`${tag}: ${m}`));
+    await page.screenshot({ path: path.join(OUT, `hj-${tag.replace('/', '-')}-1-ev.png`) });
+    // yanlış 1-2-3: yerin adı + tekrar, ipucu, gösterim
+    const w = r.options.find((o) => o !== r.target);
+    await tapEl(`.target[data-target="${w}"]`);
+    await page.waitForFunction((w) => __hj.audio.played.includes('bu_' + w), w, { timeout: 5000 }).catch(() => fails.push(`${tag}: yanlışta yerin adı söylenmedi`));
+    await page.waitForFunction(() => __hj.audio.played.some((p) => p.startsWith('tekrar_')), null, { timeout: 8000 }).catch(() => fails.push(`${tag}: tekrar cümlesi yok`));
+    await drag(w);
+    check(await page.locator(`.target[data-target="${r.target}"].clue`).count() === 1, `${tag}: 2. yanlışta (sürükleyerek) ipucu yok`);
+    check(await H(() => document.querySelector('.mover').style.transform) === '', `${tag}: yanlış sürüklemede kart yerine dönmedi`);
+    await tapEl(`.target[data-target="${w}"]`);
+    check(await page.locator(`.target[data-target="${r.target}"].demo`).count() === 1 && await page.locator('.target.dim').count() === 1, `${tag}: 3. yanlışta gösterim yok`);
+    await page.screenshot({ path: path.join(OUT, `hj-${tag.replace('/', '-')}-2-gosterim.png`) });
+    // doğru: sürükleyerek; "Evet!" cümlesinden sonra bilgi cümlesi
+    await drag(r.target);
+    await page.waitForSelector('.hero .animal', { timeout: 3000 }).catch(() => fails.push(`${tag}: doğru evde hayvan hareketi yok`));
+    await page.waitForFunction((l) => { const p = __hj.audio.played; return p.includes(l.right) && p.includes(l.fact) && p.indexOf(l.right) < p.indexOf(l.fact); }, r.lines, { timeout: 15000 }).catch(() => fails.push(`${tag}: doğru + bilgi cümlesi sırayla çalmadı`));
+    await page.screenshot({ path: path.join(OUT, `hj-${tag.replace('/', '-')}-3-dogru.png`) });
+    check(await H(() => __hj.store.game('fen').rounds) === 1, `${tag}: tur kaydedilmedi`);
+    // 5 ilk deneme başarısı (dokun-dokun: önce hayvana, sonra eve): 3 ev
+    for (let i = 0; i < 5; i++) { r = await next(await J()); await tapEl('.mover'); await tapEl(`.target[data-target="${r.target}"]`); }
+    r = await next(await J());
+    check(r.level === 2 && r.kind === 'home' && r.options.length === 3, `${tag}: 5 başarıdan sonra 3 ev yok ${JSON.stringify(r)}`);
+    await sleep(300); await page.screenshot({ path: path.join(OUT, `hj-${tag.replace('/', '-')}-4-uc-ev.png`) });
+    // 3. seviye: yiyecek
+    await H(() => { __hj.ctx.level.level = 3; });
+    await tapEl(`.target[data-target="${r.target}"]`);
+    r = await next(await J());
+    check(r.kind === 'meal' && r.options.length >= 2, `${tag}: yiyecek turu yok ${JSON.stringify(r)}`);
+    await page.waitForFunction(() => __hj.audio.played.includes('fen_yemek'), null, { timeout: 15000 }).catch(() => fails.push(`${tag}: yiyecek giriş cümlesi yok`));
+    await sleep(300); await page.screenshot({ path: path.join(OUT, `hj-${tag.replace('/', '-')}-5-yiyecek.png`) });
+    await drag(r.target);
+    await page.waitForFunction((l) => __hj.audio.played.includes(l.fact), r.lines, { timeout: 15000 }).catch(() => fails.push(`${tag}: yiyecek bilgi cümlesi yok`));
+    check(await H(() => __hj.audio.maxConcurrentVoice) <= 1, `${tag}: konuşmalar üst üste bindi`);
+    // eve dön: modül temizlenir
+    await tapEl('#homeBtn'); await page.waitForFunction(() => __hj.screen === 'home' && !__hj.fen, null, { timeout: 3000 }).catch(() => fails.push(`${tag}: eve dönüşte oyun kapanmadı`));
+    check(!errs.length, `${tag}: sayfa hataları: ${errs.join(' | ')}`);
+  } catch (e) { fails.push(`${tag}: ${e.message}`); await page.screenshot({ path: path.join(OUT, `hj-${tag.replace('/', '-')}-hata.png`) }).catch(() => {}); }
+  await ctx.close();
+}
+
 async function reducedMotion(browser, base) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
@@ -282,7 +379,7 @@ async function offline(browser, base) {
   const page = await ctx.newPage();
   await page.goto(base + '/hayvan-jimnastik/?sw'); await page.waitForFunction(() => window.__hj && __hj.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
-  await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return !!(await c.match('audio/tr/bitis.mp3')) && !!(await c.match('games/dil/index.js')); }, null, { timeout: 20000 })
+  await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return !!(await c.match('audio/tr/bitis.mp3')) && !!(await c.match('games/dil/index.js')) && !!(await c.match('games/fen/rounds.js')) && !!(await c.match('content/fen.json')); }, null, { timeout: 20000 })
     .catch(() => fails.push('çevrimdışı: dosyalar önbelleğe alınmadı'));
   await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.__hj && __hj.ready, null, { timeout: 10000 }).catch(() => fails.push('çevrimdışı: sayfa açılmadı'));
@@ -298,7 +395,7 @@ async function offline(browser, base) {
   await unit();
   const srv = await serve(), base = 'http://localhost:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--autoplay-policy=user-gesture-required'] });
-  for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); }
+  for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); }
   if (!ONLY) { await reducedMotion(browser, base); await offline(browser, base); }
   await browser.close(); srv.close();
   if (fails.length) { console.log('BAŞARISIZ:\n- ' + fails.join('\n- ')); process.exit(1); }

@@ -15,7 +15,8 @@ export function targetsFor(level, animals, soundOk) {
 }
 
 // soundOk(a): hayvanın gerçek sesi var mı. last: bir önceki hedefin id'si (arka arkaya aynı hayvan gelmez).
-export function makeRound(level, animals, { rnd = Math.random, soundOk = () => true, last = null } = {}) {
+export function makeRound(level, allAnimals, { rnd = Math.random, soundOk = () => true, last = null } = {}) {
+  const animals = allAnimals.filter((a) => a.lines && a.lines.name);   // yalnızca Dil cümleleri kayıtlı hayvanlar
   let lv = level;
   let pool = targetsFor(lv, animals, soundOk);
   if (!pool.length) { lv = 2; pool = animals; }            // hiç ses yoksa 1. seviye yerine 2. seviye oynanır

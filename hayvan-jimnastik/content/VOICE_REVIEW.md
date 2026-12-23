@@ -80,6 +80,44 @@ Bir satırı insan kaydıyla değiştirmek için aynı adla `audio/tr/<id>.mp3` 
 | 70 | `tarif_fil` | Uzun hortumlu hayvan hangisi? | 4 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 2) |  | |
 | 71 | `hareket_fil` | Buldun! Fil kocaman adımlarla dengede. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 2) |  | |
 | 72 | `bu_fil` | Aa, bu filmiş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 2) |  | |
+| 73 | `fen_giris` | Hayvanlar evini arıyor. Yardım eder misin? | 6 | Fen: oyun başı | var | voxcpm (seed 1) |  | |
+| 74 | `fen_yemek` | Şimdi de hayvanları doyuralım! | 4 | Fen 3. seviye başı | var | voxcpm (seed 1) |  | |
+| 75 | `ev_soru_ari` | Arı nerede yaşar? | 3 | Fen 1-2. seviye: soru | var | voxcpm (seed 1) |  | |
+| 76 | `ev_dogru_ari` | Evet! Arı kovanda yaşar. | 4 | Fen: doğru ev | var | voxcpm (seed 1) |  | |
+| 77 | `ev_bilgi_ari` | Bir kovanda binlerce arı birlikte yaşar. | 6 | Fen: doğru evden sonra şaşırtıcı bilgi | var | voxcpm (seed 7) |  | |
+| 78 | `ev_soru_balik` | Balık nerede yaşar? | 3 | Fen 1-2. seviye: soru | var | voxcpm (seed 1) |  | |
+| 79 | `ev_dogru_balik` | Evet! Balık denizde yaşar. | 4 | Fen: doğru ev | var | voxcpm (seed 1) |  | |
+| 80 | `ev_bilgi_balik` | Balık suda solungaçlarıyla nefes alır. | 5 | Fen: doğru evden sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 81 | `ev_soru_inek` | İnek nerede yaşar? | 3 | Fen 1-2. seviye: soru | var | voxcpm (seed 1) |  | |
+| 82 | `ev_dogru_inek` | Evet! İnek ahırda yaşar. | 4 | Fen: doğru ev | var | voxcpm (seed 1) |  | |
+| 83 | `ev_bilgi_inek` | İnek otu yutar, sonra yeniden çiğner. | 6 | Fen: doğru evden sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 84 | `ev_soru_kus` | Kuşun yuvası nerede? | 3 | Fen 1-2. seviye: soru | var | voxcpm (seed 1) |  | |
+| 85 | `ev_dogru_kus` | Evet! Kuş yavrularını yuvada büyütür. | 5 | Fen: doğru ev | var | voxcpm (seed 1) |  | |
+| 86 | `ev_bilgi_kus` | Kuş yuvasını kuru ot ve tüyle yapar. | 7 | Fen: doğru evden sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 87 | `ev_soru_ayi` | Ayının evi nerede? | 3 | Fen 1-2. seviye: soru | var | voxcpm (seed 7) |  | |
+| 88 | `ev_dogru_ayi` | Evet! Ayı ininde yaşar. | 4 | Fen: doğru ev | var | voxcpm (seed 7) |  | |
+| 89 | `ev_bilgi_ayi` | Çoğu ayı kışı ininde uyuyarak geçirir. | 6 | Fen: doğru evden sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 90 | `yem_soru_panda` | Bakalım, panda ne yer? | 4 | Fen 3. seviye: soru | var | voxcpm (seed 7) |  | |
+| 91 | `yem_dogru_panda` | Evet! Panda bambu yer. | 4 | Fen: doğru yiyecek | var | voxcpm (seed 1) |  | |
+| 92 | `yem_bilgi_panda` | Panda günün yarısını yemek yiyerek geçirir. | 6 | Fen: doğru yiyecekten sonra şaşırtıcı bilgi | var | voxcpm (seed 7) |  | |
+| 93 | `yem_soru_sincap` | Bakalım, sincap ne yer? | 4 | Fen 3. seviye: soru | var | voxcpm (seed 7) |  | |
+| 94 | `yem_dogru_sincap` | Evet! Sincap fındık yer. | 4 | Fen: doğru yiyecek | var | voxcpm (seed 1) |  | |
+| 95 | `yem_bilgi_sincap` | Sincap fındıkları toprağa gömüp saklar. | 5 | Fen: doğru yiyecekten sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 96 | `yem_soru_inek` | Bakalım, inek ne yer? | 4 | Fen 3. seviye: soru | var | voxcpm (seed 7) |  | |
+| 97 | `yem_dogru_inek` | Evet! İnek yeşil ot yer. | 5 | Fen: doğru yiyecek | var | voxcpm (seed 9) |  | |
+| 98 | `yem_bilgi_inek` | İneğin midesi dört bölümlüdür. | 4 | Fen: doğru yiyecekten sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 99 | `yem_soru_ayi` | Bakalım, ayı ne yer? | 4 | Fen 3. seviye: soru | var | voxcpm (seed 7) |  | |
+| 100 | `yem_dogru_ayi` | Evet! Ayı balık yer. | 4 | Fen: doğru yiyecek | var | voxcpm (seed 7) |  | |
+| 101 | `yem_bilgi_ayi` | Ayı nehirde somon balığı yakalar. | 5 | Fen: doğru yiyecekten sonra şaşırtıcı bilgi | var | voxcpm (seed 1) |  | |
+| 102 | `bu_kovan` | Bu bir arı kovanı. | 4 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
+| 103 | `bu_deniz` | Bu deniz. | 2 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
+| 104 | `bu_ahir` | Bu bir ahır. | 3 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
+| 105 | `bu_yuva` | Bu bir kuş yuvası. | 4 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 7) |  | |
+| 106 | `bu_in` | Burası ayının ini. | 3 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 7) |  | |
+| 107 | `bu_bambu` | Bu bambu. | 2 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
+| 108 | `bu_findik` | Bu fındık. | 2 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
+| 109 | `bu_ot` | Bu yeşil ot. | 3 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 7) |  | |
+| 110 | `bu_balik_yem` | Bu balık. | 2 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
 
 ## Değişkenli gruplar
 

@@ -9,7 +9,7 @@ let state = null;
 export default {
   async mount(ctx, stage) {
     const { audio, content, base } = ctx;
-    const animals = content.animals.animals;
+    const animals = content.animals.animals.filter((a) => a.lines && a.lines.name);   // Fen'in yeni hayvanları Dil'e girmez
     const byId = Object.fromEntries(animals.map((a) => [a.id, a]));
     const soundOk = (a) => !!a.sound && !content.isPlaceholder(a.sound) && (content.assetByFile.get(a.sound) || {}).status === 'final';
     const root = document.createElement('div');

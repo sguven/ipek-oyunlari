@@ -208,7 +208,91 @@
         "wrong": "bu_fil"
       },
       "syllableRound": false
+    },
+    {
+      "id": "ari",
+      "name": "arı",
+      "images": {
+        "idle": "assets/animals/ari/idle.webp",
+        "happy": "assets/animals/ari/happy.webp",
+        "thinking": "assets/animals/ari/thinking.webp",
+        "jumping": "assets/animals/ari/jumping.webp",
+        "balancing": "assets/animals/ari/balancing.webp",
+        "blink": "assets/animals/ari/blink.webp"
+      },
+      "move": "jumping",
+      "lines": {}
+    },
+    {
+      "id": "balik",
+      "name": "balık",
+      "images": {
+        "idle": "assets/animals/balik/idle.webp",
+        "happy": "assets/animals/balik/happy.webp",
+        "thinking": "assets/animals/balik/thinking.webp",
+        "jumping": "assets/animals/balik/jumping.webp",
+        "balancing": "assets/animals/balik/balancing.webp",
+        "blink": "assets/animals/balik/blink.webp"
+      },
+      "move": "jumping",
+      "lines": {}
+    },
+    {
+      "id": "kus",
+      "name": "kuş",
+      "images": {
+        "idle": "assets/animals/kus/idle.webp",
+        "happy": "assets/animals/kus/happy.webp",
+        "thinking": "assets/animals/kus/thinking.webp",
+        "jumping": "assets/animals/kus/jumping.webp",
+        "balancing": "assets/animals/kus/balancing.webp",
+        "blink": "assets/animals/kus/blink.webp"
+      },
+      "move": "balancing",
+      "lines": {}
+    },
+    {
+      "id": "ayi",
+      "name": "ayı",
+      "images": {
+        "idle": "assets/animals/ayi/idle.webp",
+        "happy": "assets/animals/ayi/happy.webp",
+        "thinking": "assets/animals/ayi/thinking.webp",
+        "jumping": "assets/animals/ayi/jumping.webp",
+        "balancing": "assets/animals/ayi/balancing.webp",
+        "blink": "assets/animals/ayi/blink.webp"
+      },
+      "move": "balancing",
+      "lines": {}
+    },
+    {
+      "id": "panda",
+      "name": "panda",
+      "images": {
+        "idle": "assets/animals/panda/idle.webp",
+        "happy": "assets/animals/panda/happy.webp",
+        "thinking": "assets/animals/panda/thinking.webp",
+        "jumping": "assets/animals/panda/jumping.webp",
+        "balancing": "assets/animals/panda/balancing.webp",
+        "blink": "assets/animals/panda/blink.webp"
+      },
+      "move": "balancing",
+      "lines": {}
+    },
+    {
+      "id": "sincap",
+      "name": "sincap",
+      "images": {
+        "idle": "assets/animals/sincap/idle.webp",
+        "happy": "assets/animals/sincap/happy.webp",
+        "thinking": "assets/animals/sincap/thinking.webp",
+        "jumping": "assets/animals/sincap/jumping.webp",
+        "balancing": "assets/animals/sincap/balancing.webp",
+        "blink": "assets/animals/sincap/blink.webp"
+      },
+      "move": "jumping",
+      "lines": {}
     }
   ],
-  "note": "syllableRound=false: tek heceli adlar (fil) 3. seviyede hedef olmaz, sadece seçenek olur. descClash: tarif turunda birlikte gösterilmeyecek hayvanlar. sound dosyası manifest'te 'final' değilse hayvan 1. seviyede hedef olmaz."
+  "note": "syllableRound=false: tek heceli adlar (fil) 3. seviyede hedef olmaz, sadece seçenek olur. descClash: tarif turunda birlikte gösterilmeyecek hayvanlar. sound dosyası manifest'te 'final' değilse hayvan 1. seviyede hedef olmaz. Dil oyunu yalnızca lines.name olan hayvanları kullanır; Fen'in hayvan-ev ve hayvan-yiyecek eşleri content/fen.json içinde."
 }

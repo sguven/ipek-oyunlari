@@ -16,7 +16,12 @@
       "title": "Kim Nerede Yaşar, Ne Yer?",
       "module": "games/fen/index.js",
       "door": "assets/scenes/kapi-fen.webp",
-      "ready": false
+      "ready": true,
+      "files": [
+        "games/fen/rounds.js",
+        "content/fen.json"
+      ],
+      "note": "Fen oyunu: Kim Nerede Yaşar, Ne Yer? (3. aşama)"
     },
     {
       "id": "mantik",

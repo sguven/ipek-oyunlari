@@ -124,8 +124,32 @@ button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight
 @keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(-90deg)}}
 
 /* daha az hareket: nefes, zıplama ve parıltılar durur; poz değişimi yeterli. Yanıp sönme hiç yok. */
+
+/* Fen: hedefler üstte, hayvan kartı altta ortada */
+.fen{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding-top:calc(var(--tap) * .5)}
+.targets{display:flex;gap:clamp(14px,3vw,40px);justify-content:center;width:100%}
+.target{position:relative;border:0;padding:0;background:var(--cream);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  width:min(26vw,40vh,300px);aspect-ratio:1;min-width:96px;min-height:96px;transition:transform .12s,opacity .3s,box-shadow .2s;touch-action:none}
+.targets.n2 .target{width:min(32vw,42vh,330px)}
+.target img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.target.pressed,.mover.pressed{transform:scale(.96)}
+.target.over{box-shadow:0 0 0 8px rgba(255,255,255,.95),var(--shadow);transform:scale(1.04)}
+.target.wiggle{animation:wiggle .5s ease-in-out}
+.target.clue{box-shadow:0 0 0 10px rgba(255,214,120,.95),var(--shadow);animation:softglow 1.8s ease-in-out infinite}
+.target.demo{transform:scale(1.08);box-shadow:0 0 0 12px rgba(255,214,120,1),var(--shadow)}
+.target.got{box-shadow:0 0 0 12px rgba(150,220,140,1),var(--shadow)}
+.target.dim{opacity:.35;filter:saturate(.4);pointer-events:none}
+.mover-home{display:flex;justify-content:center}
+.mover{border:0;padding:0;background:var(--cream);border-radius:50%;box-shadow:var(--shadow);width:min(24vw,30vh,230px);aspect-ratio:1;min-width:110px;
+  overflow:hidden;touch-action:none;cursor:grab;position:relative;z-index:3;transition:box-shadow .2s}
+.mover.selected{box-shadow:0 0 0 8px rgba(255,255,255,.9),var(--shadow)}
+.mover.flying{transition:transform .45s cubic-bezier(.3,.7,.4,1)}
+.mover img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fen.done .mover,.fen.done .targets{opacity:0;transition:opacity .3s}
+@media (orientation:portrait){.targets{flex-wrap:wrap}.target{width:min(40vw,280px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .door.lit{box-shadow:0 0 0 8px rgba(233,183,100,.85),var(--shadow)}
-  .choice.clue{box-shadow:0 0 0 12px rgba(255,214,120,.95),var(--shadow)}
+  .choice.clue,.target.clue{box-shadow:0 0 0 12px rgba(255,214,120,.95),var(--shadow)}
+  .mover.flying{transition:none}
 }

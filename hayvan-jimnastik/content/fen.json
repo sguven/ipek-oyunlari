@@ -1,0 +1,170 @@
+{
+  "note": "Her eş için 'fact' cümlesi FACTS.md'de kaynağıyla yazılıdır. Yiyecek turlarında yalnızca 'distractors' listesindekiler yanlış seçenek olur: hayvanın gerçekten yiyebileceği bir şey asla yanlış seçenek olarak gösterilmez. Ev turlarında 'notWith' içindekiler gösterilmez.",
+  "places": [
+    {
+      "id": "kovan",
+      "name": "kovan",
+      "image": "assets/places/kovan.webp",
+      "line": "bu_kovan"
+    },
+    {
+      "id": "deniz",
+      "name": "deniz",
+      "image": "assets/places/deniz.webp",
+      "line": "bu_deniz"
+    },
+    {
+      "id": "ahir",
+      "name": "ahır",
+      "image": "assets/places/ahir.webp",
+      "line": "bu_ahir"
+    },
+    {
+      "id": "yuva",
+      "name": "yuva",
+      "image": "assets/places/yuva.webp",
+      "line": "bu_yuva"
+    },
+    {
+      "id": "in",
+      "name": "in",
+      "image": "assets/places/in.webp",
+      "line": "bu_in"
+    }
+  ],
+  "foods": [
+    {
+      "id": "bambu",
+      "name": "bambu",
+      "image": "assets/foods/bambu.webp",
+      "line": "bu_bambu"
+    },
+    {
+      "id": "findik",
+      "name": "fındık",
+      "image": "assets/foods/findik.webp",
+      "line": "bu_findik"
+    },
+    {
+      "id": "ot",
+      "name": "ot",
+      "image": "assets/foods/ot.webp",
+      "line": "bu_ot"
+    },
+    {
+      "id": "balik_yem",
+      "name": "balık",
+      "image": "assets/foods/balik_yem.webp",
+      "line": "bu_balik_yem"
+    }
+  ],
+  "homes": [
+    {
+      "animal": "ari",
+      "place": "kovan",
+      "notWith": [
+        "in"
+      ],
+      "lines": {
+        "ask": "ev_soru_ari",
+        "right": "ev_dogru_ari",
+        "fact": "ev_bilgi_ari"
+      }
+    },
+    {
+      "animal": "balik",
+      "place": "deniz",
+      "notWith": [],
+      "lines": {
+        "ask": "ev_soru_balik",
+        "right": "ev_dogru_balik",
+        "fact": "ev_bilgi_balik"
+      }
+    },
+    {
+      "animal": "inek",
+      "place": "ahir",
+      "notWith": [],
+      "lines": {
+        "ask": "ev_soru_inek",
+        "right": "ev_dogru_inek",
+        "fact": "ev_bilgi_inek"
+      }
+    },
+    {
+      "animal": "kus",
+      "place": "yuva",
+      "notWith": [
+        "in",
+        "ahir"
+      ],
+      "lines": {
+        "ask": "ev_soru_kus",
+        "right": "ev_dogru_kus",
+        "fact": "ev_bilgi_kus"
+      }
+    },
+    {
+      "animal": "ayi",
+      "place": "in",
+      "notWith": [],
+      "lines": {
+        "ask": "ev_soru_ayi",
+        "right": "ev_dogru_ayi",
+        "fact": "ev_bilgi_ayi"
+      }
+    }
+  ],
+  "meals": [
+    {
+      "animal": "panda",
+      "food": "bambu",
+      "distractors": [
+        "findik"
+      ],
+      "lines": {
+        "ask": "yem_soru_panda",
+        "right": "yem_dogru_panda",
+        "fact": "yem_bilgi_panda"
+      }
+    },
+    {
+      "animal": "sincap",
+      "food": "findik",
+      "distractors": [
+        "balik_yem",
+        "bambu"
+      ],
+      "lines": {
+        "ask": "yem_soru_sincap",
+        "right": "yem_dogru_sincap",
+        "fact": "yem_bilgi_sincap"
+      }
+    },
+    {
+      "animal": "inek",
+      "food": "ot",
+      "distractors": [
+        "balik_yem",
+        "findik"
+      ],
+      "lines": {
+        "ask": "yem_soru_inek",
+        "right": "yem_dogru_inek",
+        "fact": "yem_bilgi_inek"
+      }
+    },
+    {
+      "animal": "ayi",
+      "food": "balik_yem",
+      "distractors": [
+        "bambu"
+      ],
+      "lines": {
+        "ask": "yem_soru_ayi",
+        "right": "yem_dogru_ayi",
+        "fact": "yem_bilgi_ayi"
+      }
+    }
+  ]
+}

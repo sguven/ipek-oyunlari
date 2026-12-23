@@ -75,6 +75,51 @@ Bu dosya `tools/hayvan-jimnastik-gorseller.py` ile `assets/manifest.json` dosyas
 | `assets/animals/fil/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
 | `assets/animals/fil/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
 | `assets/sounds/fil.mp3` | sound |  | hayır | gerçek hayvan kaydı | missing | - |
+| `assets/animals/ari/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
+| `assets/animals/ari/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
+| `assets/animals/ari/thinking.webp` | image | 1024x1024 | evet | düşünüyor (thinking) | placeholder | - |
+| `assets/animals/ari/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
+| `assets/animals/ari/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
+| `assets/animals/ari/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
+| `assets/animals/balik/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
+| `assets/animals/balik/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
+| `assets/animals/balik/thinking.webp` | image | 1024x1024 | evet | düşünüyor (thinking) | placeholder | - |
+| `assets/animals/balik/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
+| `assets/animals/balik/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
+| `assets/animals/balik/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
+| `assets/animals/kus/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
+| `assets/animals/kus/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
+| `assets/animals/kus/thinking.webp` | image | 1024x1024 | evet | düşünüyor (thinking) | placeholder | - |
+| `assets/animals/kus/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
+| `assets/animals/kus/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
+| `assets/animals/kus/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
+| `assets/animals/ayi/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
+| `assets/animals/ayi/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
+| `assets/animals/ayi/thinking.webp` | image | 1024x1024 | evet | düşünüyor (thinking) | placeholder | - |
+| `assets/animals/ayi/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
+| `assets/animals/ayi/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
+| `assets/animals/ayi/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
+| `assets/animals/panda/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
+| `assets/animals/panda/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
+| `assets/animals/panda/thinking.webp` | image | 1024x1024 | evet | düşünüyor (thinking) | placeholder | - |
+| `assets/animals/panda/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
+| `assets/animals/panda/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
+| `assets/animals/panda/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
+| `assets/animals/sincap/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
+| `assets/animals/sincap/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
+| `assets/animals/sincap/thinking.webp` | image | 1024x1024 | evet | düşünüyor (thinking) | placeholder | - |
+| `assets/animals/sincap/jumping.webp` | image | 1024x1024 | evet | zıplıyor (jumping) | placeholder | - |
+| `assets/animals/sincap/balancing.webp` | image | 1024x1024 | evet | denge (balancing) | placeholder | - |
+| `assets/animals/sincap/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
+| `assets/places/kovan.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/places/deniz.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/places/ahir.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/places/yuva.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/places/in.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/foods/bambu.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/foods/findik.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/foods/ot.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/foods/balik_yem.webp` | image | 768x768 | hayır | kart | placeholder | - |
 
 ## Hazır istemler
 
@@ -457,3 +502,273 @@ A friendly young African savanna elephant calf with wrinkled grey skin, big ears
 ### `assets/sounds/fil.mp3`
 
 Gerçek, lisanslı bir fil kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS.
+
+### `assets/animals/ari/idle.webp`
+
+```
+A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ari/happy.webp`
+
+```
+A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ari/thinking.webp`
+
+```
+A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ari/jumping.webp`
+
+```
+A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ari/balancing.webp`
+
+```
+A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ari/blink.webp`
+
+```
+A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/balik/idle.webp`
+
+```
+A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/balik/happy.webp`
+
+```
+A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/balik/thinking.webp`
+
+```
+A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/balik/jumping.webp`
+
+```
+A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/balik/balancing.webp`
+
+```
+A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/balik/blink.webp`
+
+```
+A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/kus/idle.webp`
+
+```
+A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/kus/happy.webp`
+
+```
+A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/kus/thinking.webp`
+
+```
+A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/kus/jumping.webp`
+
+```
+A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/kus/balancing.webp`
+
+```
+A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/kus/blink.webp`
+
+```
+A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ayi/idle.webp`
+
+```
+A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ayi/happy.webp`
+
+```
+A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ayi/thinking.webp`
+
+```
+A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ayi/jumping.webp`
+
+```
+A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ayi/balancing.webp`
+
+```
+A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/ayi/blink.webp`
+
+```
+A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/panda/idle.webp`
+
+```
+A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/panda/happy.webp`
+
+```
+A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/panda/thinking.webp`
+
+```
+A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/panda/jumping.webp`
+
+```
+A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/panda/balancing.webp`
+
+```
+A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/panda/blink.webp`
+
+```
+A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/sincap/idle.webp`
+
+```
+A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/sincap/happy.webp`
+
+```
+A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/sincap/thinking.webp`
+
+```
+A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/sincap/jumping.webp`
+
+```
+A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/sincap/balancing.webp`
+
+```
+A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/animals/sincap/blink.webp`
+
+```
+A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/places/kovan.webp`
+
+```
+Square picture card: A traditional wooden beehive box on a sunny meadow edge, bees around the entrance, wildflowers. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/places/deniz.webp`
+
+```
+Square picture card: A calm clear turquoise Mediterranean sea seen half above and half below the waterline, sunlight rays and sandy bottom. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/places/ahir.webp`
+
+```
+Square picture card: A clean, friendly wooden farm barn interior with fresh straw, open door and warm light. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/places/yuva.webp`
+
+```
+Square picture card: A small round bird nest woven from twigs, dry grass and feathers on a tree branch, with three small eggs. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/places/in.webp`
+
+```
+Square picture card: The entrance of a dry, cozy bear den dug under tree roots on a forested hillside, soft moss, not dark or scary. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/foods/bambu.webp`
+
+```
+Square picture card: A fresh bundle of green bamboo stalks with leaves. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/foods/findik.webp`
+
+```
+Square picture card: A small heap of whole hazelnuts, some in green husks, some cracked open. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/foods/ot.webp`
+
+```
+Square picture card: A fresh bundle of green meadow grass and clover. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/foods/balik_yem.webp`
+
+```
+Square picture card: A single fresh silvery river salmon, whole, as bear food, natural not gory. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```

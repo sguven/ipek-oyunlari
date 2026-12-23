@@ -451,6 +451,234 @@
       "group": "bu_fil",
       "text": "Aa, bu filmiş.",
       "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "fen_giris",
+      "group": "fen_giris",
+      "text": "Hayvanlar evini arıyor. Yardım eder misin?",
+      "where": "Fen: oyun başı"
+    },
+    {
+      "id": "fen_yemek",
+      "group": "fen_yemek",
+      "text": "Şimdi de hayvanları doyuralım!",
+      "where": "Fen 3. seviye başı"
+    },
+    {
+      "id": "ev_soru_ari",
+      "group": "ev_soru_ari",
+      "text": "Arı nerede yaşar?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_ari",
+      "group": "ev_dogru_ari",
+      "text": "Evet! Arı kovanda yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_ari",
+      "group": "ev_bilgi_ari",
+      "text": "Bir kovanda binlerce arı birlikte yaşar.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_balik",
+      "group": "ev_soru_balik",
+      "text": "Balık nerede yaşar?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_balik",
+      "group": "ev_dogru_balik",
+      "text": "Evet! Balık denizde yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_balik",
+      "group": "ev_bilgi_balik",
+      "text": "Balık suda solungaçlarıyla nefes alır.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_inek",
+      "group": "ev_soru_inek",
+      "text": "İnek nerede yaşar?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_inek",
+      "group": "ev_dogru_inek",
+      "text": "Evet! İnek ahırda yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_inek",
+      "group": "ev_bilgi_inek",
+      "text": "İnek otu yutar, sonra yeniden çiğner.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_kus",
+      "group": "ev_soru_kus",
+      "text": "Kuşun yuvası nerede?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_kus",
+      "group": "ev_dogru_kus",
+      "text": "Evet! Kuş yavrularını yuvada büyütür.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_kus",
+      "group": "ev_bilgi_kus",
+      "text": "Kuş yuvasını kuru ot ve tüyle yapar.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_ayi",
+      "group": "ev_soru_ayi",
+      "text": "Ayının evi nerede?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_ayi",
+      "group": "ev_dogru_ayi",
+      "text": "Evet! Ayı ininde yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_ayi",
+      "group": "ev_bilgi_ayi",
+      "text": "Çoğu ayı kışı ininde uyuyarak geçirir.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_panda",
+      "group": "yem_soru_panda",
+      "text": "Bakalım, panda ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_panda",
+      "group": "yem_dogru_panda",
+      "text": "Evet! Panda bambu yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_panda",
+      "group": "yem_bilgi_panda",
+      "text": "Panda günün yarısını yemek yiyerek geçirir.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_sincap",
+      "group": "yem_soru_sincap",
+      "text": "Bakalım, sincap ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_sincap",
+      "group": "yem_dogru_sincap",
+      "text": "Evet! Sincap fındık yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_sincap",
+      "group": "yem_bilgi_sincap",
+      "text": "Sincap fındıkları toprağa gömüp saklar.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_inek",
+      "group": "yem_soru_inek",
+      "text": "Bakalım, inek ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_inek",
+      "group": "yem_dogru_inek",
+      "text": "Evet! İnek yeşil ot yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_inek",
+      "group": "yem_bilgi_inek",
+      "text": "İneğin midesi dört bölümlüdür.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_ayi",
+      "group": "yem_soru_ayi",
+      "text": "Bakalım, ayı ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_ayi",
+      "group": "yem_dogru_ayi",
+      "text": "Evet! Ayı balık yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_ayi",
+      "group": "yem_bilgi_ayi",
+      "text": "Ayı nehirde somon balığı yakalar.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "bu_kovan",
+      "group": "bu_kovan",
+      "text": "Bu bir arı kovanı.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_deniz",
+      "group": "bu_deniz",
+      "text": "Bu deniz.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_ahir",
+      "group": "bu_ahir",
+      "text": "Bu bir ahır.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_yuva",
+      "group": "bu_yuva",
+      "text": "Bu bir kuş yuvası.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_in",
+      "group": "bu_in",
+      "text": "Burası ayının ini.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_bambu",
+      "group": "bu_bambu",
+      "text": "Bu bambu.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_findik",
+      "group": "bu_findik",
+      "text": "Bu fındık.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_ot",
+      "group": "bu_ot",
+      "text": "Bu yeşil ot.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_balik_yem",
+      "group": "bu_balik_yem",
+      "text": "Bu balık.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
     }
   ]
 }

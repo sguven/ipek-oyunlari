@@ -434,5 +434,233 @@
   "provider": "voxcpm",
   "seed": 2,
   "date": "2026-12-23"
+ },
+ "fen_giris": {
+  "text": "Hayvanlar evini arıyor. Yardım eder misin?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "fen_yemek": {
+  "text": "Şimdi de hayvanları doyuralım!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_soru_ari": {
+  "text": "Arı nerede yaşar?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_dogru_ari": {
+  "text": "Evet! Arı kovanda yaşar.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_bilgi_ari": {
+  "text": "Bir kovanda binlerce arı birlikte yaşar.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "ev_soru_balik": {
+  "text": "Balık nerede yaşar?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_dogru_balik": {
+  "text": "Evet! Balık denizde yaşar.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_bilgi_balik": {
+  "text": "Balık suda solungaçlarıyla nefes alır.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_soru_inek": {
+  "text": "İnek nerede yaşar?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_dogru_inek": {
+  "text": "Evet! İnek ahırda yaşar.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_bilgi_inek": {
+  "text": "İnek otu yutar, sonra yeniden çiğner.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_soru_kus": {
+  "text": "Kuşun yuvası nerede?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_dogru_kus": {
+  "text": "Evet! Kuş yavrularını yuvada büyütür.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_bilgi_kus": {
+  "text": "Kuş yuvasını kuru ot ve tüyle yapar.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ev_soru_ayi": {
+  "text": "Ayının evi nerede?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "ev_dogru_ayi": {
+  "text": "Evet! Ayı ininde yaşar.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "ev_bilgi_ayi": {
+  "text": "Çoğu ayı kışı ininde uyuyarak geçirir.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "yem_soru_panda": {
+  "text": "Bakalım, panda ne yer?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "yem_dogru_panda": {
+  "text": "Evet! Panda bambu yer.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "yem_bilgi_panda": {
+  "text": "Panda günün yarısını yemek yiyerek geçirir.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "yem_soru_sincap": {
+  "text": "Bakalım, sincap ne yer?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "yem_dogru_sincap": {
+  "text": "Evet! Sincap fındık yer.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "yem_bilgi_sincap": {
+  "text": "Sincap fındıkları toprağa gömüp saklar.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "yem_soru_inek": {
+  "text": "Bakalım, inek ne yer?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "yem_dogru_inek": {
+  "text": "Evet! İnek yeşil ot yer.",
+  "provider": "voxcpm",
+  "seed": 9,
+  "date": "2026-12-23"
+ },
+ "yem_bilgi_inek": {
+  "text": "İneğin midesi dört bölümlüdür.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "yem_soru_ayi": {
+  "text": "Bakalım, ayı ne yer?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "yem_dogru_ayi": {
+  "text": "Evet! Ayı balık yer.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "yem_bilgi_ayi": {
+  "text": "Ayı nehirde somon balığı yakalar.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_kovan": {
+  "text": "Bu bir arı kovanı.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_deniz": {
+  "text": "Bu deniz.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_ahir": {
+  "text": "Bu bir ahır.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_yuva": {
+  "text": "Bu bir kuş yuvası.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "bu_in": {
+  "text": "Burası ayının ini.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "bu_bambu": {
+  "text": "Bu bambu.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_findik": {
+  "text": "Bu fındık.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_ot": {
+  "text": "Bu yeşil ot.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "bu_balik_yem": {
+  "text": "Bu balık.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
  }
 }
