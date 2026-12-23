@@ -389,10 +389,13 @@ function primeTTS(){if(ttsPrimed||!hasTTS)return;ttsPrimed=true;try{const u=new 
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>{unlockAudio();primeTTS()},{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 const CLIPS={base:'audio/',map:null};
-try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;Object.values(m.clips).forEach(id=>clipBuf(id).catch(()=>{}))}}).catch(()=>{})}catch(e){}
+/* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
+const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
+const voiceDir=()=>S.lang==='tr'?curVoice():'en';
+try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;const ids=Object.values(clipMap());if(ids.length<100)ids.forEach(id=>clipBuf(id).catch(()=>{}))}}).catch(()=>{})}catch(e){}
 const curVoice=()=>{const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]};
 const bufs={};
-function clipBuf(id){const a=audioCtx(),k=curVoice()+'/'+id;if(!a)return Promise.reject();if(!bufs[k]){bufs[k]=fetch(CLIPS.base+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));bufs[k].catch(()=>{delete bufs[k]})}return bufs[k]}
+function clipBuf(id){const a=audioCtx(),k=voiceDir()+'/'+id;if(!a)return Promise.reject();if(!bufs[k]){bufs[k]=fetch(CLIPS.base+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));bufs[k].catch(()=>{delete bufs[k]})}return bufs[k]}
 let clipGen=0,clipSrc=null,SQ=[],sqBusy=false,cut=false,ttsOn=0,liveUtt=0;
 function stopClips(){clipGen++;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null}
 const ttsBusy=()=>ttsOn>0;
@@ -409,7 +412,7 @@ function speakTTS(text,retry){return new Promise(res=>{
   setTimeout(fin,500+text.length*85/r+900);
 })}
 async function speakPart(p,gen){
-  if(S.lang==='tr'&&CLIPS.map){const id=CLIPS.map.clips[p]||CLIPS.map.clips[p+'!'];if(id){let b=null;try{b=await clipBuf(id)}catch(e){}if(b&&gen===clipGen){await playBuf(b,gen);return}}}
+  if(CLIPS.map){const id=clipMap()[p]||clipMap()[p+'!'];if(id){let b=null;try{b=await clipBuf(id)}catch(e){}if(b&&gen===clipGen){await playBuf(b,gen);return}}}
   if(gen===clipGen)await speakTTS(p);
 }
 async function pump(){if(sqBusy)return;sqBusy=true;const gen=clipGen;

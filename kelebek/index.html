@@ -535,9 +535,12 @@ function renderVoiceNote(){
 /* ---------- recorded Turkish voice: natural Turkish without depending on the device voice (female voice) ---------- */
 let AC=null;
 const CLIPS={base:'audio/',map:null};
+/* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
+const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
+const voiceDir=()=>S.lang==='tr'?curVoice():'en';
 try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips&&m.voices&&m.voices.length){CLIPS.map=m;renderVoiceNote();renderVoiceSel()}}).catch(()=>{})}catch(e){}
 function curVoice(){const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]}
-function ownVoice(){return S.lang==='tr'&&!!CLIPS.map}
+function ownVoice(){return !!CLIPS.map}
 function audioCtx(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let audioUnlocked=false;
@@ -546,7 +549,7 @@ function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 const clipBufs={};
 function clipBuf(id){
-  const a=audioCtx(),key=curVoice()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
+  const a=audioCtx(),key=voiceDir()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
   if(!clipBufs[key]){clipBufs[key]=fetch(CLIPS.base+key+'.mp3').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));clipBufs[key].catch(()=>{delete clipBufs[key]})}
   return clipBufs[key];
 }
@@ -558,10 +561,10 @@ function speakTTS(text){return new Promise(res=>{const v=VOICE[S.lang];if(!hasTT
 /* part: plain text or {t:sentence, alt:short fallback that has a recording} — uses the Turkish recording if there is one, otherwise the device voice */
 async function speakPart(p,gen){
   const txt=typeof p==='object'?p.t:p,alt=typeof p==='object'?p.alt:null;
-  const clipOf=t=>ownVoice()&&t&&CLIPS.map.clips[t];
+  const clipOf=t=>ownVoice()&&t&&clipMap()[t];
   let use=null;
   if(clipOf(txt))use=txt;else if(!(hasTTS&&VOICE[S.lang])&&clipOf(alt))use=alt;
-  if(use){let b=null;try{b=await clipBuf(CLIPS.map.clips[use])}catch(e){}if(b&&gen===clipGen)await playBuf(b,gen);return}
+  if(use){let b=null;try{b=await clipBuf(clipMap()[use])}catch(e){}if(b&&gen===clipGen)await playBuf(b,gen);return}
   if(gen===clipGen)await speakTTS(txt);
 }
 async function pump(){
@@ -854,7 +857,7 @@ function renderGoal(){
   g.innerHTML=`<div class="gi${mode==='color'?' flap':''}">${icon}</div><div class="txt"><h2 id="prompt">${txt}</h2>${dots?`<div class="dots" aria-hidden="true">${dots}</div>`:''}</div>`;
 }
 function startPlay(m){
-  if(CLIPS.map)['bir','iki','üç',L().greet].forEach(t=>{const id=CLIPS.map.clips[t];if(id)clipBuf(id).catch(()=>{})});
+  if(CLIPS.map)['bir','iki','üç',L().greet].forEach(t=>{const id=clipMap()[t];if(id)clipBuf(id).catch(()=>{})});
   mode=m;playGen++;paused=false;locked=false;catchSeq=0;
   BF.forEach(b=>b.el.remove());BF=[];
   show('play');setupField();

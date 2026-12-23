@@ -16,6 +16,12 @@ for (const g of games) {
     const f = path.join(ROOT, g, 'audio', v, id + '.mp3');
     check(fs.existsSync(f) && fs.statSync(f).size > 1500, `${g}: "${text}" kaydı eksik (${v}/${id}.mp3)`);
   }
+  // English clips are listed under "en" and live in audio/en/
+  if (g !== 'harf' && g !== 'dondurma') check(Object.keys(m.en || {}).length > 0, `${g}: İngilizce kayıt yok`);
+  for (const [text, id] of Object.entries(m.en || {})) {
+    const f = path.join(ROOT, g, 'audio', 'en', id + '.mp3');
+    check(fs.existsSync(f) && fs.statSync(f).size > 1500, `${g}: "${text}" English clip missing (en/${id}.mp3)`);
+  }
 }
 check(games.includes('veteriner'), 'veteriner: audio/manifest.json yok');
 
@@ -46,9 +52,14 @@ check(games.includes('veteriner'), 'veteriner: audio/manifest.json yok');
     await page.locator(`.pat[data-id="${id}"]`).click(); await sleep(600);
     await page.click('#speakBtn'); await sleep(400);
   }
+  // English speaks with its own recordings too
+  const en = []; page.on('request', q => { if (/\/audio\/en\/.*\.mp3$/.test(q.url())) en.push(q.url()); });
+  await page.evaluate(() => __vet.goHome()); await page.click('.lang button[data-lang="en"]'); await sleep(200);
+  await page.click('#helloSpeak'); await sleep(400);
+  check(en.length > 0, 'veteriner: English recordings were not played');
   const tts = await page.evaluate(() => window.__tts);
   check(clips.length >= 3, `veteriner: Türkçe kayıtlar çalınmadı (${clips.length} istek)`);
-  check(tts.length === 0, `veteriner: Türkçede cihaz sesi kullanıldı: ${JSON.stringify(tts)}`);
+  check(tts.length === 0, `veteriner: cihaz sesi kullanıldı: ${JSON.stringify(tts)}`);
   errs.forEach(e => fails.push('veteriner: sayfa hatası: ' + e));
   await browser.close(); srv.close();
   if (fails.length) { console.log('HATALAR:\n' + fails.join('\n')); process.exit(1); }

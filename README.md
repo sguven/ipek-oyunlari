@@ -46,6 +46,9 @@ Folder names are Turkish because they are part of each game's web address.
   `hall.js` the gym and Coach Bade, `lines.js` every sentence, `game.js` the stations. A new move needs a pose, an
   entry in `MOVES` and its words in `lines.js`.
 - Recorded voice lines live in each game's `audio/` folder, listed in `audio/manifest.json`.
+  Turkish clips are in `audio/kadin/` (manifest `clips`), English clips in `audio/en/` (manifest `en`); both map the
+  exact sentence to its file, so a changed sentence needs a new clip. Turkish: `python3 tools/ses-anne.py <game> "Cümle."`
+  (warm mother voice); English: `SES_LANG=en python3 tools/ses-uret.py <game> "Sentence."`. The device voice is only a fallback.
 - `zeka/index.html` is generated: `zeka/build.py` combines `zeka/src.html` with the jigsaw
   pictures and sound engine from the Coloring Book. Edit `src.html`, then run
   `python3 zeka/build.py`.
