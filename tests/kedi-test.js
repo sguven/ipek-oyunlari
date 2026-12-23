@@ -58,7 +58,11 @@ function voiceWav(){
     await page.mouse.move(h.x+h.width*.3,h.y+h.height*.25);await page.mouse.down()
     for(let i=0;i<12;i++)await page.mouse.move(h.x+h.width*(.3+(i%2)*.4),h.y+h.height*.25,{steps:3})
     assert.equal(await page.evaluate(()=>__kedi.st.pet),true)
+    await page.waitForFunction(()=>purr?.source.loop,null,{timeout:2000})
+    assert.ok(await page.evaluate(()=>purr.source.loopStart>0 &&
+      purr.source.loopEnd<=purr.source.buffer.duration && purr.source.loopEnd-purr.source.loopStart>3))
     await page.mouse.up()
+    assert.ok(await page.evaluate(()=>purr===null))
     // five snacks make Pofi burp
     for(const f of ['fish','milk','cake','berry','fish']){await page.locator(`[data-food=${f}]`).tap();await page.waitForFunction(n=>__kedi.K.fed>=n,['fish','milk','cake','berry','fish'].indexOf(f)+1);await page.waitForTimeout(1500)}
     await page.waitForFunction(()=>__kedi.K.reactions.includes('burp'))
@@ -93,7 +97,17 @@ function voiceWav(){
       await page.waitForFunction(()=>__kedi.st.t>0)
       assert.equal(await page.locator('#stage').evaluate(el=>el.classList.contains('live')),!noGL)
       await page.locator('#quiet').tap()
-      await page.waitForTimeout(750)
+      // Audio should play and move Pofi's jaw even when the microphone is off.
+      await page.waitForFunction(()=>lastCall==='hello' && currentCall && __kedi.st.mouth>.2,null,{timeout:4000})
+      const clips=await page.evaluate(async()=>{
+        const bank=await loadRecordings(),pcm=bank.getChannelData(0),rate=bank.sampleRate
+        return Object.values(cues).map(([offset,duration])=>{
+          const part=pcm.subarray(Math.round(offset*rate),Math.round((offset+duration)*rate))
+          return part.length>0 && offset+duration<=bank.duration && part.some(x=>Math.abs(x)>.1)
+        })
+      })
+      assert.ok(clips.length>=10 && clips.every(Boolean))
+      await page.waitForFunction(()=>!currentCall)
       assert.equal(await page.evaluate(()=>window.micRequests),0)
       assert.equal((await K()).micState,'off')
       const covered=await page.locator('header .btn, .food').evaluateAll(buttons=>buttons.filter(el=>{
