@@ -51,7 +51,7 @@ async function createBadeRenderer(){
   const vec3 dark=vec3(.235,.179,.145),orange=vec3(.78,.535,.316);
   vec3 faceAt(vec2 p,vec3 fill){
     vec3 c=texture(faceTex,(p+.5)/1254.).rgb;
-    return mix(c,fill,ramp(.01,.118,c.b-c.r));
+    return mix(c,fill,ramp(.004,.07,c.b-c.r));
   }
   // The crown lies outside the front portrait. Mirror the forehead fur upwards.
   vec3 frontAt(vec2 p,vec3 fill){
@@ -109,6 +109,7 @@ async function createBadeRenderer(){
     }else if(material==1){
       vec3 marking=x<0.?dark:orange;
       color=faceAt(atlas.xy+vec2(314.,0.),marking);
+      color=mix(color,marking,ramp(-.03,.02,color.b-color.r));
       color=mix(color,marking,ramp(0.,-.51,z)*.91);
       color*=1.06;
       hair=.27;strength=.63;
@@ -120,7 +121,13 @@ async function createBadeRenderer(){
       // Seen from the front, the seated portrait knows her chest and forelegs better.
       float chest=material<4||material<6&&mod(b+.1,2.)>.5?frontal:0.;
       color=mix(standing,sitting,ramp(.5,.86,max(seated,chest)));
-      strength=mix(.42,.16,seated);
+      strength=mix(material==3?.24:.42,.16,seated);
+      if(material==3&&b>0.){
+        // z runs across the neck: tabby on one side, orange on the other.
+        vec2 p=vec2(118.-88.*(1.-b),930.-95.*b+40.*sin(z*3.));
+        vec3 tabby=faceAt(p,dark),ginger=faceAt(vec2(1254.-p.x,p.y),orange);
+        color=mix(color,mix(tabby,ginger,ramp(-.18,.18,z))*1.055,b*(1.-seated));
+      }
       rim=.35;hair=material==4||material==5?.45:.8;
     }else{
       color=faceAt(vec2(948.+x,491.+y*21.),vec3(.91,.48,.55));
@@ -140,7 +147,7 @@ async function createBadeRenderer(){
       vec3 offset=world-skull;
       float ao=1.-smoothstep(5.7,12.6,length(offset*vec3(.94,.95,.93)));
       float shade=1.-smoothstep(3.0,9.9,length(offset.xz-vec2(1.,-1.)));
-      color*=1.-(1.-.55*seated)*(.237*ao+.152*shade*ramp(-18.,-8.,offset.y));
+      color*=1.-(material==3?.4:1.-.55*seated)*(.237*ao+.152*shade*ramp(-18.,-8.,offset.y));
     }
     color+=vec3(.86,.97,1.)*glint;
     vec3 tangent=normalize(flow-normal*dot(flow,normal)+normal*.35);

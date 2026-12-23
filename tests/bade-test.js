@@ -17,7 +17,7 @@ const root=path.resolve(__dirname,'..')
       return route.fulfill({path:file})
     })
     await page.goto('https://ipek.test/')
-    const card=page.locator('#games a[href^="bade/"]').first()
+    const card=page.locator('#games a[href^="bade/"]')
     for(const l of ['en','tr']){
       await page.locator('[data-lang='+l+']').tap()
       assert.match(await card.innerText(),/Bade/)

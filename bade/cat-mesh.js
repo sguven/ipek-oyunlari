@@ -97,7 +97,9 @@ function createBadeMesh(){
         const bend=Math.pow(1-t,.66);
         return (b,sn)=>{
           const w=.5+.5*sn,x=mix(xi,xo,w),y=mix(yi,yo,w);
-          const z=mix(52,-95,w)*(1-.8*t)-54*t+(b>0?39*b-67*b*b:95*b)*bend;
+          // Taper with height, so the ear is a triangle in profile too.
+          const taper=.06+.9*Math.pow(max(0,min(1,(y-20)/170)),.75);
+          const z=mix(52,-95,w)*taper-54*t+(b>0?39*b-67*b*b:95*b)*bend;
           const p=head(sign*(x+42*t*flick),y+abs(flick)*24*t-5*t,z-70*t*flick);
           vertex(p,x*sign,y,b,w,1,up);
         };
@@ -156,7 +158,7 @@ function createBadeMesh(){
   // Center line and half width of the tail around the haunch, and raised.
   const seatedTail=[[196,985,14],[182,1020,25],[166,1062,38],[143,1112,50],[128,1158,60],[146,1203,61],[196,1230,51],[262,1237,44],
     [340,1237,43],[420,1236,43],[474,1231,40],[506,1221,24],[520,1215,3]];
-  const raisedTail=[[398,240,24],[366,250,28],[336,238,31],[314,218,34],[294,194,35],[271,161,35],[254,130,34],[242,97,29],
+  const raisedTail=[[400,243,19],[366,250,28],[336,238,31],[314,218,34],[294,194,35],[271,161,35],[254,130,34],[242,97,29],
     [243,66,27],[258,41,25],[279,28,20],[295,26,16],[308,28,3]];
   // The standing trunk is long and level, so its table runs along x: [x, back, belly].
   const trunk=[[378,262,395],[390,238,400],[410,222,402],[440,206,400],[480,194,400],[520,191,402],[560,193,404],[600,195,405],
@@ -174,7 +176,7 @@ function createBadeMesh(){
         [540,779,828],[555,782,838],[570,785,846],[588,797,838]],d*.5,d*.5)],
       foreFar:[0,574-d*.1,shift([[300,795,900],[380,815,880],[410,816,859],[450,820,854],[490,823,851],[530,826,851],[545,826,866],
         [560,830,880],[574,842,872]],d*.8,d)],
-      tail:raisedTail.map(([x,y,w],i)=>[x-top*(i<2?1.7:1),y-top*max(0,1-i/3.5),w])
+      tail:raisedTail.map(([x,y,w],i)=>[x-top*min(1,i/2),y-top*[0,.5,.45,.15][min(i,3)]*(i<4),w])
     };
   }
   const photos={
@@ -208,8 +210,10 @@ function createBadeMesh(){
       const level=name==='body'&&stance==='stand';
       const end=level?part.torsoEnd:part.end,usedEnd=level?part.torsoUsed:part.usedEnd;
       if(level)for(let i=end;i<part.end;i++){
-        const t=verts[i*stride+8];
-        photo[i*2]=max(806,min(915,X(px[i])));photo[i*2+1]=max(222,min(330,Y(py[i])+45+t*12));
+        // Withers to nape above, breastbone to throat below: the fur of the real neck.
+        const t=max(0,min(1,verts[i*stride+6])),up=verts[i*stride+7],h=.5-.5*(i<part.ruffStart?up:up*.45-.5);
+        photo[i*2]=mix(mix(806,900,h),mix(876,934,h),t);
+        photo[i*2+1]=mix(mix(214,330,h),mix(186,262,h),t)-(dir<0?14:0);
         loose.push(i);
       }
       if(name==='tail'){
@@ -348,7 +352,8 @@ function createBadeMesh(){
     // Follow the skull at the atlas joint, behind the center of the eye line.
     const forward=cos(rad*(a.face-a.body));
     const atlas=add(head,-1.72*forward,.2,-1.72*look);
-    const base=[shoulder-2.14,sh-1.9*a.eat-a.sniff,-sway];
+    const bow=max(a.eat,a.sniff);
+    const base=[shoulder-2.14,sh-.4*bow,-sway];
     // Broad at the shoulders, narrow just below the ears. The nape bows
     // gently back into the shoulder blades as the head rises.
     const taper=t=>1-.13*extension*bell((t-.66)/.28);
@@ -356,10 +361,10 @@ function createBadeMesh(){
       const bend=extension*bell((t-.54)/.26);
       return [...add(lerp(base,atlas,t),bias-.83*bend,.48*bend*(1-s),0),r*taper(t),d*taper(t)];
     }
-    const bow=max(a.eat,a.sniff);
-    sweep([neck(-.28+.22*bow,2.8-1.6*bow,2.36,0),neck(.1*bow,6.46-1.3*bow,5.82,0),neck(.28,6.88,6.31,.13),
+    sweep([neck(-.28+.22*bow,2.8-1.6*bow,2.36,0),neck(.1*bow,6.46-.5*bow,5.82,0),neck(.28,6.88+.35*bow,6.31,.13),
       neck(.54,6.49,6.19,.06),neck(.75,6.17,5.94,0),neck(.94,5.88,5.64,0),
       neck(1.17,3.69,3.61,.19),neck(1.27,.1,.1,.22)],36,24,3,[-.38,-1,0]);
+    const ruffStart=count;
 
     // A separate soft ruff from the sternum to the underside of the jaw.
     // Its leading edge follows the chin as she turns or lifts her head.
@@ -373,7 +378,7 @@ function createBadeMesh(){
       ruff(.55,1.74,5.18,5.04),ruff(.71,1.81,4.46,4.57),ruff(.84,1.57,3.34,3.23),
       ruff(.95,.9,1.1,1.1)],36,22,3,[-.32,-1,0]);
     finish();
-    Object.assign(parts[0],{torsoEnd,torsoUsed});
+    Object.assign(parts[0],{torsoEnd,torsoUsed,ruffStart});
     for(const front of [0,1])for(const side of [-1,1]){
       const step=(a.phase+(side>0?.5:0)-(front?.195:0)+2)%1;
       const air=max(0,(step-.6)/.4),lift=sin(PI*air)**2;
@@ -478,6 +483,8 @@ function createBadeMesh(){
         left=min(left,x);right=max(right,x);top=max(top,y);bottom=min(bottom,y);
         // Lying down, the folded thigh continues the markings of the flank behind it.
         const fold=lie&&verts[k+10]===4?lie*smooth(1.2,4.6,verts[k+7]):0;
+        // The colours of the head run down the nape and thin out into the white neck.
+        if(verts[k+10]===3)verts[k+9]=i<parts[0].ruffStart?smooth(.44,.74,verts[k+6]+.10*verts[k+7])*smooth(-.55,.45,verts[k+7]):0;
         verts[k+6]=mix(stand.photo[i*2],650+13.82*verts[k+6],fold);
         verts[k+7]=mix(stand.photo[i*2+1],(side>0?402:1012)-13.9*verts[k+7],fold);
         verts[k+14]=sit.photo[i*2];verts[k+15]=sit.photo[i*2+1];
