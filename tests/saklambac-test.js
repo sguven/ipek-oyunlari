@@ -34,12 +34,15 @@ test('Each child moves on replay, with three different hiders and a fresh set of
   });
 });
 
-test('Scene art, child portraits, font and all recorded Turkish prompts are available', () => {
+test('Scene art, child portraits, font and all recorded Turkish and English prompts are available', () => {
   const recordings = JSON.parse(html.match(/const clips=(\[.*?\]);/)[1]);
   assert.equal(recordings.length, 16);
+  const english = JSON.parse(html.match(/const enClips=(\[.*?\]);/)[1]);
+  assert.equal(english.length, 16);
   const required = [
     ...worlds.map(w => w.art + '.webp'), 'kids.webp', 'meadow.webp', 'sand.webp',
-    'icon.svg', '../dondurma/baloo.ttf', ...recordings.map(id => '../sayi-treni/audio/kadin/' + id + '.mp3')
+    'icon.svg', '../dondurma/baloo.ttf', ...recordings.map(id => '../sayi-treni/audio/kadin/' + id + '.mp3'),
+    ...english.map(id => '../sayi-treni/audio/en/' + id + '.mp3')
   ];
   for (const file of required) assert.ok(fs.statSync(path.resolve(dir, file)).size > 0, file);
   assert.equal(JSON.parse(read('manifest.webmanifest')).scope, './');
