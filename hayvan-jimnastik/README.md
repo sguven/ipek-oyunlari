@@ -1,0 +1,55 @@
+# Hayvan Jimnastik Okulu
+
+Hayvanları ve jimnastiği seven, henüz okumayan 4 yaşındaki bir çocuk için tablet öncelikli, çevrimdışı çalışan bir PWA.
+Bütün yönergeler önceden kaydedilmiş Türkçe seslerle verilir; hiçbir şey okumak gerekmez.
+
+**Durum: 1. aşama** (ortak kabuk, ses sistemi, içerik ve görsel listesi, örnek tavşan sahnesi). Görsellerin hepsi
+etiketli **yer tutucudur**; bitmiş çizim değildir. Eksiklerin tam listesi `assets/ASSET_LIST.md` ve `content/VOICE_REVIEW.md` içinde.
+
+## Yapı
+
+Repodaki diğer oyunlar gibi derleme adımı yok: düz HTML, CSS ve tarayıcının kendi JavaScript modülleri. GitHub Pages
+dosyaları olduğu gibi yayınlar.
+
+```
+hayvan-jimnastik/
+  index.html, manifest.webmanifest, sw.js   kabuk, PWA, çevrimdışı önbellek
+  core/                                    ortak kod: app (kabuk), audio (ses yöneticisi), animal (hayvan görünümü),
+                                           adaptive (seviye + ipucu kuralları), session, store, parent, content, style.css
+  games/{dil,fen,mantik,yaraticilik}/      her oyun bağımsız bir modül; kapısına ilk dokunulunca yüklenir
+  content/                                 bütün içerik JSON: voice-lines.json, animals.json, games.json
+                                           + VOICE_REVIEW.md (seslendirme kontrolü), FACTS.md (bilgi kaynakları)
+  assets/                                  manifest.json (her görsel/ses: boyut, saydamlık, poz, lisans, istem), ASSET_LIST.md
+  audio/tr/<id>.mp3                        anlatıcı kayıtları
+```
+
+Oyun modülü sözleşmesi: `export default { async mount(ctx, stageEl), unmount() }`. `ctx` içinde ses yöneticisi,
+içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({ firstTry, mistakes })` vardır.
+
+## Hayvan eklemek (kod değişmez)
+
+1. `content/animals.json` içine bir kayıt: `id`, `name`, `firstSyllable`, 5 poz görseli (+ isteğe bağlı `blink`), `sound`, `lines`.
+2. `assets/manifest.json` içine görselleri (durum `placeholder`, istem ile). `python3 tools/hayvan-jimnastik-gorseller.py`
+   yer tutucuları çizer ve `ASSET_LIST.md` dosyasını günceller.
+3. `content/voice-lines.json` içine cümleleri ekleyip `python3 tools/hayvan-jimnastik-ses.py` ile kaydedin.
+4. `node tools/hayvan-jimnastik-kontrol.mjs` eksik bir şey kalmadığını söyler.
+
+## Ses
+
+- Anlatıcı: projenin seçtiği "sevecen anne" sesi (VoxCPM2, sabit bir referans kaydın devamı olarak üretilir; gerçek bir kişiye ait değildir).
+- `tools/hayvan-jimnastik-ses.py` sağlayıcıyı `SES_SAGLAYICI` ile değiştirir: `voxcpm`, `elevenlabs`, `google` (Chirp 3 HD), `edge`.
+  Anahtarlar repo kökündeki `.env` dosyasında durur (`.env.example`), oyuna hiç gitmez.
+- Bir kaydı insan sesiyle değiştirmek: aynı adla `audio/tr/<id>.mp3` koyun, satıra `"human": true` ekleyin.
+- Hece satırları (`"syllable": true`) mutlaka elle dinlenmeli; VOICE_REVIEW.md bunları işaretler.
+- Konuşmalar üst üste binmez; konuşma sırasında müzik yaklaşık %70 kısılır; övgü ve tekrar cümleleri rastgele seçilir ve arka arkaya aynısı gelmez.
+
+## Lisanslar
+
+- Kod ve yer tutucular: bu repo için özgün.
+- Anlatıcı sesi: VoxCPM2 (Apache-2.0, https://huggingface.co/openbmb/VoxCPM2) ile üretildi.
+- Gerçek görseller, hayvan sesleri ve müzik eklendikçe `assets/manifest.json` içinde her dosyanın `license` ve `source` alanı doldurulur;
+  `final` durumundaki bir dosyanın lisansı boşsa kontrol aracı hata verir.
+
+## Test
+
+`cd tests && node hayvan-jimnastik-test.js` (bulut ortamında `CHROMIUM_PATH=/opt/pw-browsers/chromium`).

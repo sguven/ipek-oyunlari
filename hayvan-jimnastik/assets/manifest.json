@@ -1,0 +1,209 @@
+{
+ "style": "Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.",
+ "licenses": "Her 'final' öğe için license ve source doldurulur (ör. 'CC0', 'CC BY 4.0 – yazar', 'özgün – Serhat'). Placeholder'lar bu repoda çizildi (özgün).",
+ "assets": [
+  {
+   "file": "assets/animals/tavsan/idle.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, sitting calmly on all four paws, ears up, looking at the viewer, mouth closed.",
+   "notes": "Kabuk bunu nefes alma ve göz kırpma ile canlandırır."
+  },
+  {
+   "file": "assets/animals/tavsan/blink.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical.",
+   "notes": "Idle ile piksel piksel aynı kadraj olmalı; göz kırpma için bir anlığına gösterilir."
+  },
+  {
+   "file": "assets/animals/tavsan/happy.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, sitting a little more upright, ears perked high, bright eyes, nose twitching, clearly content."
+  },
+  {
+   "file": "assets/animals/tavsan/thinking.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, one ear turned, curious attentive look, sitting still.",
+   "notes": "Yanlış sıralamada 'şaşkın' bakış için de kullanılır; asla üzgün ya da korkmuş görünmemeli."
+  },
+  {
+   "file": "assets/animals/tavsan/jumping.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop (a 'binky'), body stretched, hind legs extended behind, front paws tucked, ears up, all paws off the ground.",
+   "notes": "Kabuk zıplamayı yukarı-aşağı hareket ve ezilip uzama ile ekler; görsel havadaki anı göstermeli."
+  },
+  {
+   "file": "assets/animals/tavsan/balancing.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing with all four paws on a low padded wooden gymnastics balance beam (beam included in the image, cut off at both edges), focused calm expression.",
+   "notes": "Gerçek tavşan anatomisine uygun: tek ayak üstünde değil, dört pati alçak kirişte."
+  },
+  {
+   "file": "assets/scenes/salon.webp",
+   "type": "image",
+   "label": "jimnastik salonu",
+   "pose_tr": "arka plan",
+   "size": [
+    2400,
+    1600
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A sunlit children's gymnastics hall, wide landscape view at a 4-year-old's eye level: honey-coloured wooden floor, soft blue and peach foam mats, a low padded balance beam, a small trampoline, wall bars, tall windows with warm sunlight and gentle dust motes, plants in the corners; empty of people and animals, calm and tidy, lots of open floor space in the lower middle third for characters.",
+   "notes": "Karakterler üstüne yerleşir; orta-alt bölge boş kalmalı. Dikey ekranda ortadan kırpılır.",
+   "size_role": "background"
+  },
+  {
+   "file": "assets/scenes/kapi-dil.webp",
+   "type": "image",
+   "label": "Kim Bu? kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door in the gym hall, slightly open, a curious rabbit and a cat peeking out of it together. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/scenes/kapi-fen.webp",
+   "type": "image",
+   "label": "Kim Nerede Yaşar? kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door opening onto a sunny meadow with a beehive, a pond and a forest edge, a bear cub and a bee visible. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/scenes/kapi-mantik.webp",
+   "type": "image",
+   "label": "Minderleri Diz kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door with three soft gymnastics mats of different sizes, colours and textures (striped, dotted, plain) stacked beside it, a monkey sitting on top. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/scenes/kapi-yaraticilik.webp",
+   "type": "image",
+   "label": "Gösterimi Hazırla kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door framed by a small red theatre curtain and warm spotlights, a duckling standing on the little stage. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/sounds/tavsan.mp3",
+   "type": "sound",
+   "label": "tavşan sesi",
+   "pose_tr": "gerçek tavşan kaydı",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Gerçek, lisanslı bir tavşan kaydı (CC0 / CC BY): burun çekiştirme, hafif ayak vurma ya da havuç kemirme; 1-2 sn, gürültüsüz, -16 LUFS.",
+   "notes": "Tavşanlar çoğunlukla sessizdir; Dil 1. seviyede (sesten hayvanı bul) tavşan sesli tur olarak kullanılmaz, sadece örnek sahnede efekt olur."
+  },
+  {
+   "file": "assets/music/salon.mp3",
+   "type": "music",
+   "label": "salon müziği",
+   "pose_tr": "arka plan müziği",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Özgün ya da lisanslı (CC0/CC BY), sakin, akustik, 90-100 BPM, döngüye uygun 60-90 sn enstrümantal; ani ses yok. Konuşma sırasında oyun bunu yaklaşık %70 kısar."
+  },
+  {
+   "file": "assets/sounds/alkis.mp3",
+   "type": "sound",
+   "label": "alkış",
+   "pose_tr": "yumuşak alkış",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Lisanslı, kısa (2-3 sn), yumuşak çocuk/aile alkışı; çığlık ve ıslık yok."
+  }
+ ]
+}

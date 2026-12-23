@@ -1,0 +1,159 @@
+{
+ "karsilama": {
+  "text": "Merhaba! Jimnastik okuluna hoş geldin.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "kapi_sec": {
+  "text": "Hangi kapıdan girelim?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "kapi_yakinda": {
+  "text": "Bu kapı çok yakında açılacak.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ornek_tanis": {
+  "text": "Bu bir tavşan. Ona dokunur musun?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tavsan_ziplar": {
+  "text": "Buldun! Tavşan zıp zıp zıplıyor.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "tavsan_denge": {
+  "text": "Tavşan şimdi dengede duruyor. Ne güzel!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "aferin_1": {
+  "text": "Aferin sana!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "aferin_2": {
+  "text": "Çok güzel yaptın!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "aferin_3": {
+  "text": "İşte bu! Harika!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "aferin_4": {
+  "text": "Bravo, çok dikkatlisin!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "aferin_5": {
+  "text": "Oh, ne güzel buldun!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tekrar_1": {
+  "text": "Aa, bir daha bakalım mı?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tekrar_2": {
+  "text": "Hadi, bir daha deneyelim.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tekrar_3": {
+  "text": "Hmm, başka hangisi olabilir?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tekrar_4": {
+  "text": "Bir kez daha dinleyelim mi?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ipucu_1": {
+  "text": "Bak, parlayan resme dokun.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ipucu_2": {
+  "text": "Şuna bir bak, parlıyor.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ipucu_3": {
+  "text": "Parlayanı görüyor musun?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ipucu_4": {
+  "text": "İpucu burada, parlayana bak.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "goster_1": {
+  "text": "Gel, birlikte yapalım. Şimdi sen dokun.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "goster_2": {
+  "text": "Bak, ben göstereyim. Sıra sende.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "goster_3": {
+  "text": "İşte burada! Sen de dokun.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "goster_4": {
+  "text": "Birlikte bulalım. Şimdi sen dene.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bitis": {
+  "text": "Bugünlük bu kadar. Şimdi sen de kurbağa gibi zıpla!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "hece_ta": {
+  "text": "ta",
+  "provider": "voxcpm",
+  "seed": 3,
+  "date": "2026-12-23"
+ },
+ "hece_tavsan": {
+  "text": "Ta... ta... tavşan.",
+  "provider": "voxcpm",
+  "seed": 11,
+  "date": "2026-12-23",
+  "stt": "Ta! Ta! Taşan! (v duyulmuyor olabilir, elle dinlenmeli)"
+ }
+}

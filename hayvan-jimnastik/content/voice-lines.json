@@ -1,0 +1,168 @@
+{
+  "narrator": {
+    "description": "Sıcak, sevecen yetişkin kadın; doğal İstanbul Türkçesi; sakin, gülümseyen, biraz yavaş; bebek ağzı yok.",
+    "folder": "audio/tr",
+    "note": "Her satır audio/tr/<id>.mp3 olarak kaydedilir. Aynı adla bir insan kaydı koyarsanız oyun onu çalar; 'human': true olan satırlar araçla asla üzerine yazılmaz."
+  },
+  "lines": [
+    {
+      "id": "karsilama",
+      "group": "karsilama",
+      "text": "Merhaba! Jimnastik okuluna hoş geldin.",
+      "where": "kabuk: ilk dokunuştan sonra"
+    },
+    {
+      "id": "kapi_sec",
+      "group": "kapi_sec",
+      "text": "Hangi kapıdan girelim?",
+      "where": "kabuk: kapılar ekranı"
+    },
+    {
+      "id": "kapi_yakinda",
+      "group": "kapi_yakinda",
+      "text": "Bu kapı çok yakında açılacak.",
+      "where": "kabuk: henüz yapılmamış oyun kapısı"
+    },
+    {
+      "id": "ornek_tanis",
+      "group": "ornek_tanis",
+      "text": "Bu bir tavşan. Ona dokunur musun?",
+      "where": "örnek: tavşan ilk kez görünür"
+    },
+    {
+      "id": "tavsan_ziplar",
+      "group": "tavsan_ziplar",
+      "text": "Buldun! Tavşan zıp zıp zıplıyor.",
+      "where": "örnek: tavşana dokununca"
+    },
+    {
+      "id": "tavsan_denge",
+      "group": "tavsan_denge",
+      "text": "Tavşan şimdi dengede duruyor. Ne güzel!",
+      "where": "örnek: ikinci dokunuş"
+    },
+    {
+      "id": "aferin_1",
+      "group": "aferin",
+      "text": "Aferin sana!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_2",
+      "group": "aferin",
+      "text": "Çok güzel yaptın!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_3",
+      "group": "aferin",
+      "text": "İşte bu! Harika!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_4",
+      "group": "aferin",
+      "text": "Bravo, çok dikkatlisin!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_5",
+      "group": "aferin",
+      "text": "Oh, ne güzel buldun!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "tekrar_1",
+      "group": "tekrar",
+      "text": "Aa, bir daha bakalım mı?",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "tekrar_2",
+      "group": "tekrar",
+      "text": "Hadi, bir daha deneyelim.",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "tekrar_3",
+      "group": "tekrar",
+      "text": "Hmm, başka hangisi olabilir?",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "tekrar_4",
+      "group": "tekrar",
+      "text": "Bir kez daha dinleyelim mi?",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "ipucu_1",
+      "group": "ipucu",
+      "text": "Bak, parlayan resme dokun.",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "ipucu_2",
+      "group": "ipucu",
+      "text": "Şuna bir bak, parlıyor.",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "ipucu_3",
+      "group": "ipucu",
+      "text": "Parlayanı görüyor musun?",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "ipucu_4",
+      "group": "ipucu",
+      "text": "İpucu burada, parlayana bak.",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "goster_1",
+      "group": "goster",
+      "text": "Gel, birlikte yapalım. Şimdi sen dokun.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "goster_2",
+      "group": "goster",
+      "text": "Bak, ben göstereyim. Sıra sende.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "goster_3",
+      "group": "goster",
+      "text": "İşte burada! Sen de dokun.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "goster_4",
+      "group": "goster",
+      "text": "Birlikte bulalım. Şimdi sen dene.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "bitis",
+      "group": "bitis",
+      "text": "Bugünlük bu kadar. Şimdi sen de kurbağa gibi zıpla!",
+      "where": "oturum sonu",
+      "fixedByParent": true
+    },
+    {
+      "id": "hece_ta",
+      "group": "hece",
+      "text": "ta",
+      "syllable": true,
+      "where": "örnek hece (Dil oyunu 3. seviye düzeni)"
+    },
+    {
+      "id": "hece_tavsan",
+      "group": "hece_ipucu",
+      "text": "Ta... ta... tavşan.",
+      "syllable": true,
+      "where": "örnek ilk hece ipucu"
+    }
+  ]
+}

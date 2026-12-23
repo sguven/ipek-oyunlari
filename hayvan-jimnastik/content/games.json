@@ -1,0 +1,8 @@
+{
+  "games": [
+    { "id": "dil", "title": "Kim Bu?", "module": "games/dil/index.js", "door": "assets/scenes/kapi-dil.webp", "ready": true, "phase": 1, "note": "1. aşamada örnek tavşan sahnesi; 2. aşamada gerçek Dil oyunu" },
+    { "id": "fen", "title": "Kim Nerede Yaşar, Ne Yer?", "module": "games/fen/index.js", "door": "assets/scenes/kapi-fen.webp", "ready": false },
+    { "id": "mantik", "title": "Minderleri Diz", "module": "games/mantik/index.js", "door": "assets/scenes/kapi-mantik.webp", "ready": false },
+    { "id": "yaraticilik", "title": "Gösterimi Hazırla", "module": "games/yaraticilik/index.js", "door": "assets/scenes/kapi-yaraticilik.webp", "ready": false }
+  ]
+}

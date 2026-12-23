@@ -1,0 +1,112 @@
+/* Ortak tasarım sistemi: sıcak, doğal ışıklı salon; büyük dokunma alanları (en az 96x96 px); yazı okumak gerekmez. */
+:root{
+  --honey:#e9b764; --cream:#fbf5ea; --wood:#b07a45; --ink:#4a3a2c; --leaf:#7aa866; --sky:#9cc7d8; --peach:#f2b8a0;
+  --shadow:0 10px 24px rgba(74,58,44,.22); --tap:104px; --radius:28px;
+  --font:'Nunito','Avenir Next','Segoe UI',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--font);color:var(--ink);background:#f4e7d3;overflow:hidden;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+[hidden]{display:none!important}
+button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:5px solid var(--honey);outline-offset:4px}
+
+/* salon arka planı: gerçek görsel gelene kadar etiketli yer tutucu */
+.hall{position:fixed;inset:0;background:#efe2cc url("../assets/scenes/salon.webp") center/cover no-repeat}
+.hall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,248,236,.25),rgba(255,248,236,0) 40%,rgba(120,80,40,.12))}
+
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+
+/* büyük yuvarlak düğme (başla / tekrar) */
+.big-round{width:min(34vmin,220px);height:min(34vmin,220px);min-width:var(--tap);min-height:var(--tap);border-radius:50%;border:0;
+  background:radial-gradient(circle at 35% 30%,#ffd98f,var(--honey) 60%,#c98d3a);color:#fff;box-shadow:var(--shadow),inset 0 -8px 0 rgba(0,0,0,.12);
+  display:grid;place-items:center;animation:breathe 3.2s ease-in-out infinite}
+.big-round svg{width:52%;height:52%;margin-left:8%}
+.big-round.small{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:var(--tap);height:var(--tap)}
+.big-round:active,.pressed{transform:scale(.94)}
+
+/* kapılar: en fazla 4 seçim */
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);width:min(100%,1180px);align-items:end;padding-top:var(--tap)}
+.door{position:relative;border:0;padding:0;border-radius:var(--radius);background:var(--cream);box-shadow:var(--shadow);overflow:hidden;
+  aspect-ratio:3/4;min-height:var(--tap);transition:transform .08s}
+.door img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.door.soon img{filter:saturate(.35) brightness(1.04);opacity:.75}
+.door:active{transform:scale(.95)}
+.door.lit{animation:glow 1.2s ease-in-out 2}
+
+/* sahne */
+.stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.animal{position:relative;width:min(56vmin,520px);aspect-ratio:1;min-width:var(--tap);cursor:pointer;touch-action:manipulation}
+.animal .body{position:absolute;inset:0;transform-origin:50% 92%;animation:breathe 3.6s ease-in-out infinite}
+.animal img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+.animal .shadow{position:absolute;left:18%;right:18%;bottom:3%;height:7%;border-radius:50%;background:rgba(60,40,20,.22);filter:blur(4px)}
+.animal.do-jumping .body{animation:jump .95s cubic-bezier(.3,.7,.4,1)}
+.animal.do-jumping .shadow{animation:shadowJump .95s cubic-bezier(.3,.7,.4,1)}
+.animal.do-balancing .body{animation:sway 1.6s ease-in-out}
+.animal.do-happy .body{animation:bounce .7s ease-out}
+.animal.do-thinking .body{animation:tilt 1.2s ease-in-out}
+.animal.tapped .body{filter:brightness(1.06)}
+
+/* her zaman görünen araçlar */
+.topbar{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;pointer-events:none;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));z-index:20}
+.tool{pointer-events:auto;width:var(--tap);height:var(--tap);border-radius:50%;border:0;background:var(--cream);box-shadow:var(--shadow);display:grid;place-items:center}
+.tool svg{width:58%;height:58%}
+.tool.replay{background:radial-gradient(circle at 35% 30%,#fff,#ffe7b8);color:#8a5a1f}
+.tool.replay.talking{animation:pulse 1s ease-in-out infinite}
+.tool.home{color:var(--wood)}
+.tool:active{transform:scale(.93)}
+
+/* ebeveyn kilidi: çocuğun dikkatini çekmeyecek kadar sade, 3 sn basılı tutulur */
+.parent-btn{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));width:96px;height:96px;border:0;
+  border-radius:50%;background:transparent;color:rgba(74,58,44,.28);display:grid;place-items:center;z-index:25;touch-action:none}
+.parent-btn svg{width:36px;height:36px}
+.parent-btn .ring{position:absolute;inset:22px;border-radius:50%;background:conic-gradient(rgba(74,58,44,.55) calc(var(--p,0)*360deg),transparent 0)}
+.parent-btn.holding{color:rgba(74,58,44,.7)}
+.parent-root{position:fixed;inset:0;background:rgba(40,30,20,.45);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.sheet{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px 24px;width:min(720px,100%);max-height:100%;overflow:auto;font-size:18px;user-select:text}
+.p-title{font-weight:800;font-size:22px;margin:0 0 12px}
+.p-q{font-size:40px;font-weight:800;text-align:center;margin:8px 0 16px}
+.p-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.p-btn{min-height:72px;font-size:28px;font-weight:800;border-radius:18px;border:2px solid #d9c9b0;background:var(--cream)}
+.p-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-weight:700}
+.p-row input[type=range]{width:55%;height:40px}
+.seg{display:inline-flex;gap:6px}.seg button{min-width:72px;min-height:48px;border-radius:14px;border:2px solid #d9c9b0;background:var(--cream);font-weight:800}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.p-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}.p-table td,.p-table th{border-bottom:1px solid #eee2cf;padding:8px 6px;text-align:left}
+.p-table select{min-height:40px;font-size:16px}
+.p-note{font-size:14px;color:#7a6a58}
+.p-foot{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.p-close,.p-reset{min-height:56px;padding:0 20px;border-radius:16px;border:2px solid #d9c9b0;background:var(--cream);font-weight:800;font-size:17px}
+.p-reset{color:#9a3b2a}
+.gate .p-close{margin-top:16px}
+
+/* dikey ekran: oyun çalışmaya devam eder, sadece döndürme önerisi küçükçe görünür */
+.rotate-hint{display:none}
+@media (orientation:portrait){
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,640px)}
+  .rotate-hint{display:block;pointer-events:none;position:fixed;left:50%;margin-left:-32px;top:max(30px,env(safe-area-inset-top));width:64px;height:64px;color:rgba(74,58,44,.45);animation:rot 3s ease-in-out 2}
+  .animal{width:min(78vw,520px)}
+}
+
+.dev-badge{position:fixed;right:8px;bottom:8px;max-width:60vw;font:12px/1.3 monospace;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:8px;z-index:50;user-select:text}
+
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.022)}}
+@keyframes jump{0%{transform:translateY(0) scale(1,1)}14%{transform:translateY(0) scale(1.12,.86)}
+  42%{transform:translateY(-24%) scale(.92,1.1)}62%{transform:translateY(-21%) scale(.96,1.05)}84%{transform:translateY(0) scale(1.1,.9)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes shadowJump{0%,14%,84%,100%{transform:scale(1);opacity:1}45%{transform:scale(.6);opacity:.45}}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}65%{transform:rotate(3deg)}}
+@keyframes bounce{0%,100%{transform:scale(1,1)}35%{transform:scale(1.06,.94)}65%{transform:scale(.97,1.04)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(-5deg)}}
+@keyframes glow{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 8px rgba(233,183,100,.85),var(--shadow)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(-90deg)}}
+
+/* daha az hareket: nefes, zıplama ve parıltılar durur; poz değişimi yeterli. Yanıp sönme hiç yok. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .door.lit{box-shadow:0 0 0 8px rgba(233,183,100,.85),var(--shadow)}
+}

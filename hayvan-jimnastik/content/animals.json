@@ -1,0 +1,21 @@
+{
+  "poses": ["idle", "happy", "thinking", "jumping", "balancing"],
+  "animals": [
+    {
+      "id": "tavsan",
+      "name": "tavşan",
+      "firstSyllable": "ta",
+      "images": {
+        "idle": "assets/animals/tavsan/idle.webp",
+        "happy": "assets/animals/tavsan/happy.webp",
+        "thinking": "assets/animals/tavsan/thinking.webp",
+        "jumping": "assets/animals/tavsan/jumping.webp",
+        "balancing": "assets/animals/tavsan/balancing.webp",
+        "blink": "assets/animals/tavsan/blink.webp"
+      },
+      "sound": "assets/sounds/tavsan.mp3",
+      "move": "jumping",
+      "lines": { "meet": "ornek_tanis", "move": "tavsan_ziplar", "balance": "tavsan_denge", "syllable": "hece_tavsan" }
+    }
+  ]
+}
