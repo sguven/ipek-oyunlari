@@ -11,29 +11,75 @@ Bir satırı insan kaydıyla değiştirmek için aynı adla `audio/tr/<id>.mp3` 
 | 1 | `karsilama` | Merhaba! Jimnastik okuluna hoş geldin. | 5 | kabuk: ilk dokunuştan sonra | var | voxcpm (seed 1) |  | |
 | 2 | `kapi_sec` | Hangi kapıdan girelim? | 3 | kabuk: kapılar ekranı | var | voxcpm (seed 1) |  | |
 | 3 | `kapi_yakinda` | Bu kapı çok yakında açılacak. | 5 | kabuk: henüz yapılmamış oyun kapısı | var | voxcpm (seed 1) |  | |
-| 4 | `ornek_tanis` | Bu bir tavşan. Ona dokunur musun? | 6 | örnek: tavşan ilk kez görünür | var | voxcpm (seed 1) |  | |
-| 5 | `tavsan_ziplar` | Buldun! Tavşan zıp zıp zıplıyor. | 5 | örnek: tavşana dokununca | var | voxcpm (seed 7) |  | |
-| 6 | `tavsan_denge` | Tavşan şimdi dengede duruyor. Ne güzel! | 6 | örnek: ikinci dokunuş | var | voxcpm (seed 1) |  | |
-| 7 | `aferin_1` | Aferin sana! | 2 | ortak övgü | var | voxcpm (seed 1) |  | |
-| 8 | `aferin_2` | Çok güzel yaptın! | 3 | ortak övgü | var | voxcpm (seed 1) |  | |
-| 9 | `aferin_3` | İşte bu! Harika! | 3 | ortak övgü | var | voxcpm (seed 1) |  | |
-| 10 | `aferin_4` | Bravo, çok dikkatlisin! | 3 | ortak övgü | var | voxcpm (seed 1) |  | |
-| 11 | `aferin_5` | Oh, ne güzel buldun! | 4 | ortak övgü | var | voxcpm (seed 1) |  | |
-| 12 | `tekrar_1` | Aa, bir daha bakalım mı? | 5 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
-| 13 | `tekrar_2` | Hadi, bir daha deneyelim. | 4 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
-| 14 | `tekrar_3` | Hmm, başka hangisi olabilir? | 4 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
-| 15 | `tekrar_4` | Bir kez daha dinleyelim mi? | 5 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
-| 16 | `ipucu_1` | Bak, parlayan resme dokun. | 4 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
-| 17 | `ipucu_2` | Şuna bir bak, parlıyor. | 4 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
-| 18 | `ipucu_3` | Parlayanı görüyor musun? | 3 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
-| 19 | `ipucu_4` | İpucu burada, parlayana bak. | 4 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
-| 20 | `goster_1` | Gel, birlikte yapalım. Şimdi sen dokun. | 6 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
-| 21 | `goster_2` | Bak, ben göstereyim. Sıra sende. | 5 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
-| 22 | `goster_3` | İşte burada! Sen de dokun. | 5 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
-| 23 | `goster_4` | Birlikte bulalım. Şimdi sen dene. | 5 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
-| 24 | `bitis` | Bugünlük bu kadar. Şimdi sen de kurbağa gibi zıpla! | 9 (ebeveyn metni) | oturum sonu | var | voxcpm (seed 1) |  | |
-| 25 | `hece_ta` | ta | 1 | örnek hece (Dil oyunu 3. seviye düzeni) | var | voxcpm (seed 3) | **EVET (hece)** | |
-| 26 | `hece_tavsan` | Ta... ta... tavşan. | 3 | örnek ilk hece ipucu | var | voxcpm (seed 11) | **EVET (hece)** | |
+| 4 | `aferin_1` | Aferin sana! | 2 | ortak övgü | var | voxcpm (seed 1) |  | |
+| 5 | `aferin_2` | Çok güzel yaptın! | 3 | ortak övgü | var | voxcpm (seed 1) |  | |
+| 6 | `aferin_3` | İşte bu! Harika! | 3 | ortak övgü | var | voxcpm (seed 1) |  | |
+| 7 | `aferin_4` | Bravo, çok dikkatlisin! | 3 | ortak övgü | var | voxcpm (seed 1) |  | |
+| 8 | `aferin_5` | Oh, ne güzel buldun! | 4 | ortak övgü | var | voxcpm (seed 1) |  | |
+| 9 | `tekrar_1` | Aa, bir daha bakalım mı? | 5 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
+| 10 | `tekrar_2` | Hadi, bir daha deneyelim. | 4 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
+| 11 | `tekrar_3` | Hmm, başka hangisi olabilir? | 4 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
+| 12 | `tekrar_4` | Bir kez daha dinleyelim mi? | 5 | ortak: ilk yanlışta nazik tekrar | var | voxcpm (seed 1) |  | |
+| 13 | `ipucu_1` | Bak, parlayan resme dokun. | 4 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
+| 14 | `ipucu_2` | Şuna bir bak, parlıyor. | 4 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
+| 15 | `ipucu_3` | Parlayanı görüyor musun? | 3 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
+| 16 | `ipucu_4` | İpucu burada, parlayana bak. | 4 | ortak: ikinci yanlışta ipucu | var | voxcpm (seed 1) |  | |
+| 17 | `goster_1` | Gel, birlikte yapalım. Şimdi sen dokun. | 6 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
+| 18 | `goster_2` | Bak, ben göstereyim. Sıra sende. | 5 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
+| 19 | `goster_3` | İşte burada! Sen de dokun. | 5 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
+| 20 | `goster_4` | Birlikte bulalım. Şimdi sen dene. | 5 | ortak: üçüncü yanlışta gösterim | var | voxcpm (seed 1) |  | |
+| 21 | `bitis` | Bugünlük bu kadar. Şimdi sen de kurbağa gibi zıpla! | 9 (ebeveyn metni) | oturum sonu | var | voxcpm (seed 1) |  | |
+| 22 | `dil_giris` | Kim bu? Hadi birlikte bulalım! | 5 | Dil: oyun başı | var | voxcpm (seed 1) |  | |
+| 23 | `dinle_1` | Dinle! Bu ses kimin? | 4 | Dil 1. seviye: hayvan sesinden önce | var | voxcpm (seed 1) |  | |
+| 24 | `dinle_2` | Bu sesi kim çıkarıyor? | 4 | Dil 1. seviye: hayvan sesinden önce | var | voxcpm (seed 1) |  | |
+| 25 | `dinle_3` | Kulak ver. Bu kim? | 4 | Dil 1. seviye: hayvan sesinden önce | var | voxcpm (seed 1) |  | |
+| 26 | `dinle_4` | Şşş, dinle. Kim bu? | 4 | Dil 1. seviye: hayvan sesinden önce | var | voxcpm (seed 1) |  | |
+| 27 | `ad_kedi` | Kediyi bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 1) |  | |
+| 28 | `tarif_kedi` | Miyav diyen, bıyıklı hayvan hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 1) |  | |
+| 29 | `hece_kedi` | Ke... ke... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 1) | **EVET (hece)** | |
+| 30 | `hareket_kedi` | Buldun! Kedi dengede yürüyor. | 4 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 1) |  | |
+| 31 | `bu_kedi` | Aa, bu kediymiş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 1) |  | |
+| 32 | `tek_kedi` | Ke | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 13) | **EVET (hece)** | |
+| 33 | `ad_kopek` | Köpeği bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 1) |  | |
+| 34 | `tarif_kopek` | Hav hav diyen hayvan hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 1) |  | |
+| 35 | `hece_kopek` | Kö... kö... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 9) | **EVET (hece)** | |
+| 36 | `hareket_kopek` | Buldun! Köpek hop diye zıpladı. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 1) |  | |
+| 37 | `bu_kopek` | Aa, bu köpekmiş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 1) |  | |
+| 38 | `tek_kopek` | Kö | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 13) | **EVET (hece)** | |
+| 39 | `ad_inek` | İneği bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 1) |  | |
+| 40 | `tarif_inek` | Bize süt veren hayvan hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 1) |  | |
+| 41 | `hece_inek` | İ... i... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 13) | **EVET (hece)** | |
+| 42 | `hareket_inek` | Buldun! İnek yavaşça dengede duruyor. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 1) |  | |
+| 43 | `bu_inek` | Aa, bu inekmiş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 1) |  | |
+| 44 | `tek_inek` | İ | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 13) | **EVET (hece)** **otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli** | |
+| 45 | `ad_tavsan` | Tavşanı bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 2) |  | |
+| 46 | `tarif_tavsan` | Kulakları uzun, kuyruğu ponpon hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 2) |  | |
+| 47 | `hece_tavsan` | Tav... tav... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 5) | **EVET (hece)** | |
+| 48 | `hareket_tavsan` | Buldun! Tavşan zıp zıp zıplıyor. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 7) |  | |
+| 49 | `bu_tavsan` | Aa, bu tavşanmış. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 2) |  | |
+| 50 | `tek_tavsan` | Tav | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 5) | **EVET (hece)** **otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli** | |
+| 51 | `ad_kuzu` | Kuzuyu bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 2) |  | |
+| 52 | `tarif_kuzu` | Mee diyen, yünlü yavru hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 13) |  | |
+| 53 | `hece_kuzu` | Ku... ku... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 2) | **EVET (hece)** | |
+| 54 | `hareket_kuzu` | Buldun! Kuzu hoplaya zıplaya geliyor. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 2) |  | |
+| 55 | `bu_kuzu` | Aa, bu kuzuymuş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 2) |  | |
+| 56 | `tek_kuzu` | Ku | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 5) | **EVET (hece)** | |
+| 57 | `ad_ordek` | Ördeği bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 9) |  | |
+| 58 | `tarif_ordek` | Vak vak diyen hayvan hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 2) |  | |
+| 59 | `hece_ordek` | Ör... ör... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 2) | **EVET (hece)** | |
+| 60 | `hareket_ordek` | Buldun! Ördek tek ayağıyla duruyor. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 2) |  | |
+| 61 | `bu_ordek` | Aa, bu ördekmiş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 2) |  | |
+| 62 | `tek_ordek` | Ör | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 2) | **EVET (hece)** **otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli** | |
+| 63 | `ad_maymun` | Maymunu bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 2) |  | |
+| 64 | `tarif_maymun` | Daldan dala atlayan hayvan hangisi? | 5 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 2) |  | |
+| 65 | `hece_maymun` | May... may... Kim bu acaba? | 5 | Dil 3. seviye: ilk hece | var | voxcpm (seed 13) | **EVET (hece)** | |
+| 66 | `hareket_maymun` | Buldun! Maymun hop hop zıplıyor. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 2) |  | |
+| 67 | `bu_maymun` | Aa, bu maymunmuş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 2) |  | |
+| 68 | `tek_maymun` | May | 1 | Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli) | var | voxcpm (seed 9) | **EVET (hece)** | |
+| 69 | `ad_fil` | Fili bulalım! | 2 | Dil 2. seviye: adını duy | var | voxcpm (seed 2) | **otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli** | |
+| 70 | `tarif_fil` | Uzun hortumlu hayvan hangisi? | 4 | Dil 2. seviye: tarifini duy | var | voxcpm (seed 2) |  | |
+| 71 | `hareket_fil` | Buldun! Fil kocaman adımlarla dengede. | 5 | Dil: doğru cevaptan sonra hareket | var | voxcpm (seed 2) |  | |
+| 72 | `bu_fil` | Aa, bu filmiş. | 3 | Dil: yanlış dokunuşta, dokunulan hayvanın adı | var | voxcpm (seed 2) |  | |
 
 ## Değişkenli gruplar
 
@@ -43,3 +89,4 @@ Oyun bu gruplardan rastgele seçer ve aynı satırı arka arkaya çalmaz.
 - `tekrar`: 4 satır
 - `ipucu`: 4 satır
 - `goster`: 4 satır
+- `dinle`: 4 satır

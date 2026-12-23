@@ -3,7 +3,7 @@
 Hayvanları ve jimnastiği seven, henüz okumayan 4 yaşındaki bir çocuk için tablet öncelikli, çevrimdışı çalışan bir PWA.
 Bütün yönergeler önceden kaydedilmiş Türkçe seslerle verilir; hiçbir şey okumak gerekmez.
 
-**Durum: 1. aşama** (ortak kabuk, ses sistemi, içerik ve görsel listesi, örnek tavşan sahnesi). Görsellerin hepsi
+**Durum: 2. aşama** (ortak kabuk ve ses sistemi; Dil oyunu "Kim Bu?": 8 hayvan, 3 seviye). Görsellerin hepsi
 etiketli **yer tutucudur**; bitmiş çizim değildir. Eksiklerin tam listesi `assets/ASSET_LIST.md` ve `content/VOICE_REVIEW.md` içinde.
 
 ## Yapı
@@ -33,6 +33,15 @@ içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({
    yer tutucuları çizer ve `ASSET_LIST.md` dosyasını günceller.
 3. `content/voice-lines.json` içine cümleleri ekleyip `python3 tools/hayvan-jimnastik-ses.py` ile kaydedin.
 4. `node tools/hayvan-jimnastik-kontrol.mjs` eksik bir şey kalmadığını söyler.
+
+## Dil: "Kim Bu?"
+
+- 1. seviye: hayvan sesini duy, 2 hayvandan seç. Yalnızca gerçek, lisanslı kaydı (`status: final`) olan hayvanlar hedef olur.
+- 2. seviye: adını ya da kısa tarifini duy, 3 hayvandan seç. `descClash` ile tarifi iki hayvana uyabilecekler birlikte gösterilmez.
+- 3. seviye: ilk heceyi duy ("Ke... ke... Kim bu acaba?"), 3 hayvandan seç; seçeneklerin ilk harfleri farklıdır. Tek heceli adlar (fil) hedef olmaz.
+- Doğru: hayvan bir hareket yapar, anlatıcı adını bir cümlede kullanır. Yanlış: dokunulan hayvanın adı söylenir ("Aa, bu inekmiş."),
+  2. yanlışta doğru kart parlar, 3. yanlışta gösterilir ve çocuk dokunarak tamamlar. 5 turun 4'ü ilk denemede doğruysa seviye artar,
+  arka arkaya 2 zorlanılan turda sessizce iner. Kurallar `games/dil/rounds.js` ve `core/adaptive.js` içinde.
 
 ## Ses
 

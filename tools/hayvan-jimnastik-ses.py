@@ -151,6 +151,8 @@ def review(data, log):
             status = '**eski metin**'
         src = 'insan kaydı' if l.get('human') else (rec.get('provider', '-') + (f" (seed {rec['seed']})" if rec.get('seed') else ''))
         flag = '**EVET (hece)**' if l.get('syllable') else ''
+        if rec.get('stt'):
+            flag = (flag + ' ' if flag else '') + '**' + rec['stt'] + '**'
         wc = words(l['text'])
         wc_s = f'{wc}' + (' (ebeveyn metni)' if l.get('fixedByParent') else (' **>8**' if wc > 8 else ''))
         out.append(f"| {i} | `{l['id']}` | {l['text']} | {wc_s} | {l.get('where', '')} | {status} | {src} | {flag} | |")
@@ -189,8 +191,20 @@ def main():
             if fresh and not force and only is None:
                 continue
             prov = prov or PROVIDERS[os.environ.get('SES_SAGLAYICI', 'voxcpm')]()
-            with tempfile.TemporaryDirectory() as td:
-                finish(prov.make(l['text'], os.path.join(td, 'a')), out)
+            for attempt in range(3):          # very short lines (one syllable) sometimes come out empty: try another take
+                try:
+                    with tempfile.TemporaryDirectory() as td:
+                        finish(prov.make(l['text'], os.path.join(td, 'a')), out)
+                    break
+                except subprocess.CalledProcessError:
+                    if os.path.exists(out):
+                        os.remove(out)
+                    if attempt == 2 or prov.seed is None:
+                        print('  ! could not record', l['id'], flush=True)
+                        break
+                    prov.seed += 1
+            if not os.path.exists(out):
+                continue
             log[l['id']] = {'text': l['text'], 'provider': prov.name, 'seed': prov.seed,
                             'date': datetime.date.today().isoformat()}
             json.dump(log, open(logp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

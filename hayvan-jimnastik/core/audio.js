@@ -131,7 +131,14 @@ export class AudioManager {
     return run;
   }
 
-  replay() { return this.lastInstruction ? this.say(this.lastInstruction) : Promise.resolve(); }
+  // bir oyun kendi yönergesini (ör. cümle + hayvan sesi) tekrar çaldırmak için replayFn verebilir
+  replay() {
+    if (this.replayFn) return this.replayFn();
+    return this.lastInstruction ? this.say(this.lastInstruction) : Promise.resolve();
+  }
+
+  // konuşma kuyruğu boşalınca çözülür
+  idle() { return this.queue.then(() => new Promise((r) => { if (!this.voiceNow) r(); else { const off = this.on((t) => { if ((t === 'voice-end') && !this.voiceNow) { off(); r(); } }); } })); }
 
   stopVoice() {
     this.cancelledBefore = (this.gen || 0) + 1;

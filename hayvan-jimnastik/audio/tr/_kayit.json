@@ -17,24 +17,6 @@
   "seed": 1,
   "date": "2026-12-23"
  },
- "ornek_tanis": {
-  "text": "Bu bir tavşan. Ona dokunur musun?",
-  "provider": "voxcpm",
-  "seed": 1,
-  "date": "2026-12-23"
- },
- "tavsan_ziplar": {
-  "text": "Buldun! Tavşan zıp zıp zıplıyor.",
-  "provider": "voxcpm",
-  "seed": 7,
-  "date": "2026-12-23"
- },
- "tavsan_denge": {
-  "text": "Tavşan şimdi dengede duruyor. Ne güzel!",
-  "provider": "voxcpm",
-  "seed": 1,
-  "date": "2026-12-23"
- },
  "aferin_1": {
   "text": "Aferin sana!",
   "provider": "voxcpm",
@@ -143,17 +125,314 @@
   "seed": 1,
   "date": "2026-12-23"
  },
- "hece_ta": {
-  "text": "ta",
+ "hareket_tavsan": {
+  "text": "Buldun! Tavşan zıp zıp zıplıyor.",
   "provider": "voxcpm",
-  "seed": 3,
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "dil_giris": {
+  "text": "Kim bu? Hadi birlikte bulalım!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "dinle_1": {
+  "text": "Dinle! Bu ses kimin?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "dinle_2": {
+  "text": "Bu sesi kim çıkarıyor?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "dinle_3": {
+  "text": "Kulak ver. Bu kim?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "dinle_4": {
+  "text": "Şşş, dinle. Kim bu?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "ad_kedi": {
+  "text": "Kediyi bulalım!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tarif_kedi": {
+  "text": "Miyav diyen, bıyıklı hayvan hangisi?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "hece_kedi": {
+  "text": "Ke... ke... Kim bu acaba?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "hareket_kedi": {
+  "text": "Buldun! Kedi dengede yürüyor.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_kedi": {
+  "text": "Aa, bu kediymiş.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tek_kedi": {
+  "text": "Ke",
+  "provider": "voxcpm",
+  "seed": 13,
+  "date": "2026-12-23"
+ },
+ "ad_kopek": {
+  "text": "Köpeği bulalım!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tarif_kopek": {
+  "text": "Hav hav diyen hayvan hangisi?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "hece_kopek": {
+  "text": "Kö... kö... Kim bu acaba?",
+  "provider": "voxcpm",
+  "seed": 9,
+  "date": "2026-12-23"
+ },
+ "hareket_kopek": {
+  "text": "Buldun! Köpek hop diye zıpladı.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_kopek": {
+  "text": "Aa, bu köpekmiş.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tek_kopek": {
+  "text": "Kö",
+  "provider": "voxcpm",
+  "seed": 13,
+  "date": "2026-12-23"
+ },
+ "ad_inek": {
+  "text": "İneği bulalım!",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tarif_inek": {
+  "text": "Bize süt veren hayvan hangisi?",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "hece_inek": {
+  "text": "İ... i... Kim bu acaba?",
+  "provider": "voxcpm",
+  "seed": 13,
+  "date": "2026-12-23"
+ },
+ "hareket_inek": {
+  "text": "Buldun! İnek yavaşça dengede duruyor.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "bu_inek": {
+  "text": "Aa, bu inekmiş.",
+  "provider": "voxcpm",
+  "seed": 1,
+  "date": "2026-12-23"
+ },
+ "tek_inek": {
+  "text": "İ",
+  "provider": "voxcpm",
+  "seed": 13,
+  "date": "2026-12-23",
+  "stt": "otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli"
+ },
+ "ad_tavsan": {
+  "text": "Tavşanı bulalım!",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tarif_tavsan": {
+  "text": "Kulakları uzun, kuyruğu ponpon hangisi?",
+  "provider": "voxcpm",
+  "seed": 2,
   "date": "2026-12-23"
  },
  "hece_tavsan": {
-  "text": "Ta... ta... tavşan.",
+  "text": "Tav... tav... Kim bu acaba?",
   "provider": "voxcpm",
-  "seed": 11,
+  "seed": 5,
+  "date": "2026-12-23"
+ },
+ "bu_tavsan": {
+  "text": "Aa, bu tavşanmış.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tek_tavsan": {
+  "text": "Tav",
+  "provider": "voxcpm",
+  "seed": 5,
   "date": "2026-12-23",
-  "stt": "Ta! Ta! Taşan! (v duyulmuyor olabilir, elle dinlenmeli)"
+  "stt": "otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli"
+ },
+ "ad_kuzu": {
+  "text": "Kuzuyu bulalım!",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tarif_kuzu": {
+  "text": "Mee diyen, yünlü yavru hangisi?",
+  "provider": "voxcpm",
+  "seed": 13,
+  "date": "2026-12-23"
+ },
+ "hece_kuzu": {
+  "text": "Ku... ku... Kim bu acaba?",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "hareket_kuzu": {
+  "text": "Buldun! Kuzu hoplaya zıplaya geliyor.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "bu_kuzu": {
+  "text": "Aa, bu kuzuymuş.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tek_kuzu": {
+  "text": "Ku",
+  "provider": "voxcpm",
+  "seed": 5,
+  "date": "2026-12-23"
+ },
+ "ad_ordek": {
+  "text": "Ördeği bulalım!",
+  "provider": "voxcpm",
+  "seed": 9,
+  "date": "2026-12-23"
+ },
+ "tarif_ordek": {
+  "text": "Vak vak diyen hayvan hangisi?",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "hece_ordek": {
+  "text": "Ör... ör... Kim bu acaba?",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "hareket_ordek": {
+  "text": "Buldun! Ördek tek ayağıyla duruyor.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "bu_ordek": {
+  "text": "Aa, bu ördekmiş.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tek_ordek": {
+  "text": "Ör",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23",
+  "stt": "otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli"
+ },
+ "ad_maymun": {
+  "text": "Maymunu bulalım!",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tarif_maymun": {
+  "text": "Daldan dala atlayan hayvan hangisi?",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "hece_maymun": {
+  "text": "May... may... Kim bu acaba?",
+  "provider": "voxcpm",
+  "seed": 13,
+  "date": "2026-12-23"
+ },
+ "hareket_maymun": {
+  "text": "Buldun! Maymun hop hop zıplıyor.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "bu_maymun": {
+  "text": "Aa, bu maymunmuş.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "tek_maymun": {
+  "text": "May",
+  "provider": "voxcpm",
+  "seed": 9,
+  "date": "2026-12-23"
+ },
+ "ad_fil": {
+  "text": "Fili bulalım!",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23",
+  "stt": "otomatik yazıya dökme güvenilir sonuç vermedi; elle dinlenmeli, gerekirse insan kaydıyla değiştirilmeli"
+ },
+ "tarif_fil": {
+  "text": "Uzun hortumlu hayvan hangisi?",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "hareket_fil": {
+  "text": "Buldun! Fil kocaman adımlarla dengede.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
+ },
+ "bu_fil": {
+  "text": "Aa, bu filmiş.",
+  "provider": "voxcpm",
+  "seed": 2,
+  "date": "2026-12-23"
  }
 }

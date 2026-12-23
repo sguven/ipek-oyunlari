@@ -24,24 +24,6 @@
       "where": "kabuk: henüz yapılmamış oyun kapısı"
     },
     {
-      "id": "ornek_tanis",
-      "group": "ornek_tanis",
-      "text": "Bu bir tavşan. Ona dokunur musun?",
-      "where": "örnek: tavşan ilk kez görünür"
-    },
-    {
-      "id": "tavsan_ziplar",
-      "group": "tavsan_ziplar",
-      "text": "Buldun! Tavşan zıp zıp zıplıyor.",
-      "where": "örnek: tavşana dokununca"
-    },
-    {
-      "id": "tavsan_denge",
-      "group": "tavsan_denge",
-      "text": "Tavşan şimdi dengede duruyor. Ne güzel!",
-      "where": "örnek: ikinci dokunuş"
-    },
-    {
       "id": "aferin_1",
       "group": "aferin",
       "text": "Aferin sana!",
@@ -151,18 +133,324 @@
       "fixedByParent": true
     },
     {
-      "id": "hece_ta",
-      "group": "hece",
-      "text": "ta",
-      "syllable": true,
-      "where": "örnek hece (Dil oyunu 3. seviye düzeni)"
+      "id": "dil_giris",
+      "group": "dil_giris",
+      "text": "Kim bu? Hadi birlikte bulalım!",
+      "where": "Dil: oyun başı"
+    },
+    {
+      "id": "dinle_1",
+      "group": "dinle",
+      "text": "Dinle! Bu ses kimin?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "dinle_2",
+      "group": "dinle",
+      "text": "Bu sesi kim çıkarıyor?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "dinle_3",
+      "group": "dinle",
+      "text": "Kulak ver. Bu kim?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "dinle_4",
+      "group": "dinle",
+      "text": "Şşş, dinle. Kim bu?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "ad_kedi",
+      "group": "ad_kedi",
+      "text": "Kediyi bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_kedi",
+      "group": "tarif_kedi",
+      "text": "Miyav diyen, bıyıklı hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_kedi",
+      "group": "hece_kedi",
+      "text": "Ke... ke... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_kedi",
+      "group": "hareket_kedi",
+      "text": "Buldun! Kedi dengede yürüyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_kedi",
+      "group": "bu_kedi",
+      "text": "Aa, bu kediymiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_kedi",
+      "group": "tek_kedi",
+      "text": "Ke",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_kopek",
+      "group": "ad_kopek",
+      "text": "Köpeği bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_kopek",
+      "group": "tarif_kopek",
+      "text": "Hav hav diyen hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_kopek",
+      "group": "hece_kopek",
+      "text": "Kö... kö... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_kopek",
+      "group": "hareket_kopek",
+      "text": "Buldun! Köpek hop diye zıpladı.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_kopek",
+      "group": "bu_kopek",
+      "text": "Aa, bu köpekmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_kopek",
+      "group": "tek_kopek",
+      "text": "Kö",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_inek",
+      "group": "ad_inek",
+      "text": "İneği bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_inek",
+      "group": "tarif_inek",
+      "text": "Bize süt veren hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_inek",
+      "group": "hece_inek",
+      "text": "İ... i... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_inek",
+      "group": "hareket_inek",
+      "text": "Buldun! İnek yavaşça dengede duruyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_inek",
+      "group": "bu_inek",
+      "text": "Aa, bu inekmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_inek",
+      "group": "tek_inek",
+      "text": "İ",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_tavsan",
+      "group": "ad_tavsan",
+      "text": "Tavşanı bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_tavsan",
+      "group": "tarif_tavsan",
+      "text": "Kulakları uzun, kuyruğu ponpon hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
     },
     {
       "id": "hece_tavsan",
-      "group": "hece_ipucu",
-      "text": "Ta... ta... tavşan.",
-      "syllable": true,
-      "where": "örnek ilk hece ipucu"
+      "group": "hece_tavsan",
+      "text": "Tav... tav... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_tavsan",
+      "group": "hareket_tavsan",
+      "text": "Buldun! Tavşan zıp zıp zıplıyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_tavsan",
+      "group": "bu_tavsan",
+      "text": "Aa, bu tavşanmış.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_tavsan",
+      "group": "tek_tavsan",
+      "text": "Tav",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_kuzu",
+      "group": "ad_kuzu",
+      "text": "Kuzuyu bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_kuzu",
+      "group": "tarif_kuzu",
+      "text": "Mee diyen, yünlü yavru hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_kuzu",
+      "group": "hece_kuzu",
+      "text": "Ku... ku... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_kuzu",
+      "group": "hareket_kuzu",
+      "text": "Buldun! Kuzu hoplaya zıplaya geliyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_kuzu",
+      "group": "bu_kuzu",
+      "text": "Aa, bu kuzuymuş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_kuzu",
+      "group": "tek_kuzu",
+      "text": "Ku",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_ordek",
+      "group": "ad_ordek",
+      "text": "Ördeği bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_ordek",
+      "group": "tarif_ordek",
+      "text": "Vak vak diyen hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_ordek",
+      "group": "hece_ordek",
+      "text": "Ör... ör... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_ordek",
+      "group": "hareket_ordek",
+      "text": "Buldun! Ördek tek ayağıyla duruyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_ordek",
+      "group": "bu_ordek",
+      "text": "Aa, bu ördekmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_ordek",
+      "group": "tek_ordek",
+      "text": "Ör",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_maymun",
+      "group": "ad_maymun",
+      "text": "Maymunu bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_maymun",
+      "group": "tarif_maymun",
+      "text": "Daldan dala atlayan hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_maymun",
+      "group": "hece_maymun",
+      "text": "May... may... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_maymun",
+      "group": "hareket_maymun",
+      "text": "Buldun! Maymun hop hop zıplıyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_maymun",
+      "group": "bu_maymun",
+      "text": "Aa, bu maymunmuş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_maymun",
+      "group": "tek_maymun",
+      "text": "May",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_fil",
+      "group": "ad_fil",
+      "text": "Fili bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_fil",
+      "group": "tarif_fil",
+      "text": "Uzun hortumlu hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hareket_fil",
+      "group": "hareket_fil",
+      "text": "Buldun! Fil kocaman adımlarla dengede.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_fil",
+      "group": "bu_fil",
+      "text": "Aa, bu filmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
     }
   ]
 }

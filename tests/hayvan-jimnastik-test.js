@@ -58,6 +58,26 @@ async function unit() {
   for (const g of ['aferin', 'tekrar', 'ipucu', 'goster']) { let prev = null; for (let i = 0; i < 300; i++) { const id = am.pick(g); assert.notStrictEqual(id, prev, g + ' arka arkaya aynı satır'); prev = id; } }
   assert.strictEqual(am.pick('bitis'), 'bitis');
 
+  const { makeRound } = await imp('hayvan-jimnastik/games/dil/rounds.js');
+  const zoo = JSON.parse(fs.readFileSync(path.join(GAME, 'content/animals.json'), 'utf8')).animals;
+  const man = JSON.parse(fs.readFileSync(path.join(GAME, 'assets/manifest.json'), 'utf8')).assets;
+  const soundOk = (a) => (man.find((x) => x.file === a.sound) || {}).status === 'final';
+  const Z = Object.fromEntries(zoo.map((a) => [a.id, a]));
+  let last = null;
+  for (let i = 0; i < 600; i++) {
+    const lv = 1 + (i % 3), rd = makeRound(lv, zoo, { rnd, soundOk, last });
+    assert.strictEqual(rd.options.length, { 1: 2, 2: 3, 3: 3 }[lv]); assert(rd.options.includes(rd.target)); assert.strictEqual(new Set(rd.options).size, rd.options.length);
+    assert(rd.options.length <= 4);
+    if (lv === 1) { assert.strictEqual(rd.kind, 'sound'); assert(soundOk(Z[rd.target]), 'sesi olmayan hedef ' + rd.target); }
+    if (lv === 3) { assert.strictEqual(rd.kind, 'syllable'); assert.notStrictEqual(rd.target, 'fil');
+      const ini = rd.options.map((id) => Z[id].firstSyllable[0]); assert.strictEqual(new Set(ini).size, ini.length, 'ilk harfler aynı: ' + rd.options); }
+    if (rd.kind === 'desc') for (const o of rd.options) if (o !== rd.target) assert(!(Z[rd.target].descClash || []).includes(o) && !(Z[o].descClash || []).includes(rd.target), 'tarif çakışması ' + rd.options);
+    if (i % 3 === 0 && last) assert.notStrictEqual(rd.target, last, 'aynı hayvan arka arkaya');
+    last = rd.target;
+  }
+  // hiç sesi olmayan bir hayvan listesinde 1. seviye 2. seviye gibi oynanır
+  assert.strictEqual(makeRound(1, zoo, { rnd, soundOk: () => false }).level, 2);
+
   const { check: kontrol } = await imp('tools/hayvan-jimnastik-kontrol.mjs');
   const k = kontrol();
   check(!k.errors.length, 'eksik dosya kontrolü: ' + k.errors.join(' | '));
@@ -118,43 +138,90 @@ async function run(browser, base, dev) {
     await page.waitForFunction(() => __hj.audio.played.at(-1) === 'kapi_yakinda', null, { timeout: 5000 }).catch(() => fails.push(`${tag}: yakında cümlesi yok`));
     check(await H(() => __hj.screen) === 'home', `${tag}: hazır olmayan kapı açıldı`);
 
-    // Dil kapısı: modül şimdi yüklenir, tavşan görünür, tanışma cümlesi çalar
+    // Dil kapısı: modül şimdi yüklenir, giriş cümlesi ve ilk tur
     await tapEl('.door[data-game="dil"]');
-    await page.waitForSelector('.animal[data-animal="tavsan"]');
+    await page.waitForFunction(() => __hj.dil && __hj.dil.round && document.querySelectorAll('.choice').length, null, { timeout: 8000 });
     check(reqs.some((u) => /games\/dil\/index\.js/.test(u)), `${tag}: oyun modülü yüklenmedi`);
     check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\//.test(u)), `${tag}: başka oyun modülü yüklendi`);
-    await page.waitForFunction(() => __hj.audio.played.includes('ornek_tanis'), null, { timeout: 5000 }).catch(() => fails.push(`${tag}: tanışma cümlesi yok`));
-    await sleep(300); await fits('örnek', ['.animal', '#replayBtn', '#homeBtn']);
-    await page.screenshot({ path: path.join(OUT, `hj-${tag}-3-tavsan.png`) });
+    const R = () => H(() => ({ ...__hj.dil.round, mistakes: __hj.dil.mistakes, busy: __hj.dil.busy, level: __hj.ctx.level.level }));
+    let r = await R();
+    check(r.level === 1 && r.kind === 'sound' && r.options.length === 2, `${tag}: 1. seviye turu yanlış ${JSON.stringify(r)}`);
+    check(['kedi', 'kopek', 'inek', 'kuzu'].includes(r.target), `${tag}: sesi olmayan hayvan 1. seviyede hedef oldu (${r.target})`);
+    await page.waitForFunction(() => __hj.audio.played.includes('dil_giris') && __hj.audio.played.some((p) => p.startsWith('dinle_')), null, { timeout: 15000 }).catch(() => fails.push(`${tag}: giriş/dinle cümlesi yok`));
+    check(await H(() => __hj.audio.played.indexOf('dil_giris') < __hj.audio.played.findIndex((p) => p.startsWith('dinle_'))), `${tag}: giriş cümlesi yönergeyi kesti`);
+    await sleep(300); await fits('dil-1', ['.choice', '#replayBtn', '#homeBtn']);
+    await page.screenshot({ path: path.join(OUT, `hj-${tag}-3-dil-ses.png`) });
 
     // konuşma sürerken müzik kısılır
     await page.waitForFunction(() => __hj.audio.speaking, null, { timeout: 5000 }).catch(() => {});
-    if (await H(() => __hj.audio.speaking)) check(await H(() => __hj.audio.ducked && Math.abs(__hj.audio.duckNode.gain.value - 0.3) < 0.15 || __hj.audio.ducked), `${tag}: konuşurken müzik kısılmadı`);
+    if (await H(() => __hj.audio.speaking)) check(await H(() => __hj.audio.ducked), `${tag}: konuşurken müzik kısılmadı`);
 
-    // dokunuşa 100 ms içinde görünür cevap
-    await H(() => { const el = document.querySelector('.animal'); window.__lat = null;
-      el.addEventListener('pointerdown', (e) => { const t0 = performance.now(); const mo = new MutationObserver(() => { if (window.__lat == null) { window.__lat = performance.now() - t0; mo.disconnect(); } }); mo.observe(el, { attributes: true, subtree: true }); }, { capture: true }); });
-    await tapEl('.animal');
+    // yanlış 1: dokunulan hayvanın adı + nazik tekrar; dokunuşa 100 ms içinde görünür cevap
+    const wrongId = r.options.find((o) => o !== r.target);
+    await H((w) => { const el = document.querySelector(`.choice[data-animal="${w}"]`); window.__lat = null;
+      el.addEventListener('pointerdown', () => { const t0 = performance.now(); const mo = new MutationObserver(() => { if (window.__lat == null) { window.__lat = performance.now() - t0; mo.disconnect(); } }); mo.observe(el, { attributes: true }); }, { capture: true, once: true }); }, wrongId);
+    await tapEl(`.choice[data-animal="${wrongId}"]`);
     await page.waitForFunction(() => window.__lat != null, null, { timeout: 2000 }).catch(() => {});
     const lat = await H(() => window.__lat);
     check(lat != null && lat < 100, `${tag}: dokunuşa cevap ${lat} ms`);
-    check(await H(() => document.querySelector('.animal').dataset.pose) === 'jumping', `${tag}: zıplama pozu yok`);
-    await sleep(350); await page.screenshot({ path: path.join(OUT, `hj-${tag}-4-zipliyor.png`) });
-    await page.waitForFunction(() => __hj.audio.played.includes('tavsan_ziplar') && __hj.audio.played.some((p) => p.startsWith('aferin')), null, { timeout: 10000 })
-      .catch(() => fails.push(`${tag}: zıplama + övgü cümlesi çalmadı`));
+    await page.waitForFunction((w) => __hj.audio.played.includes('bu_' + w), wrongId, { timeout: 5000 }).catch(() => fails.push(`${tag}: yanlışta hayvanın adı söylenmedi`));
+    await page.waitForFunction(() => __hj.audio.played.some((p) => p.startsWith('tekrar_')), null, { timeout: 8000 }).catch(() => fails.push(`${tag}: nazik tekrar cümlesi yok`));
+    check((await R()).target === r.target, `${tag}: yanlıştan sonra soru değişti`);
+    // yanlış 2: doğru kart parlar
+    await tapEl(`.choice[data-animal="${wrongId}"]`);
+    check(await page.locator(`.choice[data-animal="${r.target}"].clue`).count() === 1, `${tag}: 2. yanlışta ipucu yok`);
+    await page.waitForFunction(() => __hj.audio.played.some((p) => p.startsWith('ipucu_')), null, { timeout: 8000 }).catch(() => fails.push(`${tag}: ipucu cümlesi yok`));
+    // yanlış 3: gösterim, diğerleri soluk ve dokunulamaz, çocuk dokunarak tamamlar
+    await tapEl(`.choice[data-animal="${wrongId}"]`);
+    check(await page.locator(`.choice[data-animal="${r.target}"].demo`).count() === 1 && await page.locator('.choice.dim').count() === 1, `${tag}: 3. yanlışta gösterim yok`);
+    await page.waitForFunction(() => __hj.audio.played.some((p) => p.startsWith('goster_')), null, { timeout: 8000 }).catch(() => fails.push(`${tag}: gösterim cümlesi yok`));
+    await page.screenshot({ path: path.join(OUT, `hj-${tag}-4-dil-gosterim.png`) });
+    await tapEl(`.choice[data-animal="${r.target}"]`);
+    await page.waitForSelector('.hero .animal');
+    check(await H(() => document.querySelector('.hero .animal').dataset.pose) !== 'idle', `${tag}: doğru cevapta hareket yok`);
+    await page.waitForFunction((t) => __hj.audio.played.includes('hareket_' + t), r.target, { timeout: 8000 }).catch(() => fails.push(`${tag}: adıyla hareket cümlesi yok`));
+    await sleep(300); await page.screenshot({ path: path.join(OUT, `hj-${tag}-5-dil-hareket.png`) });
+    check(await H(() => __hj.store.game('dil').rounds) === 1 && await H(() => __hj.store.game('dil').firstTry) === 0, `${tag}: zorlanılan tur doğru kaydedilmedi`);
 
-    // tekrar dinle: son yönergeyi çalar
+    // tekrar dinle: yeni turun yönergesini (ve 1. seviyede hayvan sesini) çalar
+    const next = async (prev) => { await page.waitForFunction((p) => __hj.dil && __hj.dil.round && __hj.dil.round !== null && !__hj.dil.busy && JSON.stringify(__hj.dil.round) !== p && document.querySelectorAll('.choice:not(.dim)').length, prev, { timeout: 20000 }); return R(); };
+    let prevJ = await H(() => JSON.stringify(__hj.dil.round));
+    r = await next(prevJ);
     await page.waitForFunction(() => !__hj.audio.speaking, null, { timeout: 10000 }).catch(() => {});
+    const n0 = await H(() => __hj.audio.played.length);
     await tapEl('#replayBtn');
-    await page.waitForFunction(() => __hj.audio.played.at(-1) === 'ornek_tanis', null, { timeout: 3000 }).catch(() => fails.push(`${tag}: tekrar dinle yönergeyi çalmadı`));
+    await page.waitForFunction((n) => __hj.audio.played.length > n && __hj.audio.played.at(-1).startsWith('dinle_'), n0, { timeout: 3000 }).catch(() => fails.push(`${tag}: tekrar dinle yönergeyi çalmadı`));
 
-    // hızlı dokunuşlar: konuşmalar asla üst üste binmez; 5 kolay tur sonra seviye 2
-    for (let i = 0; i < 4; i++) { await tapEl('.animal'); await sleep(120); }
+    // 5 ilk-deneme başarısı: seviye 2 (3 seçenek); konuşmalar asla üst üste binmez
+    for (let i = 0; i < 5; i++) {
+      if (i) { prevJ = await H(() => JSON.stringify(__hj.dil.round)); r = await next(prevJ); }
+      await tapEl(`.choice[data-animal="${r.target}"]`);
+    }
+    prevJ = await H(() => JSON.stringify(__hj.dil.round)); r = await next(prevJ);
+    check(r.level === 2 && r.options.length === 3 && ['name', 'desc'].includes(r.kind), `${tag}: 5 başarıdan sonra 2. seviye olmadı ${JSON.stringify(r)}`);
+    check(await H(() => __hj.store.game('dil').level) === 2, `${tag}: seviye kaydedilmedi`);
     check(await H(() => __hj.audio.maxConcurrentVoice) <= 1, `${tag}: konuşmalar üst üste bindi`);
-    check(await H(() => __hj.store.game('dil').level) === 2, `${tag}: 5 ilk-deneme başarısından sonra seviye 2 olmadı`);
-    check(await H(() => __hj.store.game('dil').rounds) === 5, `${tag}: tur sayısı kaydedilmedi`);
-    // eksik gerçek tavşan sesi oyunu durdurmaz, listelenir
-    check(await H(() => [...__hj.audio.missing].some((u) => u.includes('assets/sounds/tavsan.mp3'))), `${tag}: eksik ses listelenmedi`);
+    await sleep(300); await fits('dil-2', ['.choice']);
+    await page.screenshot({ path: path.join(OUT, `hj-${tag}-6-dil-ad.png`) });
+    // 2 zorlanılan tur: sessizce 1. seviyeye iner
+    for (let k = 0; k < 2; k++) {
+      if (k) { prevJ = await H(() => JSON.stringify(__hj.dil.round)); r = await next(prevJ); }
+      const w = r.options.find((o) => o !== r.target);
+      await tapEl(`.choice[data-animal="${w}"]`); await tapEl(`.choice[data-animal="${w}"]`);
+      await tapEl(`.choice[data-animal="${r.target}"]`);
+    }
+    prevJ = await H(() => JSON.stringify(__hj.dil.round)); r = await next(prevJ);
+    check(r.level === 1, `${tag}: 2 zorlanılan turdan sonra seviye inmedi (${r.level})`);
+    // 3. seviye (ebeveyn ayarındaki gibi): ilk hece, seçeneklerin ilk harfleri farklı
+    await H(() => { __hj.ctx.level.level = 3; });
+    await tapEl(`.choice[data-animal="${r.target}"]`);
+    prevJ = await H(() => JSON.stringify(__hj.dil.round)); r = await next(prevJ);
+    check(r.kind === 'syllable' && r.options.length === 3 && r.target !== 'fil', `${tag}: 3. seviye turu yanlış ${JSON.stringify(r)}`);
+    await page.waitForFunction((t) => __hj.audio.played.includes('hece_' + t), r.target, { timeout: 8000 }).catch(() => fails.push(`${tag}: hece yönergesi yok`));
+    await sleep(200); await page.screenshot({ path: path.join(OUT, `hj-${tag}-7-dil-hece.png`) });
+    await tapEl(`.choice[data-animal="${r.target}"]`);
+    await page.waitForFunction((t) => __hj.audio.played.includes('tek_' + t) && __hj.audio.played.includes('hareket_' + t), r.target, { timeout: 8000 }).catch(() => fails.push(`${tag}: hece + hareket cümlesi yok`));
+    prevJ = await H(() => JSON.stringify(__hj.dil.round)); r = await next(prevJ);
 
     // ebeveyn kilidi: kısa basış açmaz, 3 sn basılı tutunca soru; yanlış cevap yeni soru, doğru cevap ayarlar
     const pb = await page.locator('#parentBtn').boundingBox();
@@ -179,7 +246,8 @@ async function run(browser, base, dev) {
 
     // oturum sonu: süre dolunca tur biter, veda cümlesi, oyun kendiliğinden başka yere geçmez
     await H(() => { __hj.session.start -= 6 * 60000; });
-    await tapEl('.animal');
+    r = await R();
+    await tapEl(`.choice[data-animal="${r.target}"]`);
     await page.waitForFunction(() => __hj.screen === 'end', null, { timeout: 15000 }).catch(() => fails.push(`${tag}: oturum bitmedi`));
     await page.waitForFunction(() => __hj.audio.played.at(-1) === 'bitis', null, { timeout: 15000 }).catch(() => fails.push(`${tag}: veda cümlesi çalmadı`));
     await sleep(500); await fits('bitiş', ['#againBtn']);
@@ -200,9 +268,11 @@ async function reducedMotion(browser, base) {
   await page.goto(base + '/hayvan-jimnastik/'); await page.waitForFunction(() => window.__hj && __hj.ready);
   const b = await page.locator('#startBtn').boundingBox(); await page.touchscreen.tap(b.x + 50, b.y + 50);
   const d = await page.locator('.door[data-game="dil"]').boundingBox(); await page.touchscreen.tap(d.x + 40, d.y + 40);
-  await page.waitForSelector('.animal');
-  const a = await page.locator('.animal').boundingBox(); await page.touchscreen.tap(a.x + a.width / 2, a.y + a.height / 2);
-  const anim = await page.evaluate(() => ['.animal .body', '#startBtn', '.door'].map((s) => document.querySelector(s) && getComputedStyle(document.querySelector(s)).animationName));
+  await page.waitForFunction(() => __hj.dil && __hj.dil.round && document.querySelector('.choice'));
+  const t = await page.evaluate(() => __hj.dil.round.target);
+  const a = await page.locator(`.choice[data-animal="${t}"]`).boundingBox(); await page.touchscreen.tap(a.x + a.width / 2, a.y + a.height / 2);
+  await page.waitForSelector('.hero .animal');
+  const anim = await page.evaluate(() => ['.hero .animal .body', '#startBtn', '.door', '.choice'].map((s) => document.querySelector(s) && getComputedStyle(document.querySelector(s)).animationName));
   check(anim.every((n) => !n || n === 'none'), 'az hareket: animasyon sürüyor ' + anim);
   await ctx.close();
 }
@@ -218,8 +288,8 @@ async function offline(browser, base) {
   await page.reload(); await page.waitForFunction(() => window.__hj && __hj.ready, null, { timeout: 10000 }).catch(() => fails.push('çevrimdışı: sayfa açılmadı'));
   const b = await page.locator('#startBtn').boundingBox(); await page.touchscreen.tap(b.x + 50, b.y + 50);
   const d = await page.locator('.door[data-game="dil"]').boundingBox(); await page.touchscreen.tap(d.x + 40, d.y + 40);
-  await page.waitForSelector('.animal', { timeout: 5000 }).catch(() => fails.push('çevrimdışı: oyun açılmadı'));
-  await page.waitForFunction(() => __hj.audio.played.includes('ornek_tanis') && !__hj.audio.missing.size || [...__hj.audio.missing].every((u) => /assets\//.test(u)), null, { timeout: 8000 })
+  await page.waitForSelector('.choice', { timeout: 5000 }).catch(() => fails.push('çevrimdışı: oyun açılmadı'));
+  await page.waitForFunction(() => __hj.audio.played.some((p) => p.startsWith('dinle_')) && !__hj.audio.missing.size || [...__hj.audio.missing].every((u) => /assets\//.test(u)), null, { timeout: 8000 })
     .catch(async () => fails.push('çevrimdışı: ses eksik ' + (await page.evaluate(() => [...__hj.audio.missing]))));
   await ctx.close();
 }
