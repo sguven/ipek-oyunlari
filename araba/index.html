@@ -257,7 +257,8 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.pars
 S.lang='en'; /* always opens in English (TR in the menu) */
 S.ride='dragon'; /* always starts on the dragon */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const L=()=>T[S.lang];
+/* the texts always follow the current language, also inside a sequence that began before the language was changed */
+const LIVE=new Proxy(T,{get:(_,k)=>T[S.lang][k]}),L=()=>LIVE;
 $('loading').textContent=L().loading;
 
 /* ---------- drawing helpers ---------- */
@@ -300,6 +301,8 @@ const CLIPS={base:'audio/',map:null};
 /* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
 const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
 const voiceDir=()=>S.lang==='tr'?curVoice():'en';
+/* a line of the other language is never read (it may still be waiting when the language is changed) */
+const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
 try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips)CLIPS.map=m;renderMenu()}).catch(()=>{})}catch(e){}
 const curVoice=()=>{const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]};
 const bufs={};
@@ -312,11 +315,12 @@ async function playClip(text){
   const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null};clipSrc=s;try{s.start()}catch(e){}
   musicDuck(b.duration+.3);
 }
+function hush(){clipGen++;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null;try{speechSynthesis.cancel()}catch(e){}}
 let enVoice=null;
 function loadVoices(){try{const vs=speechSynthesis.getVoices()||[];const en=vs.filter(v=>/^en(-|_|$)/i.test(v.lang));en.sort((a,b)=>(/natural|enhanced|premium|google|samantha|ava|aria|jenny/i.test(b.name)?1:0)-(/natural|enhanced|premium|google|samantha|ava|aria|jenny/i.test(a.name)?1:0));enVoice=en[0]||null}catch(e){}}
 if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}}
 function say(text){
-  if(!S.sound||!text)return;
+  if(!S.sound||!text||!sameLang(text))return;
   if(S.lang==='tr'||clipMap()[text]){if(clipMap()[text])playClip(text);return}
   if(!enVoice)return;musicDuck(2.5);
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=enVoice;u.lang=enVoice.lang;u.rate=.95;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}
@@ -326,7 +330,7 @@ let trVoice=null;
 function pickTr(){try{const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^tr/i.test(v.lang||''));vs.sort((a,b)=>(/premium|enhanced|gelişmiş|natural|google|yelda|emel/i.test(b.name)?1:0)-(/premium|enhanced|gelişmiş|natural|google|yelda|emel/i.test(a.name)?1:0));trVoice=vs[0]||null}catch(e){}}
 if('speechSynthesis' in window){pickTr();try{speechSynthesis.addEventListener('voiceschanged',pickTr)}catch(e){}}
 function sayLine(text){
-  if(!S.sound||!text)return;
+  if(!S.sound||!text||!sameLang(text))return;
   if(S.lang==='tr'||clipMap()[text]){if(clipMap()[text]&&!clipSrc)playClip(text);return} /* recorded natural Turkish voice */
   if(!('speechSynthesis' in window))return;musicDuck(2.8);
   try{if(speechSynthesis.speaking)return;const tr=S.lang==='tr',v=tr?trVoice:enVoice;const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=v?v.lang:(tr?'tr-TR':'en-US');u.rate=tr?.95:.97;u.pitch=1.12;speechSynthesis.speak(u)}catch(e){}
@@ -1475,10 +1479,10 @@ document.querySelectorAll('#menuOv .seg').forEach(sg=>sg.addEventListener('click
   if(k==='sound'){S.sound=v==='1';if(!S.sound){try{speechSynthesis.cancel()}catch(_){}}musicSync()}
   else if(k==='music'){S.music=v==='1';musicSync()}
   else if(k==='voice'){S.voice=v;save();say(L().greet)}else if(k==='sky'){S.sky=v;applySky()}
-  else if(k==='lang'&&S.lang!==v){S.lang=v;relabel();revillage();renderStatic()}
+  else if(k==='lang'&&S.lang!==v){S.lang=v;hush();relabel();revillage();renderStatic()}
   save();renderMenu();
 }));
-function setLang(v){if(S.lang===v)return;S.lang=v;save();relabel();revillage();renderStatic()}
+function setLang(v){if(S.lang===v)return;S.lang=v;hush();save();relabel();revillage();renderStatic()}
 document.querySelectorAll('#startOv .lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 function openMenu(){paused=true;renderMenu();$('menuOv').hidden=false}
 function closeMenu(){$('menuOv').hidden=true;if($('startOv').hidden&&$('winOv').hidden)paused=false}

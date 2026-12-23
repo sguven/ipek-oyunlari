@@ -291,7 +291,8 @@ try{const raw=localStorage.getItem(KEY_);if(raw)S=Object.assign(fresh(),JSON.par
 if(!S.lang){let l=null;try{l=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}').lang}catch(e){}S.lang=l||((navigator.language||'').toLowerCase().startsWith('en')?'en':'tr')}
 S.lang='en'; /* always opens in English; TR stays one tap away */
 function save(){try{localStorage.setItem(KEY_,JSON.stringify(S))}catch(e){}}
-const L=()=>T[S.lang];
+/* the texts always follow the current language, also inside a sequence that began before the language was changed */
+const LIVE=new Proxy(T,{get:(_,k)=>T[S.lang][k]}),L=()=>LIVE;
 
 /* ===================== SOUND ===================== */
 @@AUDIO@@

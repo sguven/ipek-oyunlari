@@ -537,7 +537,8 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o);S.cnt
 S.lang='en'; /* like all of Ipek's games, it always opens in English */
 S.best=Math.max(0,Math.min(MAXN,S.best|0));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const L=()=>T[S.lang];
+/* the texts always follow the current language, also inside a sequence that began before the language was changed */
+const LIVE=new Proxy(T,{get:(_,k)=>T[S.lang][k]}),L=()=>LIVE;
 const openTo=()=>Math.min(MAXN,S.best+1);
 let G=null,busy=false,view='map',FAST=false;
 const wait=ms=>new Promise(r=>setTimeout(r,FAST?Math.min(ms,15):ms));
@@ -571,6 +572,8 @@ const CLIPS={base:'audio/',map:null,get voice(){return CLIPS.map&&CLIPS.map.voic
 /* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
 const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
 const voiceDir=()=>S.lang==='tr'?CLIPS.voice:'en';
+/* a line of the other language is never read (it may still be waiting when the language is changed) */
+const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
 try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips)CLIPS.map=m;if(view==='map')renderMap()}).catch(()=>{})}catch(e){}
 const clipBufs={};
 function clipBuf(id){
@@ -590,7 +593,7 @@ function speakTTS(text,gen){return new Promise(res=>{const v=VOICE[S.lang];if(!h
 function clipId(p){return clipMap()[p]}
 /* say(lines, queue): plays the lines one after another and resolves when they are done (or cut off by a newer line) */
 function say(t,queue){
-  const parts=(Array.isArray(t)?t:[t]).filter(Boolean);
+  const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);
   if(!S.sound||!parts.length)return Promise.resolve();
   if(!queue){hush();VO.chain=Promise.resolve()}
   const gen=VO.gen,loads=parts.map(p=>{const id=clipId(p);if(!id)return null;const b=clipBuf(id);b.catch(()=>{});return b});

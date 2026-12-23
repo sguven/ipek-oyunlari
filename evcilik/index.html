@@ -241,7 +241,7 @@ function act(i){
  }
  speak(msg,fresh?guide:null);tones(i===2?[523,659,784,659,698,784,1047]:i===1?[440,660]:[523,659,784]);
 }
-$('language').onclick=()=>{window.speechSynthesis?.cancel?.();lang=lang==='en'?'tr':'en';ui();};
+$('language').onclick=()=>{stopVoice();lang=lang==='en'?'tr':'en';ui();if(sound&&lastLine!==undefined)guide()};
 
 function volume(){
  const b=$('sound');b.setAttribute('aria-pressed',String(sound));b.setAttribute('aria-label',sound?copy[lang].on:copy[lang].off);b.textContent=sound?'🔊':'🔇'
