@@ -29,6 +29,7 @@ EN/TR toggle (Letter Islands and Ice Cream Shop are Turkish only; Little House s
 | `saklambac/` | Ipek’s Hide & Seek | Tap or hold to count to 5, 7 or 10. Look for Ece, Can and Defne in three illustrated scenes. Replays move every child. The Turkish version reuses Number Train’s voice clips. |
 | `bade/` | Ipek & Bade | Stroke Bade, feed her, help her jump and play with a ball of yarn to earn a star. Tuck her in under a blanket, pet her as she naps and scoop her litter box. |
 | `konusan-kedi/` | Pofi the Talking Cat | Talk and Pofi repeats it in a higher, funny voice (microphone; nothing is saved or sent). Pet, tickle, tap the nose, feet or tail, feed fish, milk, cupcakes and strawberries, dance and pop bubbles. No reading needed |
+| `jimnastik/` | Ipek’s Gym | First gymnastics moves for a 4-year-old with Coach Bade the cat: watch a move, do it together and count. Seven stations: body parts, colours and “first, then” on the mats, the number line to 20 on the beam, counting jumps on the trampoline, matching poses and shadows, drawing shapes and numerals with a ribbon, and remembering the order of a show; then she makes her own show. Moves that need a grown-up (forward roll, cartwheel) say so. No reading needed |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
@@ -41,6 +42,9 @@ Folder names are Turkish because they are part of each game's web address.
   `bade/cat-mesh.js` builds the posed surfaces, and `bade/cat-gl.js` draws the fur,
   eyes and whiskers. The body wears two photos, `bade/sit.webp` and `bade/stand.webp`; the outline
   tables in `cat-mesh.js` fit the mesh to them, so change both together. Browsers without WebGL 2 load the pre-rendered animation packs.
+- Ipek’s Gym draws İpek with a small skeleton: `jimnastik/rig.js` holds the poses (joint angles) and the moves,
+  `hall.js` the gym and Coach Bade, `lines.js` every sentence, `game.js` the stations. A new move needs a pose, an
+  entry in `MOVES` and its words in `lines.js`.
 - Recorded voice lines live in each game's `audio/` folder, listed in `audio/manifest.json`.
 - `zeka/index.html` is generated: `zeka/build.py` combines `zeka/src.html` with the jigsaw
   pictures and sound engine from the Coloring Book. Edit `src.html`, then run
@@ -67,6 +71,7 @@ node sayi-test.js         # Number Train
 node evcilik-test.js      # Little House
 node dondurma-test.js    # Ice Cream Shop
 node bade-test.js          # Ipek & Bade
+node jimnastik-test.js     # Ipek's Gym
 node --test saklambac-test.js # Hide & Seek rules and assets (Node only)
 ```
 

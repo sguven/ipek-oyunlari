@@ -29,7 +29,7 @@ function voiceWav(){
       return route.fulfill({path:file})
     })
     await page.goto('https://ipek.test/')
-    const card=page.locator('#games a').first()
+    const card=page.locator('#games a[href^="konusan-kedi/"]')
     for(const l of ['en','tr']){
       await page.locator('[data-lang='+l+']').tap()
       assert.match(await card.innerText(),/Pofi/)
