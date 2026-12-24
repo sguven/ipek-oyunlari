@@ -2,7 +2,7 @@
 """Record spoken lines for a game with a Microsoft Edge neural voice.
 
 English lines (SES_LANG=en) are all made with this tool. The main Turkish voice of the games is
-made with tools/ses-anne.py; here Turkish is Emel, used for letters and syllables (harf/) and drafts.
+made with tools/ses-anne.py; here Turkish is Emel, used for drafts.
 
 Usage:
     pip install edge-tts          (ffmpeg must be installed too)

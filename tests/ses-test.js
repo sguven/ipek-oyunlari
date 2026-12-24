@@ -17,7 +17,7 @@ for (const g of games) {
     check(fs.existsSync(f) && fs.statSync(f).size > 1500, `${g}: "${text}" kaydı eksik (${v}/${id}.mp3)`);
   }
   // English clips are listed under "en" and live in audio/en/
-  if (g !== 'harf' && g !== 'dondurma') check(Object.keys(m.en || {}).length > 0, `${g}: İngilizce kayıt yok`);
+  if (g !== 'dondurma') check(Object.keys(m.en || {}).length > 0, `${g}: İngilizce kayıt yok`);
   for (const [text, id] of Object.entries(m.en || {})) {
     const f = path.join(ROOT, g, 'audio', 'en', id + '.mp3');
     check(fs.existsSync(f) && fs.statSync(f).size > 1500, `${g}: "${text}" English clip missing (en/${id}.mp3)`);
