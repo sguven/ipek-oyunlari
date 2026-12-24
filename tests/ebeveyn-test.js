@@ -116,9 +116,9 @@ async function gate(page) {
     }, { KEY, d: Array.from({ length: 14 }, (_, i) => day(i)) });
     await page.reload(); await gate(page);
     const T = (id) => page.textContent(`.g[data-id="${id}"]`);
-    check(/19 dk/.test(await page.textContent('.tile:nth-child(1)')), `${ad}: bugünkü süre yanlış`);
-    check(/1 sa 38 dk/.test(await page.textContent('.tile:nth-child(2)')), `${ad}: 7 günlük süre yanlış: ${await page.textContent('.tile:nth-child(2)')}`);
-    check(/7\. durağı bitirdi, sırada 8/.test(await T('sayi-treni')) && /36 dk/.test(await T('sayi-treni')), `${ad}: Sayı Treni satırı yanlış`);
+    check(/19\sdk/.test(await page.textContent('.tile:nth-child(1)')), `${ad}: bugünkü süre yanlış`);
+    check(/1\ssa\s38\sdk/.test(await page.textContent('.tile:nth-child(2)')), `${ad}: 7 günlük süre yanlış: ${await page.textContent('.tile:nth-child(2)')}`);
+    check(/7\. durağı bitirdi, sırada 8/.test(await T('sayi-treni')) && /36\sdk/.test(await T('sayi-treni')), `${ad}: Sayı Treni satırı yanlış`);
     check(/36 bölümden 5 tanesi/.test(await T('zeka')), `${ad}: Zekâ satırı yanlış`);
     check(/12 resimden 1 tanesi/.test(await T('boyama')), `${ad}: Boyama satırı yanlış`);
     check(/7\/9 yıldız/.test(await T('evcilik')), `${ad}: Minik Ev satırı yanlış`);
@@ -127,7 +127,7 @@ async function gate(page) {
     check(/<b>Yeni<\/b> Oyun/.test(await T('yeni-oyun')), `${ad}: listede olmayan oyun görünmüyor`);
     check(/Hayvan Hastanesi/.test(await page.textContent('#rest')) && !/Pofi/.test(await page.textContent('#rest')), `${ad}: oynanmayanlar satırı yanlış`);
     await page.click('.day[data-n="4"]');
-    check(/Boyama Kitabı/.test(await page.textContent('#dayinfo')) && /22 dk/.test(await page.textContent('#dayinfo')), `${ad}: gün ayrıntısı yanlış`);
+    check(/Boyama Kitabı/.test(await page.textContent('#dayinfo')) && /22\sdk/.test(await page.textContent('#dayinfo')), `${ad}: gün ayrıntısı yanlış`);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(wide <= 0, `${ad}: sayfa ${wide}px taşıyor`);
     await page.screenshot({ path: path.join(OUT, `ebeveyn-${ad}-2-panel.png`), fullPage: true });
     await page.click('#reset'); check((await load(page)).oyun.zeka, `${ad}: tek dokunuş kayıtları sildi`);

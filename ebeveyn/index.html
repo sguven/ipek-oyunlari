@@ -86,7 +86,7 @@ main{display:contents}
   .g .ic{width:44px;height:44px;border-radius:12px}
   .g .t{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
   .g .t b{font-size:16px}
-  .xax span:nth-child(odd){visibility:hidden}
+  .xax span:nth-child(odd),.xax span:nth-last-child(3){visibility:hidden}
   .xax span:last-child{display:flex;justify-content:flex-end}
 }
 </style>
@@ -159,7 +159,7 @@ function sure(sn) {
   if (!sn) return '0 dk';
   if (sn < 60) return '1 dk’dan az';
   const m = Math.round(sn / 60), h = Math.floor(m / 60);
-  return h ? `${h} sa${m % 60 ? ` ${m % 60} dk` : ''}` : `${m} dk`;
+  return h ? `${h}\u00a0sa${m % 60 ? ` ${m % 60}\u00a0dk` : ''}` : `${m}\u00a0dk`;
 }
 function neZaman(t) {
   const d = new Date(t), k = dayKey(d);
