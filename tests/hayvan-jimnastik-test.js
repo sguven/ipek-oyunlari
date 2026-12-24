@@ -587,24 +587,21 @@ async function reducedMotion(browser, base) {
   await ctx.close();
 }
 
-// tüm oyunlar düğmesi: kısa dokunuş sayfadan çıkarmaz, 1 sn basılı tutmak sitenin ana sayfasına götürür
+// tüm oyunlar düğmesi: oyun içinden tek dokunuşla sitenin ana sayfasına götürür
 async function gamesButton(browser, base) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
   await page.goto(base + '/hayvan-jimnastik/'); await page.waitForFunction(() => window.__hj && __hj.ready);
   const b = await page.locator('#startBtn').boundingBox(); await page.touchscreen.tap(b.x + 50, b.y + 50);
   await page.waitForFunction(() => __hj.screen === 'home');
-  const g = await page.locator('#gamesBtn').boundingBox();
+  const g0 = await page.locator('#gamesBtn').boundingBox();
   const r = await page.locator('#replayBtn').boundingBox();
-  check(g && r && (g.x > r.x + r.width || g.x + g.width < r.x), 'tüm oyunlar: düğme tekrar dinle ile çakışıyor');
-  await page.touchscreen.tap(g.x + g.width / 2, g.y + g.height / 2);
-  await new Promise((ok) => setTimeout(ok, 1500));
-  check(/\/hayvan-jimnastik\/$/.test(page.url()) && await page.evaluate(() => __hj.screen) === 'home', 'tüm oyunlar: kısa dokunuş sayfadan çıkardı');
-  const fire = (t) => page.evaluate((t) => document.getElementById('gamesBtn').dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 7 })), t);
-  await fire('pointerdown'); await new Promise((ok) => setTimeout(ok, 400)); await fire('pointerup');
-  await new Promise((ok) => setTimeout(ok, 1000));
-  check(/\/hayvan-jimnastik\/$/.test(page.url()), 'tüm oyunlar: 0,4 sn basış sayfadan çıkardı');
-  await Promise.all([page.waitForURL(base + '/', { timeout: 5000 }).catch(() => fails.push('tüm oyunlar: basılı tutunca ana sayfaya gitmedi')), fire('pointerdown')]);
+  check(g0 && r && (g0.x > r.x + r.width || g0.x + g0.width < r.x), 'tüm oyunlar: düğme tekrar dinle ile çakışıyor');
+  const d = await page.locator('.door[data-game="dil"]').boundingBox(); await page.touchscreen.tap(d.x + 40, d.y + 40);
+  await page.waitForFunction(() => __hj.screen === 'play' && document.querySelector('.choice'));
+  const g = await page.locator('#gamesBtn').boundingBox();
+  await Promise.all([page.waitForURL(base + '/', { timeout: 5000 }).catch(() => fails.push('tüm oyunlar: oyun içinde dokununca ana sayfaya gitmedi')),
+    page.touchscreen.tap(g.x + g.width / 2, g.y + g.height / 2)]);
   await ctx.close();
 }
 

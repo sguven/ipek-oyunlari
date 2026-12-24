@@ -55,26 +55,14 @@ async function boot() {
   hook.ready = true;
 }
 
-// Tüm oyunlar düğmesi: 1 sn basılı tutunca sitenin ana sayfasına gider (kazara çıkış olmasın).
-// Kısa dokunuş yalnızca düğmeyi kıpırdatır. Her ekranda (oyun sırasında da) görünür. Klavyeyle (Enter) normal bağlantı gibi çalışır.
-const GAMES_HOLD_MS = 1000;
+// Tüm oyunlar düğmesi: tek dokunuşla sitenin ana sayfasına gider; her ekranda görünür.
 function setupGamesBtn(btn) {
-  const ring = btn.querySelector('.ring');
-  let timer = null, raf = 0, t0 = 0;
-  const setP = (p) => ring.style.setProperty('--p', p);
-  const stop = () => { clearTimeout(timer); cancelAnimationFrame(raf); setP(0); const was = !!timer; timer = null; return was; };
-  const nudge = () => { btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); };
-  const tick = () => { setP(Math.min(1, (performance.now() - t0) / GAMES_HOLD_MS)); raf = requestAnimationFrame(tick); };
-  btn.addEventListener('pointerdown', (e) => {
-    e.preventDefault(); stop(); t0 = performance.now(); tick();
-    timer = setTimeout(() => { stop(); hook.leaving = true; location.href = btn.href; }, GAMES_HOLD_MS);
-  });
-  btn.addEventListener('pointerup', () => { if (stop()) nudge(); });
-  for (const ev of ['pointerleave', 'pointercancel']) btn.addEventListener(ev, stop);
-  btn.addEventListener('animationend', () => btn.classList.remove('nudge'));
-  btn.addEventListener('contextmenu', (e) => e.preventDefault());
-  // fare/dokunuş tıklaması hemen götürmesin; klavye (detail 0) götürsün
-  btn.addEventListener('click', (e) => { if (e.detail !== 0) e.preventDefault(); });
+  let going = false, downId = null;
+  const go = () => { if (going) return; going = true; hook.leaving = true; location.href = btn.href; setTimeout(() => { going = false; }, 1500); };
+  btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); press(btn); downId = e.pointerId; });
+  btn.addEventListener('pointerup', (e) => { e.stopPropagation(); if (e.pointerType !== 'mouse' && downId === e.pointerId) { e.preventDefault(); go(); } downId = null; });
+  btn.addEventListener('pointercancel', () => { downId = null; });
+  btn.addEventListener('click', (e) => { e.preventDefault(); go(); });
 }
 
 async function start(e) {
