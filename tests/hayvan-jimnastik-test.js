@@ -172,7 +172,7 @@ async function run(browser, base, dev) {
     await page.waitForFunction(() => window.__hj && __hj.ready);
     check(await H(() => __hj.screen) === 'start', `${tag}: açılış ekranı yok`);
     check(!reqs.some((u) => /games\/dil\/index\.js/.test(u)), `${tag}: oyun modülü baştan yüklendi (sonradan yüklenmeli)`);
-    await fits('açılış', ['#startBtn', '#parentBtn']);
+    await fits('açılış', ['#startBtn', '#parentBtn', '#gamesBtn']);
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-1-acilis.png`) });
 
     // ilk dokunuş sesi açar, karşılama ve yönerge sırayla, üst üste binmeden çalar
@@ -183,7 +183,7 @@ async function run(browser, base, dev) {
     check(order[0] === 'karsilama' && order[1] === 'kapi_sec', `${tag}: konuşma sırası ${order}`);
     check(await H(() => __hj.screen) === 'home', `${tag}: kapılar açılmadı`);
     check(await page.locator('.door').count() === 4, `${tag}: 4 kapı yok`);
-    await sleep(300); await fits('kapılar', ['.door', '#replayBtn', '#parentBtn']);
+    await sleep(300); await fits('kapılar', ['.door', '#replayBtn', '#parentBtn', '#gamesBtn']);
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-2-kapilar.png`) });
 
     // hazır olmayan kapı varsa: nazik cümle, modül yüklenmez
@@ -205,7 +205,8 @@ async function run(browser, base, dev) {
     check(['kedi', 'kopek', 'inek', 'kuzu'].includes(r.target), `${tag}: sesi olmayan hayvan 1. seviyede hedef oldu (${r.target})`);
     await page.waitForFunction(() => __hj.audio.played.includes('dil_giris') && __hj.audio.played.some((p) => p.startsWith('dinle_')), null, { timeout: 15000 }).catch(() => fails.push(`${tag}: giriş/dinle cümlesi yok`));
     check(await H(() => __hj.audio.played.indexOf('dil_giris') < __hj.audio.played.findIndex((p) => p.startsWith('dinle_'))), `${tag}: giriş cümlesi yönergeyi kesti`);
-    await sleep(300); await fits('dil-1', ['.choice', '#replayBtn', '#homeBtn']);
+    await sleep(300); await fits('dil-1', ['.choice', '#replayBtn', '#homeBtn', '#gamesBtn']);
+    check(await H(() => { const a = document.getElementById('gamesBtn').getBoundingClientRect(), b = document.getElementById('homeBtn').getBoundingClientRect(); return a.width > 0 && (a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top); }), `${tag}: tüm oyunlar düğmesi oyun sırasında görünmüyor ya da ev düğmesiyle çakışıyor`);
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-3-dil-ses.png`) });
 
     // konuşma sürerken müzik kısılır
@@ -586,6 +587,27 @@ async function reducedMotion(browser, base) {
   await ctx.close();
 }
 
+// tüm oyunlar düğmesi: kısa dokunuş sayfadan çıkarmaz, 1 sn basılı tutmak sitenin ana sayfasına götürür
+async function gamesButton(browser, base) {
+  const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  await page.goto(base + '/hayvan-jimnastik/'); await page.waitForFunction(() => window.__hj && __hj.ready);
+  const b = await page.locator('#startBtn').boundingBox(); await page.touchscreen.tap(b.x + 50, b.y + 50);
+  await page.waitForFunction(() => __hj.screen === 'home');
+  const g = await page.locator('#gamesBtn').boundingBox();
+  const r = await page.locator('#replayBtn').boundingBox();
+  check(g && r && (g.x > r.x + r.width || g.x + g.width < r.x), 'tüm oyunlar: düğme tekrar dinle ile çakışıyor');
+  await page.touchscreen.tap(g.x + g.width / 2, g.y + g.height / 2);
+  await new Promise((ok) => setTimeout(ok, 1500));
+  check(/\/hayvan-jimnastik\/$/.test(page.url()) && await page.evaluate(() => __hj.screen) === 'home', 'tüm oyunlar: kısa dokunuş sayfadan çıkardı');
+  const fire = (t) => page.evaluate((t) => document.getElementById('gamesBtn').dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 7 })), t);
+  await fire('pointerdown'); await new Promise((ok) => setTimeout(ok, 400)); await fire('pointerup');
+  await new Promise((ok) => setTimeout(ok, 1000));
+  check(/\/hayvan-jimnastik\/$/.test(page.url()), 'tüm oyunlar: 0,4 sn basış sayfadan çıkardı');
+  await Promise.all([page.waitForURL(base + '/', { timeout: 5000 }).catch(() => fails.push('tüm oyunlar: basılı tutunca ana sayfaya gitmedi')), fire('pointerdown')]);
+  await ctx.close();
+}
+
 async function offline(browser, base) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
@@ -608,7 +630,7 @@ async function offline(browser, base) {
   const srv = await serve(), base = 'http://localhost:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--autoplay-policy=user-gesture-required'] });
   for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); await mantikRun(browser, base, dev); await yarRun(browser, base, dev); }
-  if (!ONLY || ONLY === 'ek') { await reducedMotion(browser, base); await offline(browser, base); }
+  if (!ONLY || ONLY === 'ek') { await reducedMotion(browser, base); await offline(browser, base); await gamesButton(browser, base); }
   await browser.close(); srv.close();
   if (fails.length) { console.log('BAŞARISIZ:\n- ' + fails.join('\n- ')); process.exit(1); }
   console.log('Hayvan Jimnastik Okulu: bütün testler geçti');
