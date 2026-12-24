@@ -95,6 +95,10 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media (max-width:520px){.dot{width:13px;height:13px;border-width:2.5px}.dots{gap:4px}.stars svg.si{width:24px;height:24px}.pill .gl{display:none}.round{width:44px;height:44px}.how div{font-size:12px}}
 @media (max-height:500px){.card{gap:8px;padding:14px}.how svg{width:30px;height:30px}.card h1{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the labels under the round buttons stay on the screen */
+.ctl{bottom:calc(32px + env(safe-area-inset-bottom))}
+/* phone on its side: the start button is always in view */
+@media (max-height:500px){#startOv .how,#startOv .eyebrow{display:none}.garage button{width:66px}.garage{flex-wrap:nowrap}.startBtn{padding:8px 26px;font-size:21px}.card p{font-size:15px;line-height:1.3}}
 </style>
 </head>
 <body class="idle">
@@ -210,14 +214,19 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let unlockedAudio=false;
 function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.resume().catch(()=>{});if(!unlockedAudio){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);unlockedAudio=true}catch(e){}}}
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else if(AC.state!=='running')AC.resume().catch(()=>{})});
 const CLIPS={base:'audio/',map:null};
 /* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
 const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
 const voiceDir=()=>S.lang==='tr'?curVoice():'en';
 /* a line of the other language is never read (it may still be waiting when the language is changed) */
 const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
-try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;renderVoiceSel()}}).catch(()=>{})}catch(e){}
+/* the list of recordings may still be loading when the first line is spoken: hold the line instead of reading it with the robotic device voice */
+let heldSay=[];
+const holdSay=(t,queue)=>{if(CLIPS.done)return false;if(!queue)heldSay=[];heldSay.push(t);return true};
+const clipsDone=()=>{if(CLIPS.done)return;CLIPS.done=true;const h=heldSay;heldSay=[];h.forEach((t,i)=>say(t,i>0))};
+setTimeout(clipsDone,5000);
+try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;renderVoiceSel()}}).catch(()=>{}).then(clipsDone)}catch(e){clipsDone()}
 function curVoice(){const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]}
 const ownVoice=()=>!!CLIPS.map;
 const clipBufs={};
@@ -226,11 +235,11 @@ function clipBuf(id){const a=audioCtx(),k=voiceDir()+'/'+id;if(!a)return Promise
   return clipBufs[k]}
 let clipGen=0,clipSrc=null,clipChain=Promise.resolve();
 function stopClips(){clipGen++;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null}
-function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res()};clipSrc=s;try{s.start()}catch(e){res()}})}
+function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();while(document.hidden)await new Promise(r=>setTimeout(r,250));if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res()};clipSrc=s;try{s.start()}catch(e){res()}})}
 function playClips(parts,queue){if(!queue){stopClips();clipChain=Promise.resolve()}const gen=clipGen,loads=parts.map(p=>clipBuf(clipMap()[p]));loads.forEach(p=>p.catch(()=>{}));
   clipChain=clipChain.then(async()=>{for(let i=0;i<loads.length;i++){if(gen!==clipGen)return;let b;try{b=await loads[i]}catch(e){continue}await playBuf(b,gen);if(i<loads.length-1)await new Promise(r=>setTimeout(r,140))}}).catch(()=>{})}
 function say(t,queue){
-  if(!S.sound)return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);if(!parts.length)return;
+  if(!S.sound)return;if(holdSay(t,queue))return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);if(!parts.length)return;
   if(ownVoice()&&parts.every(p=>clipMap()[p])){try{speechSynthesis.cancel()}catch(e){}playClips(parts,queue);return}
   if(!hasTTS)return;const v=VOICE[S.lang];if(!v)return;if(!queue)stopClips();
   try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(parts.join(' '));u.voice=v;u.lang=v.lang;u.rate=S.lang==='tr'?.9:.92;u.pitch=1.12;speechSynthesis.speak(u)}catch(e){}
@@ -525,8 +534,8 @@ const stars=STAR_POS.map(([x,z],i)=>{const gi=groundInfo(x,z);const m=new THREE.
   const beam=new THREE.Mesh(beamGeo,beamMat);beam.position.set(x,gi.h+17,z);scene.add(m,beam);return{m,beam,x,z,y,base:gi.h,got:false,i}});
 
 /* ---------- LIGHT ---------- */
-scene.add(new THREE.HemisphereLight(0xfff4e0,0x6b5a3a,0.95));
-const sun=new THREE.DirectionalLight(0xfff6e6,1.55);
+scene.add(new THREE.HemisphereLight(0xfff4e0,0x6b5a3a,0.56));
+const sun=new THREE.DirectionalLight(0xfff6e6,0.76);
 if(!LOW){sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:600})}
 scene.add(sun,sun.target);
 

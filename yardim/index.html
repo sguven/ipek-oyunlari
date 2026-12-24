@@ -142,6 +142,18 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:420px){.brand{font-size:23px}.round{width:46px;height:46px}.opt{min-height:104px}.treebox{grid-template-columns:1.4fr 1fr;padding:34px 8px 0}}
 @media (max-height:520px) and (orientation:landscape){.stage{min-height:170px}.friend{width:min(36%,200px)}.opt{min-height:90px}.opt svg{width:56px}.park{height:clamp(200px,60vh,320px)}}
+/* tablets: the game fills the screen instead of staying small at the top */
+@media (min-width:700px) and (min-height:700px){
+.wrap{max-width:1040px}body:not(.playing) .wrap{min-height:100dvh}#home{margin-block:auto}
+.tile{padding:26px 14px 20px}.tile .art{height:clamp(84px,15vmin,130px)}.tile b{font-size:30px}.tile span{font-size:14px}.hello{font-size:21px}
+.treebox .tree svg{max-height:min(38vh,360px)}.treebox .friends svg{width:clamp(80px,10vw,110px)}
+.stage{min-height:min(46vh,430px)}.opt{min-height:190px;font-size:22px}.opt svg{width:min(100%,120px)}
+}
+/* phone on its side: picture on the left, big game buttons on the right, nothing to scroll for */
+@media (max-height:520px) and (orientation:landscape){
+#home:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 14px!important;align-items:center}#home .hello{display:none}#home .tiles{gap:10px}#home .tile{padding:8px 8px 6px;gap:4px;border-radius:22px}#home .tile .art{height:44px}#home .tile b{font-size:18px}#home .tile span{display:none}#home .btns{grid-column:2;gap:6px}body:not(.playing) .wrap{padding-block:8px;gap:8px}#home .treebox{grid-row:1/3}#home .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}#home .tile{min-height:128px;justify-content:center}#home .treebox .tree svg{max-height:200px;min-height:0}
+}
+@media (min-width:700px) and (min-height:700px) and (orientation:landscape){.treebox .tree svg{max-height:30vh}#home .tile{padding:18px 12px 14px}#home .tile .art{height:96px}}
 </style>
 </head>
 <body>
@@ -430,22 +442,27 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let unlocked=false;
 function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.resume().catch(()=>{});if(!unlocked){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);unlocked=true}catch(e){}}}
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else if(AC.state!=='running')AC.resume().catch(()=>{})});
 const CLIPS={base:'audio/',map:null};
 /* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
 const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
 const voiceDir=()=>S.lang==='tr'?curVoice():'en';
 /* a line of the other language is never read (it may still be waiting when the language is changed) */
 const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
-try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;renderVoiceSel()}}).catch(()=>{})}catch(e){}
+/* the list of recordings may still be loading when the first line is spoken: hold the line instead of reading it with the robotic device voice */
+let heldSay=[];
+const holdSay=(t,queue)=>{if(CLIPS.done)return false;if(!queue)heldSay=[];heldSay.push(t);return true};
+const clipsDone=()=>{if(CLIPS.done)return;CLIPS.done=true;const h=heldSay;heldSay=[];h.forEach((t,i)=>say(t,i>0))};
+setTimeout(clipsDone,5000);
+try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;renderVoiceSel()}}).catch(()=>{}).then(clipsDone)}catch(e){clipsDone()}
 const curVoice=()=>{const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]};
 const ownVoice=()=>!!CLIPS.map;
 const bufs={};
 function clipBuf(id){const a=audioCtx(),k=voiceDir()+'/'+id;if(!a)return Promise.reject();if(!bufs[k]){bufs[k]=fetch(CLIPS.base+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));bufs[k].catch(()=>{delete bufs[k]})}return bufs[k]}
 let clipGen=0,clipSrc=null,SQ=[],sqBusy=false;
 function stopClips(){clipGen++;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null}
-function hush(){SQ=[];sqBusy=false;stopClips();try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}}
-function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);let done=false;const fin=()=>{if(done)return;done=true;if(clipSrc===s)clipSrc=null;res()};s.onended=fin;setTimeout(fin,buf.duration*1000+400);clipSrc=s;try{s.start()}catch(e){fin()}})}
+function hush(){heldSay=[];SQ=[];sqBusy=false;stopClips();try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}}
+function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();while(document.hidden)await new Promise(r=>setTimeout(r,250));if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);let done=false;const fin=()=>{if(done)return;done=true;if(clipSrc===s)clipSrc=null;res()};s.onended=fin;setTimeout(fin,buf.duration*1000+400);clipSrc=s;try{s.start()}catch(e){fin()}})}
 function speakTTS(text){return new Promise(res=>{const v=VOICE[S.lang];if(!hasTTS||!v)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=S.lang==='tr'?.9:.92;u.pitch=1.12;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}setTimeout(fin,2500+text.length*120)})}
 async function speakPart(p,gen){
   const has=ownVoice()&&clipMap()[p];
@@ -457,11 +474,11 @@ async function pump(){if(sqBusy)return;sqBusy=true;const gen=clipGen;
   if(gen===clipGen)sqBusy=false}
 /* queue=false: clears the queue; doesn't interrupt the device voice if it is speaking (so the iPad doesn't freeze), says it when it finishes */
 function say(t,queue){
-  if(!S.sound)return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);if(!parts.length)return;
+  if(!S.sound)return;if(holdSay(t,queue))return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);if(!parts.length)return;
   if(!queue){let tts=false;try{tts=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}SQ=[];if(!tts){sqBusy=false;stopClips()}}
   SQ.push(parts);pump();
 }
-function speechDone(maxMs){return new Promise(res=>{const t0=Date.now();(function p(){let tts=false;try{tts=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if((!sqBusy&&!SQ.length&&!tts)||Date.now()-t0>maxMs)return res();setTimeout(p,120)})()})}
+function speechDone(maxMs){return new Promise(res=>{const t0=Date.now();(function p(){let tts=false;try{tts=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if((!sqBusy&&!SQ.length&&!heldSay.length&&!tts)||Date.now()-t0>maxMs)return res();setTimeout(p,120)})()})}
 function renderVoiceSel(){const box=$('voiceSel'),l=L(),vs=CLIPS.map?CLIPS.map.voices:[];box.hidden=!(S.lang==='tr'&&vs.length>1);$('voiceSelLabel').textContent=l.voiceLabel;
   box.querySelectorAll('button').forEach(b=>{b.hidden=!vs.includes(b.dataset.voice);b.textContent=l.voiceNames[b.dataset.voice];b.setAttribute('aria-pressed',String(curVoice()===b.dataset.voice))})}
 document.querySelectorAll('#voiceSel button').forEach(b=>b.onclick=()=>{S.voice=b.dataset.voice;save();renderVoiceSel();say(L().greet)});

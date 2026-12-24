@@ -152,6 +152,17 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media (min-width:900px) and (orientation:landscape){.jig,.robo{flex-direction:row;align-items:flex-start;justify-content:center}.ptray{max-width:420px}.robo>div:last-child{max-width:420px}}
 @media (max-width:420px){.brand{font-size:22px}.round{width:46px;height:46px}.arrow{width:56px;height:56px}.arrow svg{width:36px;height:36px}.lvd{min-width:36px;height:36px}}
 @media (max-height:500px) and (orientation:landscape){.robo{flex-direction:row;align-items:flex-start;justify-content:center;flex-wrap:wrap}.board{width:min(calc(100vh - 150px),46vw)}.jig{flex-direction:row;align-items:flex-start;justify-content:center}.jb{width:min(calc(100vh - 150px),46vw)}.ptray{max-width:46vw}.owlrow .bub{font-size:14px}}
+/* tablets: the game fills the screen instead of staying small at the top */
+@media (min-width:700px) and (min-height:700px){
+.wrap{max-width:1060px}body:not(.playing) .wrap{min-height:100dvh}#home{margin-block:auto}.hero{padding:20px 24px}.hero .owl{width:150px}.hero b{font-size:32px}.hero p{font-size:21px}
+.games{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.gcard{padding:20px 16px}.gcard .ic{width:104px;height:104px;font-size:62px}.gcard .ic svg{width:82px;height:82px}.gcard b{font-size:25px}.gcard small{font-size:16px}.gcard .sb svg{width:17px;height:17px}
+.area{padding:24px;gap:20px}.mem{max-width:min(720px,72vh)!important}.mc .fr{font-size:84px}.owlrow .owl{width:84px}.owlrow .bub{font-size:22px;padding:14px 18px}.choices{max-width:760px}
+}
+/* phone on its side: picture on the left, big game buttons on the right, nothing to scroll for */
+@media (max-height:520px) and (orientation:landscape){
+#home .hero{padding:6px 12px}#home .hero .owl{width:56px}#home .hero p{display:none}#home .hero b{margin:0}#home{gap:10px!important}#home .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#home .gcard{padding:7px 8px;gap:8px}#home .gcard .ic{width:52px;height:52px;font-size:30px;border-radius:16px}#home .gcard .ic svg{width:40px;height:40px}#home .gcard b{font-size:17px}#home .gcard small{display:none}#home .gcard .sb svg{width:12px;height:12px}
+.topbar{padding:3px 8px}.lvd{min-width:32px;height:32px}.area{padding:8px;gap:8px}.owlrow .owl{width:36px}.mem{max-width:min(560px,calc((100dvh - 190px)*1.7))!important}.mc .fr{font-size:34px}
+}
 </style>
 </head>
 <body>

@@ -2,7 +2,7 @@
 
 Educational web games for Ipek, learning in Turkish and English.
 Every game works on phones, tablets and desktops, uses touch controls and opens in English by default and can be switched to Turkish (TR) with the
-EN/TR toggle (Letter Islands and Ice Cream Shop are Turkish only; Little House starts in Turkish).
+EN/TR toggle (Ice Cream Shop is Turkish only; Little House starts in Turkish).
 
 **Play:** https://sguven.github.io/ipek-oyunlari/
 
