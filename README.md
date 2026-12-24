@@ -59,7 +59,9 @@ Folder names are Turkish because they are part of each game's web address.
   home page behind an addition question. `ebeveyn/kayit.js`, loaded by every game, counts time while the game is on screen and
   stops after 90 seconds without a touch; stages are read from each game's own save by `ebeveyn/oyunlar.js`. Everything stays in
   this browser's localStorage (`ipek-ebeveyn-v1`). The list of games comes from the cards in the
-  root `index.html`, so a new card shows up by itself. `hayvan-jimnastik/sw.js` caches `kayit.js`, so bump
+  root `index.html`, so a new card shows up by itself.
+  Parents can hide or show any card there; the choice is kept on that device (`ipek-gizli-v1`) and wins over `hidden:true` in the card
+  list, which only means "hidden until a parent turns it on". `hayvan-jimnastik/sw.js` caches `kayit.js`, so bump
   its `VERSION` when `kayit.js` changes.
 
 ## Adding a game

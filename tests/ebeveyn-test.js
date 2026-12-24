@@ -135,6 +135,20 @@ async function gate(page) {
     check(/<b>Yeni<\/b> Oyun/.test(await T('yeni-oyun')), `${ad}: listede olmayan oyun görünmüyor`);
     check(/Hayvan Hastanesi/.test(await page.textContent('#rest')) && !/Pofi/.test(await page.textContent('#rest')), `${ad}: oynanmayanlar satırı yanlış`);
     check(/Yarınki Oyunu/.test(await page.textContent('#rest')), `${ad}: ana sayfaya eklenen oyun panelde kendiliğinden görünmedi`);
+    /* aç/kapat: gizliler listede; tercih ana sayfaya ve arşive yansır, hidden:true'dan önce gelir */
+    const dugme = (id) => page.locator(`#switches [data-id="${id}"]`), acik = async (id) => (await dugme(id).getAttribute('aria-checked')) === 'true';
+    check(await page.locator('#switches button').count() === kart.length + 1, `${ad}: aç/kapat listesinde eksik oyun var`);
+    check(!(await acik('konusan-kedi')) && !(await acik('jimnastik')) && await acik('bade') && await acik('zeka'), `${ad}: varsayılan açık/gizli durumu yanlış`);
+    await dugme('konusan-kedi').click(); await dugme('bade').click(); await dugme('zeka').click();
+    check(await acik('konusan-kedi') && !(await acik('bade')) && !(await acik('zeka')), `${ad}: aç/kapat düğmesi çalışmadı`);
+    check(/12 yıldız/.test(await T('bade')), `${ad}: gizlenen oyunun kaydı panelden kayboldu`);
+    const evde = await ctx.newPage(); await evde.goto(`${base}/`);
+    const var_ = (id) => evde.locator(`a.game[href^="${id}/"]`).count();
+    check(await var_('konusan-kedi') === 1 && await var_('bade') === 0 && await var_('zeka') === 0 && await var_('jimnastik') === 0 && await var_('boyama') === 1, `${ad}: ana sayfa tercihe uymuyor`);
+    const arsiv = await evde.locator('#archGames a.game').count(); check((await evde.textContent('#archT')).includes(`(${arsiv})`), `${ad}: arşiv sayısı yanlış`);
+    await evde.click('.lang [data-lang="tr"]'); check(await var_('bade') === 0 && await var_('konusan-kedi') === 1, `${ad}: Türkçede tercih kayboldu`);
+    await evde.evaluate(() => localStorage.setItem('ipek-gizli-v1', '{bozuk')); await evde.reload(); check(await var_('bade') === 1 && await var_('konusan-kedi') === 0, `${ad}: bozuk tercih kaydında varsayılana dönmedi`);
+    await evde.evaluate(() => localStorage.setItem('ipek-gizli-v1', '{"konusan-kedi":false,"bade":true}')); await evde.close();
     await page.click('.day[data-n="4"]');
     check(/Boyama Kitabı/.test(await page.textContent('#dayinfo')) && /22\sdk/.test(await page.textContent('#dayinfo')), `${ad}: gün ayrıntısı yanlış`);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(wide <= 0, `${ad}: sayfa ${wide}px taşıyor`);

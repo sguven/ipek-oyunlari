@@ -262,8 +262,12 @@ let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
 lang='en'; /* the site always opens in English */
-// hidden:true = kart ana sayfada ve arşivde görünmez; oyun klasörü ve doğrudan adresi duruyor. Geri getirmek için hidden:true'yu sil.
+// hidden:true = kart, ebeveyn açana kadar ana sayfada ve arşivde görünmez; oyun klasörü ve doğrudan adresi duruyor.
+// Ebeveyn panelindeki aç/kapat tercihi bu cihazda saklanır ve hidden:true'dan önce gelir: { oyun: true (gizli) | false (açık) }
+const HIDE_KEY='ipek-gizli-v1';
+const isHidden=g=>{let o=null;try{o=JSON.parse(localStorage.getItem(HIDE_KEY))}catch(e){}const v=o&&o[g.href.slice(0,-1)];return typeof v==='boolean'?v:!!g.hidden};
 const featuredOrder={'hayvan-jimnastik/':6,'jimnastik/':5,'konusan-kedi/':4,'bade/':3,'saklambac/':2,'kukla/':1};
+const AR=document.getElementById('archive');
 function render(){
   const l=T[lang];
   document.documentElement.lang=lang;document.title=l.title;
@@ -272,17 +276,18 @@ function render(){
   document.getElementById('foot').textContent=l.foot;
   document.getElementById('parentsT').textContent=lang==='tr'?'Ebeveyn':'Parents';
   const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${['evcilik/','kukla/','saklambac/','bade/','konusan-kedi/','jimnastik/'].includes(g.href)&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
-  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch&&!g.hidden).sort((a,b)=>(featuredOrder[b.g.href]||0)-(featuredOrder[a.g.href]||0)).map(({g,i})=>card(g,i)).join('');
-  document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch&&!g.hidden?card(g,i):'').join('');
-  document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch&&!g.hidden).length+')';
+  document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch&&!isHidden(g)).sort((a,b)=>(featuredOrder[b.g.href]||0)-(featuredOrder[a.g.href]||0)).map(({g,i})=>card(g,i)).join('');
+  document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch&&!isHidden(g)?card(g,i):'').join('');
+  document.getElementById('archT').textContent=l.arch+' ('+l.games.filter(g=>g.arch&&!isHidden(g)).length+')';
+  AR.hidden=!l.games.some(g=>g.arch&&!isHidden(g));
   document.getElementById('archS').textContent=l.archSub;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('ipek-oyunlar-lang',lang)}catch(e){}render()});
-const AR=document.getElementById('archive');
 try{AR.open=localStorage.getItem('ipek-oyunlar-arsiv')==='1'}catch(e){}
 AR.addEventListener('toggle',()=>{try{localStorage.setItem('ipek-oyunlar-arsiv',AR.open?'1':'0')}catch(e){}});
 render();
+addEventListener('pageshow',e=>{if(e.persisted)render()}); /* panelden geri dönünce tercih hemen görünsün */
 </script>
 </body>
 </html>

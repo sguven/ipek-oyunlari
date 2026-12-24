@@ -75,6 +75,18 @@ main{display:contents}
 .g .t span{display:block;color:var(--ink2);font-size:14px}
 .meter{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:8px 0 6px;max-width:360px}
 .meter i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+/* aç/kapat: satırın tamamı düğme */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;list-style:none;margin:10px 0 0;padding:0}
+.sw button{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 0;border:0;border-top:2px solid var(--line);background:none;text-align:left}
+.sw .ic{flex:none;width:40px;height:40px;border-radius:11px;object-fit:cover;background:var(--track);display:grid;place-items:center;font:700 19px var(--display)}
+.sw .n{flex:1;min-width:0;font-weight:700;line-height:1.25}
+.sw .st{color:var(--ink2);font-size:14.5px}
+.sw .kn{flex:none;width:50px;height:30px;border-radius:15px;border:2px solid var(--ink2);background:#fff;position:relative;transition:background .15s}
+.sw .kn::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink2);transition:transform .15s}
+.sw [aria-checked=true] .kn{background:var(--bar);border-color:var(--bar)}
+.sw [aria-checked=true] .kn::after{background:#fff;transform:translateX(20px)}
+.sw [aria-checked=false] .ic{opacity:.45}
+@media (prefers-reduced-motion:reduce){.sw .kn,.sw .kn::after{transition:none}}
 .soft{color:var(--ink2);margin:6px 0 0}
 .note{color:var(--ink2);font-size:14.5px}
 .note p{margin:0 0 8px}
@@ -115,6 +127,11 @@ main{display:contents}
       <ul class="list" id="games"></ul>
       <p class="soft" id="rest"></p>
     </section>
+    <section class="panel" aria-labelledby="hS" id="showBox">
+      <h2 id="hS">Ana sayfada göster</h2>
+      <p class="soft" id="swInfo" role="status"></p>
+      <ul class="sw" id="switches"></ul>
+    </section>
     <section class="note">
       <p>Süre, oyun ekrandayken sayılır. 90 saniye dokunulmazsa sayaç durur.</p>
       <p>Kayıtlar yalnızca bu cihazda ve bu tarayıcıda durur, hiçbir yere gönderilmez. Tablet ve telefon ayrı ayrı sayılır. Tarayıcı verisi silinirse kayıtlar da gider.</p>
@@ -123,7 +140,7 @@ main{display:contents}
   </main>
 </div>
 <script type="module">
-import { durum, kartlar, oyunListesi } from './oyunlar.js';
+import { durum, gizle, gizliMi, kartlar, oyunListesi } from './oyunlar.js';
 const KEY = 'ipek-ebeveyn-v1', $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -176,6 +193,13 @@ function read() {
 let KART = [];
 fetch('../index.html', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).then((t) => { KART = kartlar(t); if (!$('main').hidden) draw(); }).catch(() => {});
 
+function icon(g) {
+  const letter = () => { const l = el('span', 'ic', g.ad[0]); l.setAttribute('aria-hidden', 'true'); return l; };
+  if (g.simge === null) return letter();
+  const ic = el('img', 'ic'); ic.alt = ''; ic.src = `../${g.id}/${g.simge || 'icons/icon-192.png'}`; ic.onerror = () => ic.replaceWith(letter());
+  return ic;
+}
+
 let sel = 0;   // seçili gün: 0 = bugün
 function draw() {
   const D = read();
@@ -210,12 +234,10 @@ function draw() {
   /* oyunlar: en son oynanan üstte; hiç dokunulmayanlar altta tek satır */
   const rows = games.map((g) => ({ g, k: D.oyun[g.id] || {}, s: durum(g, D.oyun[g.id]) }));
   const played = rows.filter((r) => r.s || r.k.sn).sort((a, b) => (b.k.son || 0) - (a.k.son || 0));
-  const rest = rows.filter((r) => !r.s && !r.k.sn && !r.g.gizli);
+  const rest = rows.filter((r) => !r.s && !r.k.sn && !gizliMi(r.g));
   $('games').replaceChildren(...played.map(({ g, k, s }) => {
     const li = el('li', 'g'), mid = el('div'), t = el('div', 't'); li.dataset.id = g.id;
-    const letter = () => el('div', 'ic', g.ad[0]);
-    let ic = letter();
-    if (g.simge !== null) { ic = el('img', 'ic'); ic.alt = ''; ic.src = `../${g.id}/${g.simge || 'icons/icon-192.png'}`; ic.onerror = () => ic.replaceWith(letter()); }
+    const ic = icon(g);
     mid.append(el('h3', '', g.ad), el('p', '', s ? s.metin : g.serbest ? 'Serbest oyun, bölümü yok' : 'Açtı, henüz bölüm bitirmedi'));
     if (s && s.n) { const m = el('div', 'meter'), f = el('i'); f.style.width = `${Math.min(100, (100 * s.d) / s.n)}%`; m.setAttribute('aria-hidden', 'true'); m.append(f); mid.append(m); }
     if (s && s.ek.length) mid.append(el('p', 'ek', s.ek.join(' · ')));
@@ -226,6 +248,22 @@ function draw() {
     li.append(ic, mid, t); return li;
   }));
   $('rest').textContent = !played.length ? 'Bu cihazda henüz oyun kaydı yok. Bir oyun açılınca burada görünür.' : rest.length ? `Henüz oynanmadı: ${rest.map((r) => r.g.ad).join(', ')}` : '';
+  drawSwitches(games.filter((g) => g.kart));
+}
+
+/* ---------- aç/kapat: ana sayfada kartı olan bütün oyunlar, gizliler dahil ---------- */
+function drawSwitches(list) {
+  $('showBox').hidden = !list.length;
+  const n = list.filter((g) => gizliMi(g)).length;
+  $('swInfo').textContent = `${list.length - n} oyun açık, ${n} oyun gizli. Gizli oyunun ilerlemesi silinmez.`;
+  $('switches').replaceChildren(...list.map((g) => {
+    const li = el('li'), b = el('button'), st = el('span', 'st'), kn = el('span', 'kn');
+    b.type = 'button'; b.dataset.id = g.id; b.setAttribute('role', 'switch'); b.setAttribute('aria-label', g.ad);
+    const set = () => { const h = gizliMi(g); b.setAttribute('aria-checked', String(!h)); st.textContent = h ? 'Gizli' : ''; };
+    b.append(icon(g), el('span', 'n', g.ad), st, kn); set();
+    b.onclick = () => { const ok = gizle(g.id, !gizliMi(g)); draw(); $('switches').querySelector(`[data-id="${g.id}"]`).focus({ preventScroll: true }); if (!ok) $('swInfo').textContent = 'Tercih kaydedilemedi: tarayıcının depolaması kapalı ya da dolu.'; };
+    li.append(b); return li;
+  }));
 }
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });   // geri tuşuyla dönünce kapı yeniden sorulsun
 
