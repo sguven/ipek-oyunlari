@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İpek’in Dondurmacısı</title>
+<script src="../ebeveyn/kayit.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 @font-face{font-family:Baloo;src:url(baloo.ttf)}
@@ -242,6 +243,7 @@ $('choices').onclick=e=>{
  $('ask').hidden=true
  score(Math.min(round+1,5))
  celebrate()
+ window.ipekKayit?.asama(Math.min(round+1,5),5)
  line=round===5?21:14+round%4
  say(line)
  if(round===5){

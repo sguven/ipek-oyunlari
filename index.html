@@ -31,6 +31,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;g
 .hero img{width:clamp(110px,26vw,190px);height:auto;flex:none;align-self:flex-end;display:block}
 .hero .txt{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;min-width:0}
 h1{margin:0;font:700 clamp(28px,7vw,48px)/1.05 var(--display);text-wrap:balance}
+.parents{margin-right:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;color:var(--ink2);background:rgba(255,253,251,.88);font:800 14px var(--body);text-decoration:none;border-radius:999px}
+.parents svg{width:18px;height:18px}
+.parents:focus-visible{outline:4px solid #ff7eb6}
 .lang{display:inline-flex;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card);box-shadow:0 4px 0 var(--ink)}
 .lang button{font:800 14px var(--body);border:0;background:none;color:var(--ink);padding:7px 12px;cursor:pointer;letter-spacing:.04em;min-height:40px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -106,6 +109,7 @@ footer{text-align:center;font:700 13px/1.5 var(--body);color:var(--ink2);backgro
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="seek-matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="2.35" intercept="-1.20"/></feComponentTransfer></filter></defs></svg>
 <div class="wrap">
   <header>
+    <a class="parents" href="ebeveyn/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="36" height="26" rx="6" fill="currentColor"/><path d="M22 28v-7a10 10 0 0 1 20 0v7" fill="none" stroke="currentColor" stroke-width="6"/></svg><span id="parentsT">Ebeveyn</span></a>
     <div class="lang" role="group" aria-label="Dil / Language">
       <button data-lang="tr">TR</button>
       <button data-lang="en">EN</button>
@@ -266,6 +270,7 @@ function render(){
   document.getElementById('title').textContent=l.title;
   document.getElementById('hello').textContent=l.hello;
   document.getElementById('foot').textContent=l.foot;
+  document.getElementById('parentsT').textContent=lang==='tr'?'Ebeveyn':'Parents';
   const card=(g,i)=>`<a class="game g${i+1}${g.isNew?' first':''}" href="${g.href}${['evcilik/','kukla/','saklambac/','bade/','konusan-kedi/','jimnastik/'].includes(g.href)&&lang==='tr'?'?lang=tr':''}"><div class="art">${ART[i]}${g.isNew?`<span class="new">${l.nw}</span>`:''}</div><div class="body"><b>${g.name}</b><p>${g.desc}</p><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="play">${PLAY}${l.play}</span></div></a>`;
   document.getElementById('games').innerHTML=l.games.map((g,i)=>({g,i})).filter(({g})=>!g.arch&&!g.hidden).sort((a,b)=>(featuredOrder[b.g.href]||0)-(featuredOrder[a.g.href]||0)).map(({g,i})=>card(g,i)).join('');
   document.getElementById('archGames').innerHTML=l.games.map((g,i)=>g.arch&&!g.hidden?card(g,i):'').join('');

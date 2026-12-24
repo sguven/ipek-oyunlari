@@ -3,7 +3,8 @@
 const VERSION = 'hj-11';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'core/style.css', 'core/app.js', 'core/audio.js', 'core/store.js',
   'core/session.js', 'core/content.js', 'core/animal.js', 'core/adaptive.js', 'core/parent.js',
-  'content/voice-lines.json', 'content/animals.json', 'content/games.json', 'assets/manifest.json', 'icons/icon-192.png'];
+  'content/voice-lines.json', 'content/animals.json', 'content/games.json', 'assets/manifest.json', 'icons/icon-192.png',
+  '../ebeveyn/kayit.js'];
 
 async function listAll() {
   const files = [...CORE];
