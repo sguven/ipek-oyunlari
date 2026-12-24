@@ -811,5 +811,56 @@ buildSprites();renderChrome();sizeFx();raf=requestAnimationFrame(loop);
 /* test hooks */
 window.__drv={get G(){return G},get PZ(){return PZ},get S(){return S},get screen(){return screen},get said(){return said},T,startTrip,steer,honk,setFast(f){if(G)G.fast=f;window.__fast=f}};
 </script>
+<!-- oyunlar-dugmesi:basla (tools/oyunlar-dugmesi.js ile üretilir, elle değiştirmeyin) -->
+<style>
+.ipek-oyunlar{position:relative;display:grid;place-items:center;flex:none;text-decoration:none;color:inherit;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ipek-oyunlar svg{display:block!important;width:62%!important;height:62%!important;max-width:34px!important;max-height:34px!important;margin:0!important}
+.round.ipek-oyunlar,.ipek-oyunlar{background:#fff}
+.ipek-oyunlar .io-ring{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(91,143,214,.9) calc(var(--p,0)*360deg),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.ipek-oyunlar.io-nudge{animation:ioNudge .45s ease-in-out 2}
+@keyframes ioNudge{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.ipek-oyunlar.io-nudge{animation:none}}
+[hidden]+.ipek-oyunlar[data-io-after]{display:none!important}
+
+</style>
+<script>
+(function () {
+  var C = {"after":["#homeBtn"],"replace":["#gamesLink"],"cls":"round white"}, HOLD = 1000;
+  var SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="21" height="21" rx="6" fill="#e8735a"/><rect x="35" y="8" width="21" height="21" rx="6" fill="#f2b84b"/><rect x="8" y="35" width="21" height="21" rx="6" fill="#5fae7a"/><rect x="35" y="35" width="21" height="21" rx="6" fill="#5b8fd6"/></svg>';
+  function make(kind) {
+    var a = document.createElement('a');
+    a.href = '../'; a.className = (C.cls ? C.cls + ' ' : '') + 'ipek-oyunlar'; a.draggable = false;
+    a.setAttribute('aria-label', 'Tüm oyunlar / All games');
+    a.setAttribute('data-io-' + kind, '');
+    a.innerHTML = '<span class="io-ring"></span>' + SVG;
+    var ring = a.firstChild, timer = null, raf = 0, t0 = 0;
+    function setP(p) { ring.style.setProperty('--p', p); }
+    function stop() { clearTimeout(timer); cancelAnimationFrame(raf); setP(0); var was = !!timer; timer = null; return was; }
+    function tick() { setP(Math.min(1, (performance.now() - t0) / HOLD)); raf = requestAnimationFrame(tick); }
+    a.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); e.stopPropagation(); stop(); t0 = performance.now(); tick();
+      timer = setTimeout(function () { stop(); location.href = a.href; }, HOLD);
+    });
+    a.addEventListener('pointerup', function (e) {
+      e.stopPropagation();
+      if (stop()) { a.classList.remove('io-nudge'); void a.offsetWidth; a.classList.add('io-nudge'); }
+    });
+    a.addEventListener('pointerleave', stop); a.addEventListener('pointercancel', stop);
+    a.addEventListener('animationend', function () { a.classList.remove('io-nudge'); });
+    a.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    // fare/dokunuş tıklaması hemen götürmesin; klavye (detail 0) götürsün
+    a.addEventListener('click', function (e) { e.stopPropagation(); if (e.detail !== 0) e.preventDefault(); });
+    return a;
+  }
+  function init() {
+    C.replace.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) {
+      el.parentNode.insertBefore(make('replace'), el); el.style.setProperty('display', 'none', 'important'); el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; }); });
+    C.after.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) {
+      el.parentNode.insertBefore(make('after'), el.nextSibling); }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<!-- oyunlar-dugmesi:bitti -->
 </body>
 </html>
