@@ -138,6 +138,22 @@ Bir satırı insan kaydıyla değiştirmek için aynı adla `audio/tr/<id>.mp3` 
 | 128 | `gosteri_kedi` | Kedi minderlerde dengede yürüyor. | 4 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
 | 129 | `gosteri_maymun` | Maymun minderlerde hop hop zıplıyor. | 5 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
 | 130 | `gosteri_kopek` | Köpek minderlerden hop diye zıpladı. | 5 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
+| 131 | `yar_giris` | Hadi, kendi gösterini hazırlayalım! | 4 | Yaratıcılık: oyun başı | var | voxcpm (seed 7) |  | |
+| 132 | `yar_hayvan` | Gösteride kim oynasın? | 3 | Yaratıcılık: hayvan seçimi | var | voxcpm (seed 7) |  | |
+| 133 | `yar_kiyafet` | Şimdi ne giysin, sen seç. | 5 | Yaratıcılık: kıyafet seçimi | var | voxcpm (seed 7) |  | |
+| 134 | `yar_sahne` | Gösteri nerede olsun? | 3 | Yaratıcılık: sahne seçimi | var | voxcpm (seed 9) |  | |
+| 135 | `yar_muzik` | Hangi müzik çalsın? Dinleyip seçebilirsin. | 5 | Yaratıcılık: müzik seçimi | var | voxcpm (seed 7) |  | |
+| 136 | `yar_hareket` | Şimdi hareketleri sırayla diz. | 4 | Yaratıcılık: zaman çizelgesi | var | voxcpm (seed 7) |  | |
+| 137 | `yar_oynat` | Hazır olunca büyük düğmeye dokun. | 5 | Yaratıcılık: en az 3 hareket dizilince | var | voxcpm (seed 7) |  | |
+| 138 | `yar_perde` | Işıklar yandı, perde açılıyor! | 4 | Yaratıcılık: gösteri başı | var | voxcpm (seed 7) |  | |
+| 139 | `soru_tavsan_1` | Sence tavşan şimdi ne hissediyor? | 5 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 140 | `soru_tavsan_2` | Sence tavşan şimdi ne yapmak istiyor? | 6 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 141 | `soru_kedi_1` | Sence kedi şimdi ne hissediyor? | 5 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 142 | `soru_kedi_2` | Sence kedi şimdi ne yapmak istiyor? | 6 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 143 | `soru_maymun_1` | Sence maymun şimdi ne hissediyor? | 5 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 144 | `soru_maymun_2` | Sence maymun şimdi ne yapmak istiyor? | 6 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 145 | `soru_ayi_1` | Sence ayıcık şimdi ne hissediyor? | 5 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
+| 146 | `soru_ayi_2` | Sence ayıcık şimdi ne yapmak istiyor? | 6 | Yaratıcılık: gösteri sonu, açık uçlu soru | var | voxcpm (seed 7) |  | |
 
 ## Değişkenli gruplar
 
@@ -150,3 +166,7 @@ Oyun bu gruplardan rastgele seçer ve aynı satırı arka arkaya çalmaz.
 - `dinle`: 4 satır
 - `pist_hazir`: 4 satır
 - `sasirdi`: 4 satır
+- `soru_tavsan`: 2 satır
+- `soru_kedi`: 2 satır
+- `soru_maymun`: 2 satır
+- `soru_ayi`: 2 satır

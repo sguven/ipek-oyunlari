@@ -39,10 +39,10 @@ export class AnimalView {
   }
   // bir hareketi oynatır ve bitince 'then' pozunda kalır
   perform(move, then = 'happy') {
-    const dur = reduced() ? 500 : ({ jumping: 950, balancing: 1600, happy: 700, thinking: 1200 }[move] || 900);
-    this.el.classList.remove('do-jumping', 'do-balancing', 'do-happy', 'do-thinking');
+    const dur = reduced() ? 500 : ({ jumping: 950, balancing: 1600, happy: 700, thinking: 1200, spin: 1100 }[move] || 900);
+    this.el.classList.remove('do-jumping', 'do-balancing', 'do-happy', 'do-thinking', 'do-spin');
     void this.el.offsetWidth;   // animasyonu yeniden başlat
-    this.setPose(move);
+    this.setPose(move === 'spin' ? 'happy' : move);   // dönüş için ayrı görsel yok: mutlu poz döner
     this.el.classList.add('do-' + move);
     clearTimeout(this.moveTimer);
     return new Promise((res) => {

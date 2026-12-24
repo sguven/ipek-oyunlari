@@ -40,7 +40,11 @@
       "title": "Gösterimi Hazırla",
       "module": "games/yaraticilik/index.js",
       "door": "assets/scenes/kapi-yaraticilik.webp",
-      "ready": false
+      "ready": true,
+      "files": [
+        "content/yaraticilik.json"
+      ],
+      "note": "Yaratıcılık oyunu: Gösterimi Hazırla (5. aşama)"
     }
   ]
 }

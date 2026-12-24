@@ -190,9 +190,9 @@
    "type": "music",
    "label": "salon müziği",
    "pose_tr": "arka plan müziği",
-   "status": "missing",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
    "prompt": "Özgün ya da lisanslı (CC0/CC BY), sakin, akustik, 90-100 BPM, döngüye uygun 60-90 sn enstrümantal; ani ses yok. Konuşma sırasında oyun bunu yaklaşık %70 kısar."
   },
   {
@@ -200,9 +200,9 @@
    "type": "sound",
    "label": "alkış",
    "pose_tr": "yumuşak alkış",
-   "status": "missing",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
    "prompt": "Lisanslı, kısa (2-3 sn), yumuşak çocuk/aile alkışı; çığlık ve ıslık yok."
   },
   {
@@ -1643,6 +1643,261 @@
    "license": null,
    "source": null,
    "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in green with broad white diagonal stripes printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/music/neseli.mp3",
+   "type": "music",
+   "label": "neşeli müzik",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "notes": "Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir",
+   "prompt": "Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır)."
+  },
+  {
+   "file": "assets/music/sakin.mp3",
+   "type": "music",
+   "label": "sakin müzik",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "notes": "Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir",
+   "prompt": "Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır)."
+  },
+  {
+   "file": "assets/music/enerjik.mp3",
+   "type": "music",
+   "label": "enerjik müzik",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "notes": "Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir",
+   "prompt": "Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır)."
+  },
+  {
+   "file": "assets/outfits/kurdele.webp",
+   "type": "image",
+   "label": "kurdele",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A large soft satin hair bow in pink, slightly glossy, seen from the front, made to sit on top of an animal's head, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-kurdele.webp",
+   "type": "image",
+   "label": "kurdele kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing large soft satin hair bow in pink on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/outfits/tac.webp",
+   "type": "image",
+   "label": "taç",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A small, light gymnastics-competition tiara with tiny sparkling stones, gold-coloured metal, seen from the front, made to sit on an animal's head, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-tac.webp",
+   "type": "image",
+   "label": "taç kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing small on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/outfits/pelerin.webp",
+   "type": "image",
+   "label": "pelerin",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A short shimmering purple gymnastics cape with a silver star trim, seen from the front as if worn on an animal's shoulders, lower part flowing, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-pelerin.webp",
+   "type": "image",
+   "label": "pelerin kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing short shimmering purple gymnastics cape with a silver star trim on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/outfits/papyon.webp",
+   "type": "image",
+   "label": "papyon",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A neat red bow tie with white polka dots, seen from the front, made to sit at an animal's neck, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-papyon.webp",
+   "type": "image",
+   "label": "papyon kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing neat red bow tie with white polka dots on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/stages/orman.webp",
+   "type": "image",
+   "label": "orman sahnesi",
+   "pose_tr": "sahne arka planı",
+   "size": [
+    1600,
+    1000
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A small wooden open-air stage in a sunny forest clearing, ferns and tall trees around, warm afternoon light, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
+  },
+  {
+   "file": "assets/stages/deniz.webp",
+   "type": "image",
+   "label": "deniz kenarı sahnesi",
+   "pose_tr": "sahne arka planı",
+   "size": [
+    1600,
+    1000
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A low wooden stage on a calm sandy beach at golden hour, gentle waves and a soft orange sky, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
+  },
+  {
+   "file": "assets/stages/gece.webp",
+   "type": "image",
+   "label": "yıldızlı gece sahnesi",
+   "pose_tr": "sahne arka planı",
+   "size": [
+    1600,
+    1000
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A cosy garden stage at dusk under a deep blue starry sky with warm string lights, calm and friendly, never dark or scary, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
+  },
+  {
+   "file": "assets/music/kart-neseli.webp",
+   "type": "image",
+   "label": "neşeli müzik kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card that suggests neşeli music without any text or notes: birds, sunshine and flowers, bright and happy."
+  },
+  {
+   "file": "assets/music/kart-sakin.webp",
+   "type": "image",
+   "label": "sakin müzik kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card that suggests sakin music without any text or notes: a calm crescent moon and soft clouds, peaceful."
+  },
+  {
+   "file": "assets/music/kart-enerjik.webp",
+   "type": "image",
+   "label": "enerjik müzik kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card that suggests enerjik music without any text or notes: a rabbit running fast across a meadow with motion, energetic."
+  },
+  {
+   "file": "assets/scenes/perde.webp",
+   "type": "image",
+   "label": "sahne perdesi",
+   "pose_tr": "perde (yarısı)",
+   "size": [
+    800,
+    1200
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "The left half of a rich red velvet theatre curtain, full height, soft folds and a golden tassel tie, realistic fabric with soft light, on a fully transparent background (the right half is this image mirrored)."
   }
  ]
 }

@@ -193,13 +193,14 @@ export class AudioManager {
     this.stopMusic();
     const src = this.ctx.createBufferSource();
     src.buffer = buf; src.loop = true; src.connect(this.duckNode); src.start();
-    this.musicSrc = src;
+    this.musicSrc = src; this.musicUrl = url;
     return true;
   }
 
   stopMusic() { if (this.musicSrc) { try { this.musicSrc.stop(); } catch (e) { /* */ } this.musicSrc = null; } }
 
   async sfx(url) {
+    (this.sfxLog || (this.sfxLog = [])).push(url);
     const buf = await this.loadUrl(this.base + url);
     if (!buf || !this.ctx) return false;
     const src = this.ctx.createBufferSource();

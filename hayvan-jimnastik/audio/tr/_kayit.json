@@ -782,5 +782,101 @@
   "provider": "voxcpm",
   "seed": 7,
   "date": "2026-12-23"
+ },
+ "yar_giris": {
+  "text": "Hadi, kendi gösterini hazırlayalım!",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "yar_hayvan": {
+  "text": "Gösteride kim oynasın?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "yar_kiyafet": {
+  "text": "Şimdi ne giysin, sen seç.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "yar_sahne": {
+  "text": "Gösteri nerede olsun?",
+  "provider": "voxcpm",
+  "seed": 9,
+  "date": "2026-12-24"
+ },
+ "yar_muzik": {
+  "text": "Hangi müzik çalsın? Dinleyip seçebilirsin.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "yar_hareket": {
+  "text": "Şimdi hareketleri sırayla diz.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "yar_oynat": {
+  "text": "Hazır olunca büyük düğmeye dokun.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "yar_perde": {
+  "text": "Işıklar yandı, perde açılıyor!",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_tavsan_1": {
+  "text": "Sence tavşan şimdi ne hissediyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_tavsan_2": {
+  "text": "Sence tavşan şimdi ne yapmak istiyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_kedi_1": {
+  "text": "Sence kedi şimdi ne hissediyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_kedi_2": {
+  "text": "Sence kedi şimdi ne yapmak istiyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_maymun_1": {
+  "text": "Sence maymun şimdi ne hissediyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_maymun_2": {
+  "text": "Sence maymun şimdi ne yapmak istiyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_ayi_1": {
+  "text": "Sence ayıcık şimdi ne hissediyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
+ },
+ "soru_ayi_2": {
+  "text": "Sence ayıcık şimdi ne yapmak istiyor?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-24"
  }
 }

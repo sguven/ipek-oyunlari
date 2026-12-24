@@ -24,8 +24,8 @@ Bu dosya `tools/hayvan-jimnastik-gorseller.py` ile `assets/manifest.json` dosyas
 | `assets/scenes/kapi-mantik.webp` | image | 768x1024 | hayır | oyun kapısı | placeholder | - |
 | `assets/scenes/kapi-yaraticilik.webp` | image | 768x1024 | hayır | oyun kapısı | placeholder | - |
 | `assets/sounds/tavsan.mp3` | sound |  | hayır | gerçek tavşan kaydı | missing | - |
-| `assets/music/salon.mp3` | music |  | hayır | arka plan müziği | missing | - |
-| `assets/sounds/alkis.mp3` | sound |  | hayır | yumuşak alkış | missing | - |
+| `assets/music/salon.mp3` | music |  | hayır | arka plan müziği | final | Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi) |
+| `assets/sounds/alkis.mp3` | sound |  | hayır | yumuşak alkış | final | Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi) |
 | `assets/animals/kedi/idle.webp` | image | 1024x1024 | evet | bekliyor (idle) | placeholder | - |
 | `assets/animals/kedi/blink.webp` | image | 1024x1024 | evet | göz kırpıyor (idle, gözler kapalı) | placeholder | - |
 | `assets/animals/kedi/happy.webp` | image | 1024x1024 | evet | mutlu (happy) | placeholder | - |
@@ -124,6 +124,24 @@ Bu dosya `tools/hayvan-jimnastik-gorseller.py` ile `assets/manifest.json` dosyas
 | `assets/mats/mavi.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
 | `assets/mats/sari.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
 | `assets/mats/yesil.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
+| `assets/music/neseli.mp3` | music |  | hayır | neşeli müzik | final | Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi) |
+| `assets/music/sakin.mp3` | music |  | hayır | sakin müzik | final | Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi) |
+| `assets/music/enerjik.mp3` | music |  | hayır | enerjik müzik | final | Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi) |
+| `assets/outfits/kurdele.webp` | image | 512x512 | evet | kıyafet (önden) | placeholder | - |
+| `assets/outfits/kart-kurdele.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/outfits/tac.webp` | image | 512x512 | evet | kıyafet (önden) | placeholder | - |
+| `assets/outfits/kart-tac.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/outfits/pelerin.webp` | image | 512x512 | evet | kıyafet (önden) | placeholder | - |
+| `assets/outfits/kart-pelerin.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/outfits/papyon.webp` | image | 512x512 | evet | kıyafet (önden) | placeholder | - |
+| `assets/outfits/kart-papyon.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/stages/orman.webp` | image | 1600x1000 | hayır | sahne arka planı | placeholder | - |
+| `assets/stages/deniz.webp` | image | 1600x1000 | hayır | sahne arka planı | placeholder | - |
+| `assets/stages/gece.webp` | image | 1600x1000 | hayır | sahne arka planı | placeholder | - |
+| `assets/music/kart-neseli.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/music/kart-sakin.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/music/kart-enerjik.webp` | image | 512x512 | hayır | seçim kartı | placeholder | - |
+| `assets/scenes/perde.webp` | image | 800x1200 | evet | perde (yarısı) | placeholder | - |
 
 ## Hazır istemler
 
@@ -799,4 +817,112 @@ A single square soft gymnastics floor mat seen from directly above, thick foam w
 
 ```
 A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in green with broad white diagonal stripes printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/music/neseli.mp3`
+
+Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır).
+
+Not: Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir
+
+### `assets/music/sakin.mp3`
+
+Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır).
+
+Not: Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir
+
+### `assets/music/enerjik.mp3`
+
+Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır).
+
+Not: Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir
+
+### `assets/outfits/kurdele.webp`
+
+```
+A large soft satin hair bow in pink, slightly glossy, seen from the front, made to sit on top of an animal's head, realistic fabric, on a fully transparent background, no animal in the image. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/kart-kurdele.webp`
+
+```
+Square picture card showing large soft satin hair bow in pink on a soft cream background, single clear subject. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/tac.webp`
+
+```
+A small, light gymnastics-competition tiara with tiny sparkling stones, gold-coloured metal, seen from the front, made to sit on an animal's head, realistic fabric, on a fully transparent background, no animal in the image. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/kart-tac.webp`
+
+```
+Square picture card showing small on a soft cream background, single clear subject. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/pelerin.webp`
+
+```
+A short shimmering purple gymnastics cape with a silver star trim, seen from the front as if worn on an animal's shoulders, lower part flowing, realistic fabric, on a fully transparent background, no animal in the image. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/kart-pelerin.webp`
+
+```
+Square picture card showing short shimmering purple gymnastics cape with a silver star trim on a soft cream background, single clear subject. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/papyon.webp`
+
+```
+A neat red bow tie with white polka dots, seen from the front, made to sit at an animal's neck, realistic fabric, on a fully transparent background, no animal in the image. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/outfits/kart-papyon.webp`
+
+```
+Square picture card showing neat red bow tie with white polka dots on a soft cream background, single clear subject. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/stages/orman.webp`
+
+```
+A small wooden open-air stage in a sunny forest clearing, ferns and tall trees around, warm afternoon light, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/stages/deniz.webp`
+
+```
+A low wooden stage on a calm sandy beach at golden hour, gentle waves and a soft orange sky, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/stages/gece.webp`
+
+```
+A cosy garden stage at dusk under a deep blue starry sky with warm string lights, calm and friendly, never dark or scary, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/music/kart-neseli.webp`
+
+```
+Square picture card that suggests neşeli music without any text or notes: birds, sunshine and flowers, bright and happy. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/music/kart-sakin.webp`
+
+```
+Square picture card that suggests sakin music without any text or notes: a calm crescent moon and soft clouds, peaceful. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/music/kart-enerjik.webp`
+
+```
+Square picture card that suggests enerjik music without any text or notes: a rabbit running fast across a meadow with motion, energetic. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/scenes/perde.webp`
+
+```
+The left half of a rich red velvet theatre curtain, full height, soft folds and a golden tassel tie, realistic fabric with soft light, on a fully transparent background (the right half is this image mirrored). Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
 ```

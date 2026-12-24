@@ -121,6 +121,13 @@ async function unit() {
     lastSig = rd.sig;
   }
   assert.strictEqual(MR.firstWrong(['s0', 's2', 's1'], ['s0', 's1', 's2']), 1); assert.strictEqual(MR.firstWrong(['s0', 's1', 's2'], ['s0', 's1', 's2']), -1);
+
+  // Yaratıcılık: içerik tutarlı, en çok 4 seçenek, soru cümleleri ve dosyalar var
+  const yd = JSON.parse(fs.readFileSync(path.join(GAME, 'content/yaraticilik.json'), 'utf8'));
+  for (const k of ['animals', 'outfits', 'stages', 'music', 'moves']) assert(yd[k].length >= 2 && yd[k].length <= 4, k + ' seçenek sayısı ' + yd[k].length);
+  for (const a of yd.animals) { assert(Z[a.id], 'yaratıcılık hayvanı yok: ' + a.id); assert(lines.some((l) => l.group === a.question), 'açık uçlu soru yok: ' + a.question); }
+  for (const f of [...yd.music.map((m) => m.file), 'assets/sounds/alkis.mp3', 'assets/music/salon.mp3']) assert(fs.existsSync(path.join(GAME, f)), 'müzik yok: ' + f);
+  assert(yd.minMoves === 3 && yd.maxMoves === 5);
   // Dil yalnızca adı kayıtlı hayvanları kullanır
   assert(zoo.filter((a) => a.lines && a.lines.name).every((a) => !['ari', 'balik', 'kus', 'ayi', 'panda', 'sincap'].includes(a.id)));
 
@@ -179,16 +186,19 @@ async function run(browser, base, dev) {
     await sleep(300); await fits('kapılar', ['.door', '#replayBtn', '#parentBtn']);
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-2-kapilar.png`) });
 
-    // hazır olmayan kapı: nazik cümle, modül yüklenmez
-    await tapEl('.door[data-game="yaraticilik"]');
-    await page.waitForFunction(() => __hj.audio.played.at(-1) === 'kapi_yakinda', null, { timeout: 5000 }).catch(() => fails.push(`${tag}: yakında cümlesi yok`));
-    check(await H(() => __hj.screen) === 'home', `${tag}: hazır olmayan kapı açıldı`);
+    // hazır olmayan kapı varsa: nazik cümle, modül yüklenmez
+    const notReady = await H(() => (__hj.content.games.games.find((g) => !g.ready) || {}).id);
+    if (notReady) {
+      await tapEl(`.door[data-game="${notReady}"]`);
+      await page.waitForFunction(() => __hj.audio.played.at(-1) === 'kapi_yakinda', null, { timeout: 5000 }).catch(() => fails.push(`${tag}: yakında cümlesi yok`));
+      check(await H(() => __hj.screen) === 'home', `${tag}: hazır olmayan kapı açıldı`);
+    }
 
     // Dil kapısı: modül şimdi yüklenir, giriş cümlesi ve ilk tur
     await tapEl('.door[data-game="dil"]');
     await page.waitForFunction(() => __hj.dil && __hj.dil.round && document.querySelectorAll('.choice').length, null, { timeout: 8000 });
     check(reqs.some((u) => /games\/dil\/index\.js/.test(u)), `${tag}: oyun modülü yüklenmedi`);
-    check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\/|content\/(fen|mantik)\.json/.test(u)), `${tag}: başka oyun modülü yüklendi`);
+    check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\/|content\/(fen|mantik|yaraticilik)\.json/.test(u)), `${tag}: başka oyun modülü yüklendi`);
     const R = () => H(() => ({ ...__hj.dil.round, mistakes: __hj.dil.mistakes, busy: __hj.dil.busy, level: __hj.ctx.level.level }));
     let r = await R();
     check(r.level === 1 && r.kind === 'sound' && r.options.length === 2, `${tag}: 1. seviye turu yanlış ${JSON.stringify(r)}`);
@@ -477,6 +487,90 @@ async function mantikRun(browser, base, dev) {
   await ctx.close();
 }
 
+// Yaratıcılık: hayvan, kıyafet, sahne, müzik seç; 3-5 hareket diz; gösteri (perde, ışık, alkış), soru, tekrar, düzenle, kayıt
+async function yarRun(browser, base, dev) {
+  const tag = dev.name + '/yaraticilik', shot = (n) => page.screenshot({ path: path.join(OUT, `hj-${dev.name}-yar-${n}.png`) });
+  const ctx = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, hasTouch: dev.mobile, isMobile: dev.mobile, locale: 'tr-TR' });
+  const page = await ctx.newPage(), errs = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+  await page.addInitScript(() => { window.__mic = 0; if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => { window.__mic += 1; throw new Error('yok'); }; });
+  const H = (fn, arg) => page.evaluate(fn, arg);
+  const tapEl = async (sel) => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error('görünmüyor: ' + sel); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); };
+  const step = (s) => page.waitForFunction((s) => __hj.yar && __hj.yar.step === s, s, { timeout: 8000 });
+  const played = (fn, arg, t = 15000) => page.waitForFunction(fn, arg, { timeout: t });
+  const fits = async (where, sels) => { const bad = await H((sels) => { const out = []; if (document.documentElement.scrollWidth > innerWidth + 1 || document.documentElement.scrollHeight > innerHeight + 1) out.push('sayfa taşıyor');
+    for (const s of sels) for (const e of document.querySelectorAll(s)) { const b = e.getBoundingClientRect(); if (!b.width) continue; if (b.width < 95 || b.height < 95) out.push(s + ' küçük ' + Math.round(b.width) + 'x' + Math.round(b.height));
+      if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1) out.push(s + ' ekran dışında'); } return [...new Set(out)]; }, sels); bad.forEach((m) => fails.push(`${tag}: ${where}: ${m}`)); };
+  const open = async () => { await page.goto(base + '/hayvan-jimnastik/'); await page.waitForFunction(() => window.__hj && __hj.ready);
+    await tapEl('#startBtn'); await page.waitForFunction(() => __hj.screen === 'home'); await tapEl('.door[data-game="yaraticilik"]'); };
+  try {
+    await open();
+    await step('animal');
+    check(await page.locator('.yar-card[data-kind="animal"]').count() === 4, `${tag}: 4 hayvan yok`);
+    await played(() => __hj.audio.played.includes('yar_giris') && __hj.audio.played.includes('yar_hayvan')).catch(() => fails.push(`${tag}: giriş/hayvan cümlesi yok`));
+    await sleep(300); await fits('hayvan', ['.yar-card', '.back']); await shot('1-hayvan');
+    await tapEl('.yar-card[data-id="ayi"]'); await step('outfit');
+    await tapEl('.yar-card[data-id="tac"]'); await step('stage');
+    await sleep(300); await fits('sahne', ['.yar-card']); await shot('2-sahne');
+    await tapEl('.yar-card[data-id="orman"]'); await step('music');
+    await tapEl('.yar-card[data-id="sakin"]');
+    await page.waitForFunction(() => __hj.audio.musicUrl === 'assets/music/sakin.mp3', null, { timeout: 5000 }).catch(() => fails.push(`${tag}: müzik dinletilmedi`));
+    check(await H(() => __hj.yar.step) === 'music', `${tag}: ilk dokunuş müziği hemen seçti`);
+    await tapEl('.yar-card[data-id="sakin"]'); await step('moves');
+    // geri düğmesi bir adım geri götürür, seçim korunur
+    await tapEl('.yar .back'); await step('music');
+    check(await page.locator('.yar-card[data-id="sakin"].chosen').count() === 1, `${tag}: geri gidince seçim kayboldu`);
+    await tapEl('.yar-card[data-id="sakin"]'); await tapEl('.yar-card[data-id="sakin"]'); await step('moves');
+    await played(() => __hj.audio.played.includes('yar_hareket')).catch(() => fails.push(`${tag}: hareket cümlesi yok`));
+    check(await page.locator('.tl-slot').count() === 5 && await page.locator('.choices.moves .choice').count() === 4, `${tag}: zaman çizelgesi ya da hareket kartları eksik`);
+    check(await page.locator('.play-btn').isHidden(), `${tag}: 3 hareketten önce oynat göründü`);
+    await tapEl('.choices.moves [data-id="zipla"]');
+    await H(() => { const m = document.querySelector('.choices.moves [data-id="denge"]'), t = document.querySelector('.timeline').getBoundingClientRect(), a = m.getBoundingClientRect();
+      const ev = (type, x, y) => m.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, clientX: x, clientY: y, pointerType: 'touch' }));
+      ev('pointerdown', a.left + 20, a.top + 20); for (let i = 1; i <= 5; i++) ev('pointermove', a.left + 20 + (t.left + 60 - a.left) * i / 5, a.top + 20 + (t.top + 40 - a.top) * i / 5); ev('pointerup', t.left + 60, t.top + 40); });
+    await tapEl('.choices.moves [data-id="dans"]');
+    check(JSON.stringify(await H(() => __hj.yar.show.moves)) === '["zipla","denge","dans"]', `${tag}: hareketler sıraya girmedi ${await H(() => JSON.stringify(__hj.yar.show.moves))}`);
+    check(await page.locator('.play-btn').isVisible(), `${tag}: 3 hareketten sonra oynat yok`);
+    await played(() => __hj.audio.played.includes('yar_oynat')).catch(() => fails.push(`${tag}: oynat cümlesi yok`));
+    await tapEl('.tl-slot[data-i="1"]');
+    check(JSON.stringify(await H(() => __hj.yar.show.moves)) === '["zipla","dans"]' && await page.locator('.play-btn').isHidden(), `${tag}: dolu kareye dokununca hareket çıkmadı`);
+    await tapEl('.choices.moves [data-id="don"]'); await tapEl('.choices.moves [data-id="denge"]');
+    await sleep(300); await fits('zaman çizelgesi', ['.tl-slot', '.choices.moves .choice', '.play-btn', '.back']); await shot('3-zaman-cizelgesi');
+    // gösteri
+    await tapEl('.play-btn'); await step('show');
+    await played(() => __hj.audio.played.includes('yar_perde')).catch(() => fails.push(`${tag}: perde cümlesi yok`));
+    check(await page.locator('.theatre .animal .outfit').count() === 1, `${tag}: kıyafet giyilmedi`);
+    await page.waitForFunction(() => document.querySelector('.theatre.open.lit'), null, { timeout: 3000 }).catch(() => fails.push(`${tag}: perde açılmadı`));
+    check(await H(() => __hj.audio.musicUrl) === 'assets/music/sakin.mp3', `${tag}: gösteride seçilen müzik çalmıyor`);
+    await sleep(2200); await shot('4-gosteri');
+    await page.waitForSelector('.choices.after .choice', { timeout: 20000 }).catch(() => fails.push(`${tag}: gösteri bitmedi`));
+    check(await H(() => (__hj.audio.sfxLog || []).includes('assets/sounds/alkis.mp3')), `${tag}: alkış yok`);
+    await played(() => __hj.audio.played.some((p) => p.startsWith('soru_ayi_'))).catch(() => fails.push(`${tag}: açık uçlu soru yok`));
+    check(await H(() => __hj.audio.musicUrl) === 'assets/music/salon.mp3', `${tag}: gösteriden sonra salon müziğine dönmedi`);
+    check(await H(() => window.__mic) === 0, `${tag}: mikrofon istendi (çocuğun sesi kaydedilmemeli)`);
+    await sleep(300); await fits('gösteri sonu', ['.choices.after .choice']); await shot('5-soru');
+    const saved = JSON.parse(await H(() => localStorage.getItem('hayvan-jimnastik-v1'))).shows;
+    check(saved.length === 1 && saved[0].animal === 'ayi' && saved[0].moves.length === 4 && saved[0].stage === 'orman', `${tag}: gösteri kaydedilmedi ${JSON.stringify(saved)}`);
+    // tekrar izle, düzenle
+    const q0 = await H(() => __hj.audio.played.filter((p) => p.startsWith('soru_')).length);
+    await tapEl('.act-again'); await step('show');
+    await page.waitForSelector('.choices.after .choice', { timeout: 20000 });
+    check(await H((n) => __hj.audio.played.filter((p) => p.startsWith('soru_')).length > n, q0), `${tag}: tekrar izlemede soru yok`);
+    await tapEl('.act-edit'); await step('moves');
+    check(await page.locator('.tl-slot[data-move]').count() === 4, `${tag}: düzenlemede hareketler yok`);
+    await tapEl('.choices.moves [data-id="zipla"]'); await tapEl('.choices.moves [data-id="dans"]');
+    check(await H(() => __hj.yar.show.moves.length) === 5, `${tag}: 5'ten fazla hareket ya da eksik (${await H(() => __hj.yar.show.moves.length)})`);
+    check(await H(() => __hj.audio.maxConcurrentVoice) <= 1, `${tag}: konuşmalar üst üste bindi`);
+    // yeniden açınca kayıtlı gösteri başlangıçta durur
+    await open(); await step('home');
+    check(await page.locator('.yar-card.saved').count() === 1 && await page.locator('.yar-new').count() === 1, `${tag}: kayıtlı gösteri başlangıçta yok`);
+    await sleep(300); await shot('6-kayitli');
+    check(!errs.length, `${tag}: sayfa hataları: ${errs.join(' | ')}`);
+  } catch (e) { fails.push(`${tag}: ${e.message}`); await shot('hata').catch(() => {}); }
+  await ctx.close();
+}
+
 async function reducedMotion(browser, base) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
@@ -497,7 +591,7 @@ async function offline(browser, base) {
   const page = await ctx.newPage();
   await page.goto(base + '/hayvan-jimnastik/?sw'); await page.waitForFunction(() => window.__hj && __hj.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
-  await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return !!(await c.match('audio/tr/bitis.mp3')) && !!(await c.match('games/dil/index.js')) && !!(await c.match('games/fen/rounds.js')) && !!(await c.match('content/fen.json')) && !!(await c.match('content/mantik.json')); }, null, { timeout: 20000 })
+  await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return !!(await c.match('audio/tr/bitis.mp3')) && !!(await c.match('games/dil/index.js')) && !!(await c.match('games/fen/rounds.js')) && !!(await c.match('content/fen.json')) && !!(await c.match('content/mantik.json')) && !!(await c.match('content/yaraticilik.json')) && !!(await c.match('assets/music/neseli.mp3')); }, null, { timeout: 20000 })
     .catch(() => fails.push('çevrimdışı: dosyalar önbelleğe alınmadı'));
   await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.__hj && __hj.ready, null, { timeout: 10000 }).catch(() => fails.push('çevrimdışı: sayfa açılmadı'));
@@ -513,7 +607,7 @@ async function offline(browser, base) {
   await unit();
   const srv = await serve(), base = 'http://localhost:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--autoplay-policy=user-gesture-required'] });
-  for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); await mantikRun(browser, base, dev); }
+  for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); await mantikRun(browser, base, dev); await yarRun(browser, base, dev); }
   if (!ONLY) { await reducedMotion(browser, base); await offline(browser, base); }
   await browser.close(); srv.close();
   if (fails.length) { console.log('BAŞARISIZ:\n- ' + fails.join('\n- ')); process.exit(1); }

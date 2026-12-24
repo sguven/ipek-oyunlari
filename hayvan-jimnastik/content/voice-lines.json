@@ -799,6 +799,102 @@
       "group": "gosteri_kopek",
       "text": "Köpek minderlerden hop diye zıpladı.",
       "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "yar_giris",
+      "group": "yar_giris",
+      "text": "Hadi, kendi gösterini hazırlayalım!",
+      "where": "Yaratıcılık: oyun başı"
+    },
+    {
+      "id": "yar_hayvan",
+      "group": "yar_hayvan",
+      "text": "Gösteride kim oynasın?",
+      "where": "Yaratıcılık: hayvan seçimi"
+    },
+    {
+      "id": "yar_kiyafet",
+      "group": "yar_kiyafet",
+      "text": "Şimdi ne giysin, sen seç.",
+      "where": "Yaratıcılık: kıyafet seçimi"
+    },
+    {
+      "id": "yar_sahne",
+      "group": "yar_sahne",
+      "text": "Gösteri nerede olsun?",
+      "where": "Yaratıcılık: sahne seçimi"
+    },
+    {
+      "id": "yar_muzik",
+      "group": "yar_muzik",
+      "text": "Hangi müzik çalsın? Dinleyip seçebilirsin.",
+      "where": "Yaratıcılık: müzik seçimi"
+    },
+    {
+      "id": "yar_hareket",
+      "group": "yar_hareket",
+      "text": "Şimdi hareketleri sırayla diz.",
+      "where": "Yaratıcılık: zaman çizelgesi"
+    },
+    {
+      "id": "yar_oynat",
+      "group": "yar_oynat",
+      "text": "Hazır olunca büyük düğmeye dokun.",
+      "where": "Yaratıcılık: en az 3 hareket dizilince"
+    },
+    {
+      "id": "yar_perde",
+      "group": "yar_perde",
+      "text": "Işıklar yandı, perde açılıyor!",
+      "where": "Yaratıcılık: gösteri başı"
+    },
+    {
+      "id": "soru_tavsan_1",
+      "group": "soru_tavsan",
+      "text": "Sence tavşan şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_tavsan_2",
+      "group": "soru_tavsan",
+      "text": "Sence tavşan şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_kedi_1",
+      "group": "soru_kedi",
+      "text": "Sence kedi şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_kedi_2",
+      "group": "soru_kedi",
+      "text": "Sence kedi şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_maymun_1",
+      "group": "soru_maymun",
+      "text": "Sence maymun şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_maymun_2",
+      "group": "soru_maymun",
+      "text": "Sence maymun şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_ayi_1",
+      "group": "soru_ayi",
+      "text": "Sence ayıcık şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_ayi_2",
+      "group": "soru_ayi",
+      "text": "Sence ayıcık şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
     }
   ]
 }

@@ -58,6 +58,14 @@ içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({
 - Renk hiçbir zaman tek ipucu değil: kırmızı kalpli, mavi yıldızlı, sarı benekli, yeşil çizgili (`content/mantik.json`).
 - Pist tamamlanınca bir hayvan minderlerin üstünde yürür ve hareketini yapar. Sıra yanlışsa yanlış minderin önünde durur, düşünür, "Bir daha bakalım mı?" der; düşmez.
 
+## Yaratıcılık: "Gösterimi Hazırla"
+
+- Doğru ya da yanlış yok, puan yok. Sırayla hayvan, kıyafet, sahne ve müzik seçilir (müzik kartına ilk dokunuş dinletir, ikincisi seçer); sağ alttaki ok bir adım geri götürür.
+- 3-5 hareket resimli zaman çizelgesine dizilir (dokun ya da sürükle; dolu kareye dokununca hareket çıkar). 3 hareketten sonra büyük oynat düğmesi çıkar.
+- Gösteri: perde açılır, ışık yanar, seçilen müzik çalar, hareketler sırayla oynar, perde kapanır, alkış gelir ve anlatıcı tek bir açık uçlu soru sorar. Tekrar izle, düzenle, yeni gösteri.
+- Gösteriler yalnızca bu cihazda saklanır (son 12); başlangıçta son 3'ü görünür. Mikrofon hiç kullanılmaz.
+- Müzikler ve alkış özgündür: `tools/hayvan-jimnastik-muzik.py` (numpy + ffmpeg) üretir; aynı adla lisanslı bir kayıt konabilir.
+
 ## Ses
 
 - Anlatıcı: projenin seçtiği "sevecen anne" sesi (VoxCPM2, sabit bir referans kaydın devamı olarak üretilir; gerçek bir kişiye ait değildir).
