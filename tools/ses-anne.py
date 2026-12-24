@@ -23,9 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, 'ses-anne.flac')
 REF_TEXT = 'Merhaba İpek! Haydi ağacımızı birlikte süsleyelim! Kırmızı topu bul ve ağaca as. Aferin, çok güzel oldu!'
 STEPS = 6
-AF = ('silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
-      'silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
-      'adelay=40,apad=pad_dur=0.08,loudnorm=I=-16:TP=-1.5:LRA=11')
+# trims only real silence: a higher threshold cuts the soft start or end of short words (Fil, Soğan, Baş)
+AF = ('silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.1,areverse,'
+      'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.12,areverse,'
+      'adelay=20,apad=pad_dur=0.08,loudnorm=I=-16:TP=-1.5:LRA=11')
 
 
 def clip_id(text):
