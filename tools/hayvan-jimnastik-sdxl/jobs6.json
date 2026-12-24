@@ -1,0 +1,338 @@
+[
+{
+"out": "cand/tavsan/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips),  mid-air joyful hop (a 'binky'), body stretched, hind legs extended behind, front paws tucked, ears up, all paws off the ground., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/tavsan/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips),  mid-air joyful hop (a 'binky'), body stretched, hind legs extended behind, front paws tucked, ears up, all paws off the ground., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/tavsan/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips),  mid-air joyful hop (a 'binky'), body stretched, hind legs extended behind, front paws tucked, ears up, all paws off the ground., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/kedi/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/kedi/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/kedi/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/kopek/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/kopek/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/kopek/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/inek/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/inek/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/inek/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/kuzu/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/kuzu/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/kuzu/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/ordek/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/ordek/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/ordek/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/maymun/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/maymun/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/maymun/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/fil/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/fil/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/fil/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk,  mid-air joyful hop, all feet off the ground, body stretched naturally for this species., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/ari/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings),  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/ari/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings),  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/ari/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings),  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/balik/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/balik/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/balik/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/kus/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/kus/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/kus/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/ayi/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/ayi/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/ayi/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/panda/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/panda/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/panda/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+},
+{
+"out": "cand/sincap/jumpt_7.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 7,
+"steps": 2
+},
+{
+"out": "cand/sincap/jumpt_8.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 8,
+"steps": 2
+},
+{
+"out": "cand/sincap/jumpt_9.png",
+"prompt": "wildlife action photograph, wide full body shot with space around, A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail,  a joyful leap natural for this species, all of the body off the ground or water., plain seamless light grey studio background",
+"w": 512,
+"h": 512,
+"seed": 9,
+"steps": 2
+}
+]

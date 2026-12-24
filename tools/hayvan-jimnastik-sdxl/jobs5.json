@@ -1,0 +1,98 @@
+[
+{
+"out": "cand/outfits/pelerin_4.png",
+"prompt": "realistic product photograph of a short shimmering purple satin cape with silver star trim, laid flat and spread out on a plain light grey background, seen from directly above, no person, no mannequin, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 4,
+"steps": 3
+},
+{
+"out": "cand/outfits/kart-pelerin_4.png",
+"prompt": "realistic product photograph of a short shimmering purple satin cape with silver star trim, laid flat on a soft cream background, no person, no mannequin, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 4,
+"steps": 3
+},
+{
+"out": "cand/places/deniz_4.png",
+"prompt": "realistic split-level photograph, half above and half below the waterline of a calm clear turquoise Mediterranean sea, sunny sky and horizon above, sandy sea floor with small fish and sun rays below, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 4,
+"steps": 3
+},
+{
+"out": "cand/outfits/pelerin_5.png",
+"prompt": "realistic product photograph of a short shimmering purple satin cape with silver star trim, laid flat and spread out on a plain light grey background, seen from directly above, no person, no mannequin, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 5,
+"steps": 3
+},
+{
+"out": "cand/outfits/kart-pelerin_5.png",
+"prompt": "realistic product photograph of a short shimmering purple satin cape with silver star trim, laid flat on a soft cream background, no person, no mannequin, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 5,
+"steps": 3
+},
+{
+"out": "cand/places/deniz_5.png",
+"prompt": "realistic split-level photograph, half above and half below the waterline of a calm clear turquoise Mediterranean sea, sunny sky and horizon above, sandy sea floor with small fish and sun rays below, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 5,
+"steps": 3
+},
+{
+"out": "cand/outfits/pelerin_6.png",
+"prompt": "realistic product photograph of a short shimmering purple satin cape with silver star trim, laid flat and spread out on a plain light grey background, seen from directly above, no person, no mannequin, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 6,
+"steps": 3
+},
+{
+"out": "cand/outfits/kart-pelerin_6.png",
+"prompt": "realistic product photograph of a short shimmering purple satin cape with silver star trim, laid flat on a soft cream background, no person, no mannequin, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 6,
+"steps": 3
+},
+{
+"out": "cand/places/deniz_6.png",
+"prompt": "realistic split-level photograph, half above and half below the waterline of a calm clear turquoise Mediterranean sea, sunny sky and horizon above, sandy sea floor with small fish and sun rays below, soft natural light",
+"w": 512,
+"h": 512,
+"seed": 6,
+"steps": 3
+},
+{
+"out": "cand/scenes/perde_4.png",
+"prompt": "realistic photograph, the whole frame filled edge to edge with a rich red velvet theatre curtain, heavy vertical folds, soft warm light, a golden tassel rope at the lower edge",
+"w": 512,
+"h": 768,
+"seed": 4,
+"steps": 3
+},
+{
+"out": "cand/scenes/perde_5.png",
+"prompt": "realistic photograph, the whole frame filled edge to edge with a rich red velvet theatre curtain, heavy vertical folds, soft warm light, a golden tassel rope at the lower edge",
+"w": 512,
+"h": 768,
+"seed": 5,
+"steps": 3
+},
+{
+"out": "cand/scenes/perde_6.png",
+"prompt": "realistic photograph, the whole frame filled edge to edge with a rich red velvet theatre curtain, heavy vertical folds, soft warm light, a golden tassel rope at the lower edge",
+"w": 512,
+"h": 768,
+"seed": 6,
+"steps": 3
+}
+]
