@@ -51,6 +51,13 @@ içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({
 - Her doğru eşleşme kısa, şaşırtıcı bir bilgiyle biter; her bilginin kaynağı `content/FACTS.md` içinde (test, kaynaksız bilgi cümlesi kalırsa düşer).
 - Yeni hayvanlar (arı, balık, kuş, ayı, panda, sincap) Dil oyununa girmez; Dil yalnızca `lines.name` olan hayvanları kullanır.
 
+## Mantık: "Minderleri Diz"
+
+- Minderler alttaki tepside; mindere dokunup sonra yerine dokunmak ya da sürüklemek ikisi de çalışır. Boy ve örüntüde mindere dokunmak onu ilk boş yere koyar; yerleşmiş bir mindere dokunmak geri alır.
+- 1. seviye: 4 minderi renklerine göre 2 kutuya ayır. 2. seviye: 3 minderi küçükten büyüğe diz. 3. seviye: örüntüyü tamamla; ilk 3 başarı AB, sonra AAB ya da ABC.
+- Renk hiçbir zaman tek ipucu değil: kırmızı kalpli, mavi yıldızlı, sarı benekli, yeşil çizgili (`content/mantik.json`).
+- Pist tamamlanınca bir hayvan minderlerin üstünde yürür ve hareketini yapar. Sıra yanlışsa yanlış minderin önünde durur, düşünür, "Bir daha bakalım mı?" der; düşmez.
+
 ## Ses
 
 - Anlatıcı: projenin seçtiği "sevecen anne" sesi (VoxCPM2, sabit bir referans kaydın devamı olarak üretilir; gerçek bir kişiye ait değildir).

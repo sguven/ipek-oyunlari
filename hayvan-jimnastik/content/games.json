@@ -28,7 +28,12 @@
       "title": "Minderleri Diz",
       "module": "games/mantik/index.js",
       "door": "assets/scenes/kapi-mantik.webp",
-      "ready": false
+      "ready": true,
+      "files": [
+        "games/mantik/rounds.js",
+        "content/mantik.json"
+      ],
+      "note": "Mantık oyunu: Minderleri Diz (4. aşama)"
     },
     {
       "id": "yaraticilik",

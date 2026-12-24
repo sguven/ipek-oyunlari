@@ -118,6 +118,26 @@ Bir satırı insan kaydıyla değiştirmek için aynı adla `audio/tr/<id>.mp3` 
 | 108 | `bu_findik` | Bu fındık. | 2 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
 | 109 | `bu_ot` | Bu yeşil ot. | 3 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 7) |  | |
 | 110 | `bu_balik_yem` | Bu balık. | 2 | Fen: yanlış ev/yiyecekte, dokunulanın adı | var | voxcpm (seed 1) |  | |
+| 111 | `mantik_giris` | Minderleri dizelim, sonra gösteri başlasın! | 5 | Mantık: oyun başı | var | voxcpm (seed 7) |  | |
+| 112 | `renk_giris` | Her minderi kendi renginin yanına koy. | 6 | Mantık 1. seviye: yönerge | var | voxcpm (seed 7) |  | |
+| 113 | `boy_giris` | Minderleri küçükten büyüğe diz. | 4 | Mantık 2. seviye: yönerge | var | voxcpm (seed 7) |  | |
+| 114 | `oruntu_giris` | Sırada hangi minder var? | 4 | Mantık 3. seviye: yönerge | var | voxcpm (seed 7) |  | |
+| 115 | `pist_hazir_1` | Pist hazır! Gösteri başlıyor. | 4 | Mantık: pist tamamlanınca | var | voxcpm (seed 9) |  | |
+| 116 | `pist_hazir_2` | Minderler yerinde! Gösteri başlasın. | 4 | Mantık: pist tamamlanınca | var | voxcpm (seed 7) |  | |
+| 117 | `pist_hazir_3` | Harika dizdin! Şimdi gösteri var. | 5 | Mantık: pist tamamlanınca | var | voxcpm (seed 7) |  | |
+| 118 | `pist_hazir_4` | Tamamdır! Hadi bakalım, gösteri zamanı. | 5 | Mantık: pist tamamlanınca | var | voxcpm (seed 7) |  | |
+| 119 | `sasirdi_1` | Hmm, sıra biraz karışmış. Bir daha bakalım mı? | 8 | Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış) | var | voxcpm (seed 7) |  | |
+| 120 | `sasirdi_2` | Aa, durdu! Minderlere bir daha bakalım mı? | 7 | Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış) | var | voxcpm (seed 7) |  | |
+| 121 | `sasirdi_3` | Hmm, bir şey değişik. Tekrar dener misin? | 7 | Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış) | var | voxcpm (seed 7) |  | |
+| 122 | `sasirdi_4` | Bir dakika! Minderlere birlikte bakalım mı? | 6 | Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış) | var | voxcpm (seed 7) |  | |
+| 123 | `min_kirmizi` | Bu kırmızı kalpli minder. | 4 | Mantık 1. seviye: yanlış kutuda, minderin adı | var | voxcpm (seed 7) |  | |
+| 124 | `min_mavi` | Bu mavi yıldızlı minder. | 4 | Mantık 1. seviye: yanlış kutuda, minderin adı | var | voxcpm (seed 7) |  | |
+| 125 | `min_sari` | Bu sarı benekli minder. | 4 | Mantık 1. seviye: yanlış kutuda, minderin adı | var | voxcpm (seed 7) |  | |
+| 126 | `min_yesil` | Bu yeşil çizgili minder. | 4 | Mantık 1. seviye: yanlış kutuda, minderin adı | var | voxcpm (seed 7) |  | |
+| 127 | `gosteri_tavsan` | Tavşan minderlerde zıp zıp zıplıyor. | 5 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
+| 128 | `gosteri_kedi` | Kedi minderlerde dengede yürüyor. | 4 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
+| 129 | `gosteri_maymun` | Maymun minderlerde hop hop zıplıyor. | 5 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
+| 130 | `gosteri_kopek` | Köpek minderlerden hop diye zıpladı. | 5 | Mantık: gösteri cümlesi | var | voxcpm (seed 7) |  | |
 
 ## Değişkenli gruplar
 
@@ -128,3 +148,5 @@ Oyun bu gruplardan rastgele seçer ve aynı satırı arka arkaya çalmaz.
 - `ipucu`: 4 satır
 - `goster`: 4 satır
 - `dinle`: 4 satır
+- `pist_hazir`: 4 satır
+- `sasirdi`: 4 satır

@@ -662,5 +662,125 @@
   "provider": "voxcpm",
   "seed": 1,
   "date": "2026-12-23"
+ },
+ "mantik_giris": {
+  "text": "Minderleri dizelim, sonra gösteri başlasın!",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "renk_giris": {
+  "text": "Her minderi kendi renginin yanına koy.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "boy_giris": {
+  "text": "Minderleri küçükten büyüğe diz.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "oruntu_giris": {
+  "text": "Sırada hangi minder var?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "pist_hazir_1": {
+  "text": "Pist hazır! Gösteri başlıyor.",
+  "provider": "voxcpm",
+  "seed": 9,
+  "date": "2026-12-24"
+ },
+ "pist_hazir_2": {
+  "text": "Minderler yerinde! Gösteri başlasın.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "pist_hazir_3": {
+  "text": "Harika dizdin! Şimdi gösteri var.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "pist_hazir_4": {
+  "text": "Tamamdır! Hadi bakalım, gösteri zamanı.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "sasirdi_1": {
+  "text": "Hmm, sıra biraz karışmış. Bir daha bakalım mı?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "sasirdi_2": {
+  "text": "Aa, durdu! Minderlere bir daha bakalım mı?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "sasirdi_3": {
+  "text": "Hmm, bir şey değişik. Tekrar dener misin?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "sasirdi_4": {
+  "text": "Bir dakika! Minderlere birlikte bakalım mı?",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "min_kirmizi": {
+  "text": "Bu kırmızı kalpli minder.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "min_mavi": {
+  "text": "Bu mavi yıldızlı minder.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "min_sari": {
+  "text": "Bu sarı benekli minder.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "min_yesil": {
+  "text": "Bu yeşil çizgili minder.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "gosteri_tavsan": {
+  "text": "Tavşan minderlerde zıp zıp zıplıyor.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "gosteri_kedi": {
+  "text": "Kedi minderlerde dengede yürüyor.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "gosteri_maymun": {
+  "text": "Maymun minderlerde hop hop zıplıyor.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
+ },
+ "gosteri_kopek": {
+  "text": "Köpek minderlerden hop diye zıpladı.",
+  "provider": "voxcpm",
+  "seed": 7,
+  "date": "2026-12-23"
  }
 }

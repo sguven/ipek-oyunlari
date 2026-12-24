@@ -679,6 +679,126 @@
       "group": "bu_balik_yem",
       "text": "Bu balık.",
       "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "mantik_giris",
+      "group": "mantik_giris",
+      "text": "Minderleri dizelim, sonra gösteri başlasın!",
+      "where": "Mantık: oyun başı"
+    },
+    {
+      "id": "renk_giris",
+      "group": "renk_giris",
+      "text": "Her minderi kendi renginin yanına koy.",
+      "where": "Mantık 1. seviye: yönerge"
+    },
+    {
+      "id": "boy_giris",
+      "group": "boy_giris",
+      "text": "Minderleri küçükten büyüğe diz.",
+      "where": "Mantık 2. seviye: yönerge"
+    },
+    {
+      "id": "oruntu_giris",
+      "group": "oruntu_giris",
+      "text": "Sırada hangi minder var?",
+      "where": "Mantık 3. seviye: yönerge"
+    },
+    {
+      "id": "pist_hazir_1",
+      "group": "pist_hazir",
+      "text": "Pist hazır! Gösteri başlıyor.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "pist_hazir_2",
+      "group": "pist_hazir",
+      "text": "Minderler yerinde! Gösteri başlasın.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "pist_hazir_3",
+      "group": "pist_hazir",
+      "text": "Harika dizdin! Şimdi gösteri var.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "pist_hazir_4",
+      "group": "pist_hazir",
+      "text": "Tamamdır! Hadi bakalım, gösteri zamanı.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "sasirdi_1",
+      "group": "sasirdi",
+      "text": "Hmm, sıra biraz karışmış. Bir daha bakalım mı?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "sasirdi_2",
+      "group": "sasirdi",
+      "text": "Aa, durdu! Minderlere bir daha bakalım mı?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "sasirdi_3",
+      "group": "sasirdi",
+      "text": "Hmm, bir şey değişik. Tekrar dener misin?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "sasirdi_4",
+      "group": "sasirdi",
+      "text": "Bir dakika! Minderlere birlikte bakalım mı?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "min_kirmizi",
+      "group": "min_kirmizi",
+      "text": "Bu kırmızı kalpli minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "min_mavi",
+      "group": "min_mavi",
+      "text": "Bu mavi yıldızlı minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "min_sari",
+      "group": "min_sari",
+      "text": "Bu sarı benekli minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "min_yesil",
+      "group": "min_yesil",
+      "text": "Bu yeşil çizgili minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "gosteri_tavsan",
+      "group": "gosteri_tavsan",
+      "text": "Tavşan minderlerde zıp zıp zıplıyor.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "gosteri_kedi",
+      "group": "gosteri_kedi",
+      "text": "Kedi minderlerde dengede yürüyor.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "gosteri_maymun",
+      "group": "gosteri_maymun",
+      "text": "Maymun minderlerde hop hop zıplıyor.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "gosteri_kopek",
+      "group": "gosteri_kopek",
+      "text": "Köpek minderlerden hop diye zıpladı.",
+      "where": "Mantık: gösteri cümlesi"
     }
   ]
 }

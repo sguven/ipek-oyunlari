@@ -1583,6 +1583,66 @@
    "license": null,
    "source": null,
    "prompt": "Square picture card: A single fresh silvery river salmon, whole, as bear food, natural not gory. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/mats/kirmizi.webp",
+   "type": "image",
+   "label": "kırmızı kalpli minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in red with a large white heart printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/mats/mavi.webp",
+   "type": "image",
+   "label": "mavi yıldızlı minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in blue with a large white five-pointed star printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/mats/sari.webp",
+   "type": "image",
+   "label": "sarı benekli minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in sunny yellow with evenly spaced round white polka dots printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/mats/yesil.webp",
+   "type": "image",
+   "label": "yeşil çizgili minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in green with broad white diagonal stripes printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
   }
  ]
 }

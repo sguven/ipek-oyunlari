@@ -1,0 +1,62 @@
+{
+  "note": "Renk hiçbir zaman tek ipucu değildir: her rengin kendi deseni var (kalp, yıldız, benek, çizgi). Boyutlar CSS ile ölçeklenir (sizes çarpanları). 3. seviyede ilk 'abFirst' başarı AB örüntüsüdür, sonra AAB ya da ABC.",
+  "mats": [
+    {
+      "id": "kirmizi",
+      "name": "kırmızı kalpli",
+      "colour": "#d64545",
+      "image": "assets/mats/kirmizi.webp",
+      "line": "min_kirmizi"
+    },
+    {
+      "id": "mavi",
+      "name": "mavi yıldızlı",
+      "colour": "#2f6fd0",
+      "image": "assets/mats/mavi.webp",
+      "line": "min_mavi"
+    },
+    {
+      "id": "sari",
+      "name": "sarı benekli",
+      "colour": "#f2c230",
+      "image": "assets/mats/sari.webp",
+      "line": "min_sari"
+    },
+    {
+      "id": "yesil",
+      "name": "yeşil çizgili",
+      "colour": "#3c9a4e",
+      "image": "assets/mats/yesil.webp",
+      "line": "min_yesil"
+    }
+  ],
+  "sizes": [
+    1,
+    1.3,
+    1.6
+  ],
+  "trackLength": 6,
+  "abFirst": 3,
+  "performers": [
+    {
+      "animal": "tavsan",
+      "move": "jumping",
+      "line": "gosteri_tavsan"
+    },
+    {
+      "animal": "kedi",
+      "move": "balancing",
+      "line": "gosteri_kedi"
+    },
+    {
+      "animal": "maymun",
+      "move": "jumping",
+      "line": "gosteri_maymun"
+    },
+    {
+      "animal": "kopek",
+      "move": "jumping",
+      "line": "gosteri_kopek"
+    }
+  ]
+}

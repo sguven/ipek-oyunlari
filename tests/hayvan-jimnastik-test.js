@@ -99,6 +99,28 @@ async function unit() {
     if (rd.kind === 'home' && rd.animal === 'kus') assert(!rd.options.includes('ahir') && !rd.options.includes('in'), 'kuş turunda ahır/in');
     last = rd.animal;
   }
+
+  // Mantık: renk hiç tek ipucu değil; turlar doğru kuruluyor; örüntülerin tek doğru devamı var
+  const MR = await imp('hayvan-jimnastik/games/mantik/rounds.js');
+  const md = JSON.parse(fs.readFileSync(path.join(GAME, 'content/mantik.json'), 'utf8'));
+  assert.strictEqual(new Set(md.mats.map((m) => m.name.split(' ')[1])).size, md.mats.length, 'her rengin ayrı bir deseni olmalı');
+  for (const m of md.mats) assert(lineIds.has(m.line), 'mantık cümlesi yok: ' + m.line);
+  for (const p of md.performers) { assert(Z[p.animal], 'gösteri hayvanı yok: ' + p.animal); assert(lineIds.has(p.line)); }
+  let lastSig = null;
+  for (let i = 0; i < 900; i++) {
+    const lv = 1 + (i % 3), abW = i % 7, rd = MR.makeMantikRound(lv, md, { rnd, abWins: abW, last: lastSig });
+    assert(rd.items.length <= 4 && rd.items.length >= 3, 'seçenek sayısı ' + rd.items.length);
+    assert.strictEqual(new Set(rd.items.map((x) => x.key)).size, rd.items.length);
+    if (lv === 1) { assert.strictEqual(rd.kind, 'sort'); assert.strictEqual(rd.bins.length, 2); for (const b of rd.bins) assert.strictEqual(rd.items.filter((x) => x.mat === b).length, 2); }
+    if (lv === 2) { assert.strictEqual(rd.kind, 'size'); assert.notDeepStrictEqual(rd.items.map((x) => x.key), rd.answer, 'boy turu hazır sıralı geldi'); assert(rd.items.every((x) => x.mat === rd.mat)); }
+    if (lv === 3) {
+      assert.strictEqual(rd.kind, 'pattern'); assert.strictEqual(rd.pattern, abW < md.abFirst ? 'ab' : rd.pattern); if (abW >= md.abFirst) assert(['aab', 'abc'].includes(rd.pattern));
+      assert(rd.items.some((x) => x.mat === rd.answer)); assert.strictEqual(rd.items.length, 3);
+      assert(MR.continuations(rd.shown, rd.items.map((x) => x.mat), md.trackLength), 'örüntünün tek devamı yok: ' + JSON.stringify(rd));
+    }
+    lastSig = rd.sig;
+  }
+  assert.strictEqual(MR.firstWrong(['s0', 's2', 's1'], ['s0', 's1', 's2']), 1); assert.strictEqual(MR.firstWrong(['s0', 's1', 's2'], ['s0', 's1', 's2']), -1);
   // Dil yalnızca adı kayıtlı hayvanları kullanır
   assert(zoo.filter((a) => a.lines && a.lines.name).every((a) => !['ari', 'balik', 'kus', 'ayi', 'panda', 'sincap'].includes(a.id)));
 
@@ -158,7 +180,7 @@ async function run(browser, base, dev) {
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-2-kapilar.png`) });
 
     // hazır olmayan kapı: nazik cümle, modül yüklenmez
-    await tapEl('.door[data-game="mantik"]');
+    await tapEl('.door[data-game="yaraticilik"]');
     await page.waitForFunction(() => __hj.audio.played.at(-1) === 'kapi_yakinda', null, { timeout: 5000 }).catch(() => fails.push(`${tag}: yakında cümlesi yok`));
     check(await H(() => __hj.screen) === 'home', `${tag}: hazır olmayan kapı açıldı`);
 
@@ -166,7 +188,7 @@ async function run(browser, base, dev) {
     await tapEl('.door[data-game="dil"]');
     await page.waitForFunction(() => __hj.dil && __hj.dil.round && document.querySelectorAll('.choice').length, null, { timeout: 8000 });
     check(reqs.some((u) => /games\/dil\/index\.js/.test(u)), `${tag}: oyun modülü yüklenmedi`);
-    check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\/|content\/fen\.json/.test(u)), `${tag}: başka oyun modülü yüklendi`);
+    check(!reqs.some((u) => /games\/(fen|mantik|yaraticilik)\/|content\/(fen|mantik)\.json/.test(u)), `${tag}: başka oyun modülü yüklendi`);
     const R = () => H(() => ({ ...__hj.dil.round, mistakes: __hj.dil.mistakes, busy: __hj.dil.busy, level: __hj.ctx.level.level }));
     let r = await R();
     check(r.level === 1 && r.kind === 'sound' && r.options.length === 2, `${tag}: 1. seviye turu yanlış ${JSON.stringify(r)}`);
@@ -359,6 +381,102 @@ async function fenRun(browser, base, dev) {
   await ctx.close();
 }
 
+// Mantık oyunu: renge göre ayırma (ipucu basamakları), boy sırası (yanlışta hayvan durup düşünür), AB ve AAB/ABC örüntüsü
+async function mantikRun(browser, base, dev) {
+  const tag = dev.name + '/mantik', shot = (n) => page.screenshot({ path: path.join(OUT, `hj-${dev.name}-mantik-${n}.png`) });
+  const ctx = await browser.newContext({ viewport: { width: dev.width, height: dev.height }, hasTouch: dev.mobile, isMobile: dev.mobile, locale: 'tr-TR' });
+  const page = await ctx.newPage(), errs = [];
+  page.on('pageerror', (e) => errs.push(String(e)));
+  page.on('console', (m) => { if (m.type() === 'error' && !/404|Failed to load resource/.test(m.text())) errs.push(m.text()); });
+  const H = (fn, arg) => page.evaluate(fn, arg);
+  const tapEl = async (sel) => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error('görünmüyor: ' + sel); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); };
+  const R = () => H(() => ({ ...__hj.mantik.round, mistakes: __hj.mantik.mistakes, level: __hj.ctx.level.level }));
+  const J = () => H(() => JSON.stringify(__hj.mantik.round));
+  const next = async (prev) => { await page.waitForFunction((p) => __hj.mantik && __hj.mantik.round && !__hj.mantik.busy && JSON.stringify(__hj.mantik.round) !== p && document.querySelector('.tray .mat'), prev, { timeout: 25000 }); return R(); };
+  const drag = (key, sel) => H(([key, sel]) => {
+    const m = document.querySelector(`.tray .mat[data-key="${key}"]`), t = document.querySelector(sel).getBoundingClientRect(), a = m.getBoundingClientRect();
+    const ev = (type, x, y) => m.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, clientX: x, clientY: y, pointerType: 'touch' }));
+    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = t.left + t.width / 2, y1 = t.top + t.height / 2;
+    ev('pointerdown', x0, y0); for (let i = 1; i <= 6; i++) ev('pointermove', x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6); ev('pointerup', x1, y1);
+  }, [key, sel]);
+  const played = (fn, arg, t = 15000) => page.waitForFunction(fn, arg, { timeout: t });
+  const solve = async (r) => {
+    if (r.kind === 'sort') for (const it of r.items) { await tapEl(`.tray .mat[data-key="${it.key}"]`); await tapEl(`.bin[data-mat="${it.mat}"]`); }
+    else if (r.kind === 'size') for (const k of r.answer) await tapEl(`.tray .mat[data-key="${k}"]`);
+    else await tapEl(`.tray .mat[data-mat="${r.answer}"]`);
+  };
+  const fits = async (where) => { const bad = await H(() => { const out = []; if (document.documentElement.scrollWidth > innerWidth + 1 || document.documentElement.scrollHeight > innerHeight + 1) out.push('sayfa taşıyor');
+    for (const e of document.querySelectorAll('.tray .mat,.bin,.slot:not(.fixed)')) { const b = e.getBoundingClientRect(); if (b.width < 95 || b.height < 95) out.push(e.className + ' küçük ' + Math.round(b.width) + 'x' + Math.round(b.height));
+      if (b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1) out.push(e.className + ' ekran dışında'); } return [...new Set(out)]; }); bad.forEach((m) => fails.push(`${tag}: ${where}: ${m}`)); };
+  try {
+    await page.goto(base + '/hayvan-jimnastik/'); await page.waitForFunction(() => window.__hj && __hj.ready);
+    await tapEl('#startBtn'); await page.waitForFunction(() => __hj.screen === 'home');
+    await tapEl('.door[data-game="mantik"]');
+    await page.waitForFunction(() => __hj.mantik && __hj.mantik.round && document.querySelector('.tray .mat'), null, { timeout: 8000 });
+    let r = await R();
+    check(r.kind === 'sort' && r.items.length === 4 && await page.locator('.bin').count() === 2, `${tag}: 1. seviye turu yanlış ${JSON.stringify(r)}`);
+    await played(() => __hj.audio.played.includes('mantik_giris') && __hj.audio.played.includes('renk_giris')).catch(() => fails.push(`${tag}: giriş/yönerge yok`));
+    await sleep(300); await fits('ayırma'); await shot('1-ayirma');
+    // yanlış 1 (dokun-dokun): minderin adı + tekrar; yanlış 2 (sürükle): doğru kutu parlar; yanlış 3: gösterim
+    const it = r.items[0], wrongBin = r.bins.find((b) => b !== it.mat);
+    await tapEl(`.tray .mat[data-key="${it.key}"]`); await tapEl(`.bin[data-mat="${wrongBin}"]`);
+    await played((m) => __hj.audio.played.includes('min_' + m), it.mat, 5000).catch(() => fails.push(`${tag}: yanlışta minderin adı yok`));
+    await played(() => __hj.audio.played.some((p) => p.startsWith('tekrar_')), null, 8000).catch(() => fails.push(`${tag}: tekrar cümlesi yok`));
+    await drag(it.key, `.bin[data-mat="${wrongBin}"]`);
+    check(await page.locator(`.bin[data-mat="${it.mat}"].clue`).count() === 1, `${tag}: 2. yanlışta ipucu yok`);
+    check(await page.locator(`.tray .mat[data-key="${it.key}"]`).count() === 1, `${tag}: yanlış kutuya bırakılan minder tepsiye dönmedi`);
+    await tapEl(`.tray .mat[data-key="${it.key}"]`); await tapEl(`.bin[data-mat="${wrongBin}"]`);
+    check(await page.locator(`.bin[data-mat="${it.mat}"].demo`).count() === 1 && await page.locator(`.bin.dim`).count() === 1, `${tag}: 3. yanlışta gösterim yok`);
+    await shot('2-gosterim');
+    await drag(it.key, `.bin[data-mat="${it.mat}"]`);
+    check(await page.locator(`.bin[data-mat="${it.mat}"] .stack .mat`).count() === 1, `${tag}: sürükleyerek koyulamadı`);
+    for (const x of r.items.slice(1)) { await tapEl(`.tray .mat[data-key="${x.key}"]`); await tapEl(`.bin[data-mat="${x.mat}"]`); }
+    await played(() => __hj.audio.played.some((p) => p.startsWith('pist_hazir_')) && __hj.audio.played.some((p) => p.startsWith('gosteri_'))).catch(() => fails.push(`${tag}: pist hazır + gösteri cümlesi yok`));
+    await sleep(400); await shot('3-gosteri');
+    // 5 başarı: boy sırası
+    for (let i = 0; i < 5; i++) { r = await next(await J()); await solve(r); }
+    r = await next(await J());
+    check(r.kind === 'size' && r.level === 2 && r.items.length === 3, `${tag}: 5 başarıdan sonra boy turu yok ${JSON.stringify(r)}`);
+    await sleep(300); await fits('boy'); await shot('4-boy');
+    // yanlış sıra: tepsideki karışık sırayla diz, hayvan durur ve düşünür, minderler geri döner
+    for (const x of r.items) await tapEl(`.tray .mat[data-key="${x.key}"]`);
+    await played(() => __hj.audio.played.some((p) => p.startsWith('sasirdi_')), null, 10000).catch(() => fails.push(`${tag}: yanlış sırada şaşırma cümlesi yok`));
+    check(await H(() => __hj.mantik.view && ['thinking', 'idle'].includes(__hj.mantik.view.pose)), `${tag}: hayvan durup düşünmedi`);
+    check(await H(() => !document.querySelector('.walker.fall, .fall')), `${tag}: düşme yok olmalı`);
+    await shot('5-sasirdi');
+    await page.waitForFunction(() => !__hj.mantik.busy, null, { timeout: 8000 });
+    check(await page.locator('.tray .mat').count() >= 1, `${tag}: yanlış minderler tepsiye dönmedi`);
+    // kalan doğru sıra
+    const g0 = await H(() => __hj.audio.played.filter((p) => p.startsWith('gosteri_')).length);
+    const placedNow = await H(() => __hj.mantik.placed);
+    for (const k of r.answer) if (!placedNow.includes(k)) await tapEl(`.tray .mat[data-key="${k}"]`);
+    await played((n) => __hj.audio.played.filter((p) => p.startsWith('gosteri_')).length > n, g0, 20000).catch(() => fails.push(`${tag}: boy turu tamamlanmadı`));
+    // 3. seviye: önce AB
+    await H(() => { __hj.ctx.level.level = 3; __hj.store.game('mantik').abWins = 0; });
+    r = await next(await J()); if (r.kind !== 'pattern') { await solve(r); r = await next(await J()); }
+    check(r.kind === 'pattern' && r.pattern === 'ab' && r.items.length === 3, `${tag}: AB örüntüsü yok ${JSON.stringify(r)}`);
+    await played(() => __hj.audio.played.includes('oruntu_giris')).catch(() => fails.push(`${tag}: örüntü yönergesi yok`));
+    await sleep(300); await fits('örüntü'); await shot('6-oruntu-ab');
+    const wc = r.items.find((x) => x.mat !== r.answer);
+    await tapEl(`.tray .mat[data-key="${wc.key}"]`);
+    await played((n) => __hj.audio.played.filter((p) => p.startsWith('sasirdi_')).length > n, 1, 10000).catch(() => fails.push(`${tag}: örüntüde şaşırma yok`));
+    await page.waitForFunction(() => !__hj.mantik.busy && document.querySelectorAll('.tray .mat').length === 3, null, { timeout: 8000 }).catch(() => fails.push(`${tag}: yanlış seçim geri dönmedi`));
+    await tapEl(`.tray .mat[data-mat="${r.answer}"]`);
+    // AB yeterince başarılınca AAB / ABC
+    await H(() => { __hj.store.game('mantik').abWins = 5; });
+    r = await next(await J());
+    check(r.kind === 'pattern' && ['aab', 'abc'].includes(r.pattern), `${tag}: AAB/ABC örüntüsü yok ${JSON.stringify(r)}`);
+    await sleep(300); await shot('7-oruntu-' + r.pattern);
+    const g1 = await H(() => __hj.audio.played.filter((p) => p.startsWith('gosteri_')).length);
+    await solve(r);
+    await played((n) => __hj.audio.played.filter((p) => p.startsWith('gosteri_')).length > n, g1, 20000).catch(() => fails.push(`${tag}: örüntü turu tamamlanmadı`));
+    check(await H(() => __hj.audio.maxConcurrentVoice) <= 1, `${tag}: konuşmalar üst üste bindi`);
+    await tapEl('#homeBtn'); await page.waitForFunction(() => __hj.screen === 'home' && !__hj.mantik, null, { timeout: 3000 }).catch(() => fails.push(`${tag}: eve dönüşte oyun kapanmadı`));
+    check(!errs.length, `${tag}: sayfa hataları: ${errs.join(' | ')}`);
+  } catch (e) { fails.push(`${tag}: ${e.message}`); await shot('hata').catch(() => {}); }
+  await ctx.close();
+}
+
 async function reducedMotion(browser, base) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
@@ -379,7 +497,7 @@ async function offline(browser, base) {
   const page = await ctx.newPage();
   await page.goto(base + '/hayvan-jimnastik/?sw'); await page.waitForFunction(() => window.__hj && __hj.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
-  await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return !!(await c.match('audio/tr/bitis.mp3')) && !!(await c.match('games/dil/index.js')) && !!(await c.match('games/fen/rounds.js')) && !!(await c.match('content/fen.json')); }, null, { timeout: 20000 })
+  await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return !!(await c.match('audio/tr/bitis.mp3')) && !!(await c.match('games/dil/index.js')) && !!(await c.match('games/fen/rounds.js')) && !!(await c.match('content/fen.json')) && !!(await c.match('content/mantik.json')); }, null, { timeout: 20000 })
     .catch(() => fails.push('çevrimdışı: dosyalar önbelleğe alınmadı'));
   await ctx.setOffline(true);
   await page.reload(); await page.waitForFunction(() => window.__hj && __hj.ready, null, { timeout: 10000 }).catch(() => fails.push('çevrimdışı: sayfa açılmadı'));
@@ -395,7 +513,7 @@ async function offline(browser, base) {
   await unit();
   const srv = await serve(), base = 'http://localhost:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--autoplay-policy=user-gesture-required'] });
-  for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); }
+  for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); await mantikRun(browser, base, dev); }
   if (!ONLY) { await reducedMotion(browser, base); await offline(browser, base); }
   await browser.close(); srv.close();
   if (fails.length) { console.log('BAŞARISIZ:\n- ' + fails.join('\n- ')); process.exit(1); }

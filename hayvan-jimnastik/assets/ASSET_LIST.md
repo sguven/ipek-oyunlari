@@ -120,6 +120,10 @@ Bu dosya `tools/hayvan-jimnastik-gorseller.py` ile `assets/manifest.json` dosyas
 | `assets/foods/findik.webp` | image | 768x768 | hayır | kart | placeholder | - |
 | `assets/foods/ot.webp` | image | 768x768 | hayır | kart | placeholder | - |
 | `assets/foods/balik_yem.webp` | image | 768x768 | hayır | kart | placeholder | - |
+| `assets/mats/kirmizi.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
+| `assets/mats/mavi.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
+| `assets/mats/sari.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
+| `assets/mats/yesil.webp` | image | 768x768 | evet | minder (üstten) | placeholder | - |
 
 ## Hazır istemler
 
@@ -771,4 +775,28 @@ Square picture card: A fresh bundle of green meadow grass and clover. Clear sing
 
 ```
 Square picture card: A single fresh silvery river salmon, whole, as bear food, natural not gory. Clear single subject, readable at small size, soft natural light. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/mats/kirmizi.webp`
+
+```
+A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in red with a large white heart printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/mats/mavi.webp`
+
+```
+A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in blue with a large white five-pointed star printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/mats/sari.webp`
+
+```
+A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in sunny yellow with evenly spaced round white polka dots printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
+```
+
+### `assets/mats/yesil.webp`
+
+```
+A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in green with broad white diagonal stripes printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour. Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.
 ```
