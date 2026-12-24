@@ -608,7 +608,7 @@ async function offline(browser, base) {
   const srv = await serve(), base = 'http://localhost:' + srv.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--autoplay-policy=user-gesture-required'] });
   for (const dev of DEVICES) { console.log('  ' + dev.name); await run(browser, base, dev); await fenRun(browser, base, dev); await mantikRun(browser, base, dev); await yarRun(browser, base, dev); }
-  if (!ONLY) { await reducedMotion(browser, base); await offline(browser, base); }
+  if (!ONLY || ONLY === 'ek') { await reducedMotion(browser, base); await offline(browser, base); }
   await browser.close(); srv.close();
   if (fails.length) { console.log('BAŞARISIZ:\n- ' + fails.join('\n- ')); process.exit(1); }
   console.log('Hayvan Jimnastik Okulu: bütün testler geçti');
