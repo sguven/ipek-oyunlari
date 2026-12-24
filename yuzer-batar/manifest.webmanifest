@@ -1,0 +1,30 @@
+{
+  "name": "Yüzer mi, Batar mı?",
+  "short_name": "Yüzer mi, Batar mı?",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#d7f3ff",
+  "theme_color": "#d7f3ff",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

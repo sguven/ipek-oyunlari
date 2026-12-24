@@ -1,0 +1,42 @@
+/* every sentence of the game, by id. A changed Turkish sentence needs a new clip: tools/ses-anne.py duygular "Cümle." */
+const LINES={
+tr:{
+  hello:'Merhaba İpek! Arkadaşların bugün neler hissediyor? Haydi bakalım!',
+  find_mutlu:'Kim mutlu? Mutlu olana dokun.',find_uzgun:'Kim üzgün? Üzgün olana dokun.',find_kizgin:'Kim kızgın? Kızgın olana dokun.',
+  find_saskin:'Kim şaşırmış? Şaşırmış olana dokun.',find_korkmus:'Kim korkmuş? Korkmuş olana dokun.',find_uykulu:'Kimin uykusu gelmiş? Ona dokun.',
+  is_mutlu:'Bu arkadaşımız mutlu. Bak, gülümsüyor!',is_uzgun:'Bu arkadaşımız üzgün. Gözünden yaş geliyor.',is_kizgin:'Bu arkadaşımız kızgın. Kaşlarını çatmış.',
+  is_saskin:'Bu arkadaşımız şaşırmış. Ağzı kocaman açık.',is_korkmus:'Bu arkadaşımız korkmuş. Tir tir titriyor.',is_uykulu:'Bu arkadaşımızın uykusu gelmiş. Gözleri kapanıyor.',
+  st_balon:'Tavşanın balonu patladı. Tavşan şimdi nasıl hissediyor?',ok_balon:'Evet, tavşan üzüldü. Ona sarılalım! Tavşana dokun.',end_balon:'Sarılınca içi ısındı. Teşekkürler İpek!',
+  st_hediye:'Kediye bir hediye geldi! Kedi şimdi nasıl hissediyor?',ok_hediye:'Evet, kedi çok mutlu! Hediyeyi açalım. Kutuya dokun.',end_hediye:'Kutudan yumuşacık bir yumak çıktı!',
+  st_kule:'Köpeğin kulesi yıkıldı, kaşlarını çattı. Nasıl hissediyor?',ok_kule:'Evet, köpek kızdı. Derin nefes almak iyi gelir.',
+  breatheIn:'Balona basılı tut ve derin nefes al.',breatheOut:'Şimdi bırak, yavaşça nefes ver.',end_kule:'Köpek sakinleşti. Kuleyi yeniden yaptı!',
+  st_gok:'Gök gürledi, ayı tir tir titriyor. Nasıl hissediyor?',ok_gok:'Evet, ayı korktu. Işığı yakalım. Lambaya dokun.',end_gok:'Işık yandı, ayının korkusu geçti!',
+  st_gece:'Gece oldu, kurbağa esniyor. Nasıl hissediyor?',ok_gece:'Evet, uykusu geldi. Üstünü örtelim. Battaniyeye dokun.',end_gece:'Kurbağa mışıl mışıl uyudu. İyi geceler!',
+  look:'Bir daha bakalım.',
+  make:'Şimdi aynada yüz yapalım!',
+  mouth_mutlu:'Mutlu bir yüz yapalım. Hangi ağız mutlu?',mouth_uzgun:'Üzgün bir yüz yapalım. Hangi ağız üzgün?',mouth_kizgin:'Kızgın bir yüz yapalım. Hangi ağız kızgın?',mouth_saskin:'Şaşkın bir yüz yapalım. Hangi ağız şaşkın?',
+  eyes:'Peki, hangi gözler ona uyar?',
+  face_mutlu:'İşte mutlu bir yüz! Sen de gülümse!',face_uzgun:'İşte üzgün bir yüz! Sen de yapabilir misin?',face_kizgin:'İşte kızgın bir yüz! Sen de kaşlarını çat!',face_saskin:'İşte şaşkın bir yüz! Sen de ağzını kocaman aç!',
+  end:'Bütün duygular normaldir. Ne hissettiğini bana hep anlatabilirsin.',
+  good1:'Aferin!',good2:'Harika!',good3:'Çok güzel!',good4:'Süpersin!'
+},
+en:{
+  hello:"Hi Ipek! How are your friends feeling today? Let's see!",
+  find_mutlu:'Who is happy? Tap the happy one.',find_uzgun:'Who is sad? Tap the sad one.',find_kizgin:'Who is angry? Tap the angry one.',
+  find_saskin:'Who is surprised? Tap the surprised one.',find_korkmus:'Who is scared? Tap the scared one.',find_uykulu:'Who is sleepy? Tap the sleepy one.',
+  is_mutlu:'This friend is happy. Look at that smile!',is_uzgun:'This friend is sad. There is a tear.',is_kizgin:'This friend is angry. Look at those eyebrows.',
+  is_saskin:'This friend is surprised. The mouth is wide open.',is_korkmus:'This friend is scared and shaking.',is_uykulu:'This friend is sleepy. The eyes are closing.',
+  st_balon:"The bunny's balloon popped. How does the bunny feel now?",ok_balon:"Yes, the bunny is sad. Let's give a hug! Tap the bunny.",end_balon:'The hug made the bunny feel warm. Thank you Ipek!',
+  st_hediye:'The cat got a present! How does the cat feel now?',ok_hediye:"Yes, the cat is very happy! Let's open the present. Tap the box.",end_hediye:'There was a soft ball of yarn in the box!',
+  st_kule:"The dog's tower fell down and the dog is frowning. How does the dog feel?",ok_kule:'Yes, the dog is angry. Taking a deep breath helps.',
+  breatheIn:'Press and hold the balloon and breathe in deeply.',breatheOut:'Now let go and breathe out slowly.',end_kule:'The dog calmed down and built the tower again!',
+  st_gok:'There was thunder and the bear is shaking. How does the bear feel?',ok_gok:"Yes, the bear is scared. Let's turn on the light. Tap the lamp.",end_gok:'The light is on and the bear is not scared any more!',
+  st_gece:'It is night and the frog is yawning. How does the frog feel?',ok_gece:"Yes, the frog is sleepy. Let's tuck the frog in. Tap the blanket.",end_gece:'The frog is fast asleep. Good night!',
+  look:"Let's look again.",
+  make:"Now let's make faces in the mirror!",
+  mouth_mutlu:"Let's make a happy face. Which mouth is happy?",mouth_uzgun:"Let's make a sad face. Which mouth is sad?",mouth_kizgin:"Let's make an angry face. Which mouth is angry?",mouth_saskin:"Let's make a surprised face. Which mouth is surprised?",
+  eyes:'And which eyes go with it?',
+  face_mutlu:'Here is a happy face! You smile too!',face_uzgun:'Here is a sad face! Can you make one too?',face_kizgin:'Here is an angry face! You frown too!',face_saskin:'Here is a surprised face! Open your mouth wide!',
+  end:'All feelings are okay. You can always tell me how you feel.',
+  good1:'Great job!',good2:'Wonderful!',good3:'Well done!',good4:'Super!'
+}};
