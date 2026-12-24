@@ -3,19 +3,107 @@
   "animals": [
     {
       "id": "tavsan",
-      "question": "soru_tavsan"
+      "question": "soru_tavsan",
+      "anchors": {
+        "kurdele": {
+          "x": 50,
+          "y": 24,
+          "w": 26
+        },
+        "tac": {
+          "x": 50,
+          "y": 25,
+          "w": 26
+        },
+        "pelerin": {
+          "x": 52,
+          "y": 70,
+          "w": 56
+        },
+        "papyon": {
+          "x": 52,
+          "y": 47,
+          "w": 20
+        }
+      }
     },
     {
       "id": "kedi",
-      "question": "soru_kedi"
+      "question": "soru_kedi",
+      "anchors": {
+        "kurdele": {
+          "x": 80,
+          "y": 20,
+          "w": 22
+        },
+        "tac": {
+          "x": 79,
+          "y": 20,
+          "w": 22
+        },
+        "pelerin": {
+          "x": 52,
+          "y": 56,
+          "w": 50
+        },
+        "papyon": {
+          "x": 78,
+          "y": 47,
+          "w": 18
+        }
+      }
     },
     {
       "id": "maymun",
-      "question": "soru_maymun"
+      "question": "soru_maymun",
+      "anchors": {
+        "kurdele": {
+          "x": 74,
+          "y": 17,
+          "w": 22
+        },
+        "tac": {
+          "x": 73,
+          "y": 17,
+          "w": 22
+        },
+        "pelerin": {
+          "x": 45,
+          "y": 64,
+          "w": 48
+        },
+        "papyon": {
+          "x": 74,
+          "y": 55,
+          "w": 18
+        }
+      }
     },
     {
       "id": "ayi",
-      "question": "soru_ayi"
+      "question": "soru_ayi",
+      "anchors": {
+        "kurdele": {
+          "x": 50,
+          "y": 20,
+          "w": 26
+        },
+        "tac": {
+          "x": 50,
+          "y": 21,
+          "w": 28
+        },
+        "pelerin": {
+          "x": 50,
+          "y": 74,
+          "w": 62
+        },
+        "papyon": {
+          "x": 50,
+          "y": 53,
+          "w": 24
+        }
+      }
     }
   ],
   "outfits": [

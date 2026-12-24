@@ -16,8 +16,7 @@
         "happy": "assets/animals/kedi/happy.webp",
         "thinking": "assets/animals/kedi/thinking.webp",
         "jumping": "assets/animals/kedi/jumping.webp",
-        "balancing": "assets/animals/kedi/balancing.webp",
-        "blink": "assets/animals/kedi/blink.webp"
+        "balancing": "assets/animals/kedi/balancing.webp"
       },
       "sound": "assets/sounds/kedi.mp3",
       "move": "balancing",
@@ -41,8 +40,7 @@
         "happy": "assets/animals/kopek/happy.webp",
         "thinking": "assets/animals/kopek/thinking.webp",
         "jumping": "assets/animals/kopek/jumping.webp",
-        "balancing": "assets/animals/kopek/balancing.webp",
-        "blink": "assets/animals/kopek/blink.webp"
+        "balancing": "assets/animals/kopek/balancing.webp"
       },
       "sound": "assets/sounds/kopek.mp3",
       "move": "jumping",
@@ -66,8 +64,7 @@
         "happy": "assets/animals/inek/happy.webp",
         "thinking": "assets/animals/inek/thinking.webp",
         "jumping": "assets/animals/inek/jumping.webp",
-        "balancing": "assets/animals/inek/balancing.webp",
-        "blink": "assets/animals/inek/blink.webp"
+        "balancing": "assets/animals/inek/balancing.webp"
       },
       "sound": "assets/sounds/inek.mp3",
       "move": "balancing",
@@ -91,8 +88,7 @@
         "happy": "assets/animals/tavsan/happy.webp",
         "thinking": "assets/animals/tavsan/thinking.webp",
         "jumping": "assets/animals/tavsan/jumping.webp",
-        "balancing": "assets/animals/tavsan/balancing.webp",
-        "blink": "assets/animals/tavsan/blink.webp"
+        "balancing": "assets/animals/tavsan/balancing.webp"
       },
       "sound": "assets/sounds/tavsan.mp3",
       "move": "jumping",
@@ -118,8 +114,7 @@
         "happy": "assets/animals/kuzu/happy.webp",
         "thinking": "assets/animals/kuzu/thinking.webp",
         "jumping": "assets/animals/kuzu/jumping.webp",
-        "balancing": "assets/animals/kuzu/balancing.webp",
-        "blink": "assets/animals/kuzu/blink.webp"
+        "balancing": "assets/animals/kuzu/balancing.webp"
       },
       "sound": "assets/sounds/kuzu.mp3",
       "move": "jumping",
@@ -143,8 +138,7 @@
         "happy": "assets/animals/ordek/happy.webp",
         "thinking": "assets/animals/ordek/thinking.webp",
         "jumping": "assets/animals/ordek/jumping.webp",
-        "balancing": "assets/animals/ordek/balancing.webp",
-        "blink": "assets/animals/ordek/blink.webp"
+        "balancing": "assets/animals/ordek/balancing.webp"
       },
       "sound": "assets/sounds/ordek.mp3",
       "move": "balancing",
@@ -168,8 +162,7 @@
         "happy": "assets/animals/maymun/happy.webp",
         "thinking": "assets/animals/maymun/thinking.webp",
         "jumping": "assets/animals/maymun/jumping.webp",
-        "balancing": "assets/animals/maymun/balancing.webp",
-        "blink": "assets/animals/maymun/blink.webp"
+        "balancing": "assets/animals/maymun/balancing.webp"
       },
       "sound": "assets/sounds/maymun.mp3",
       "move": "jumping",
@@ -193,8 +186,7 @@
         "happy": "assets/animals/fil/happy.webp",
         "thinking": "assets/animals/fil/thinking.webp",
         "jumping": "assets/animals/fil/jumping.webp",
-        "balancing": "assets/animals/fil/balancing.webp",
-        "blink": "assets/animals/fil/blink.webp"
+        "balancing": "assets/animals/fil/balancing.webp"
       },
       "sound": "assets/sounds/fil.mp3",
       "move": "balancing",
@@ -217,8 +209,7 @@
         "happy": "assets/animals/ari/happy.webp",
         "thinking": "assets/animals/ari/thinking.webp",
         "jumping": "assets/animals/ari/jumping.webp",
-        "balancing": "assets/animals/ari/balancing.webp",
-        "blink": "assets/animals/ari/blink.webp"
+        "balancing": "assets/animals/ari/balancing.webp"
       },
       "move": "jumping",
       "lines": {}
@@ -231,8 +222,7 @@
         "happy": "assets/animals/balik/happy.webp",
         "thinking": "assets/animals/balik/thinking.webp",
         "jumping": "assets/animals/balik/jumping.webp",
-        "balancing": "assets/animals/balik/balancing.webp",
-        "blink": "assets/animals/balik/blink.webp"
+        "balancing": "assets/animals/balik/balancing.webp"
       },
       "move": "jumping",
       "lines": {}
@@ -245,8 +235,7 @@
         "happy": "assets/animals/kus/happy.webp",
         "thinking": "assets/animals/kus/thinking.webp",
         "jumping": "assets/animals/kus/jumping.webp",
-        "balancing": "assets/animals/kus/balancing.webp",
-        "blink": "assets/animals/kus/blink.webp"
+        "balancing": "assets/animals/kus/balancing.webp"
       },
       "move": "balancing",
       "lines": {}
@@ -259,8 +248,7 @@
         "happy": "assets/animals/ayi/happy.webp",
         "thinking": "assets/animals/ayi/thinking.webp",
         "jumping": "assets/animals/ayi/jumping.webp",
-        "balancing": "assets/animals/ayi/balancing.webp",
-        "blink": "assets/animals/ayi/blink.webp"
+        "balancing": "assets/animals/ayi/balancing.webp"
       },
       "move": "balancing",
       "lines": {}
@@ -273,8 +261,7 @@
         "happy": "assets/animals/panda/happy.webp",
         "thinking": "assets/animals/panda/thinking.webp",
         "jumping": "assets/animals/panda/jumping.webp",
-        "balancing": "assets/animals/panda/balancing.webp",
-        "blink": "assets/animals/panda/blink.webp"
+        "balancing": "assets/animals/panda/balancing.webp"
       },
       "move": "balancing",
       "lines": {}
@@ -287,8 +274,7 @@
         "happy": "assets/animals/sincap/happy.webp",
         "thinking": "assets/animals/sincap/thinking.webp",
         "jumping": "assets/animals/sincap/jumping.webp",
-        "balancing": "assets/animals/sincap/balancing.webp",
-        "blink": "assets/animals/sincap/blink.webp"
+        "balancing": "assets/animals/sincap/balancing.webp"
       },
       "move": "jumping",
       "lines": {}

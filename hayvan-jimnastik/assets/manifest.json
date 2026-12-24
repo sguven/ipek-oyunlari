@@ -12,27 +12,11 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, sitting calmly on all four paws, ears up, looking at the viewer, mouth closed.",
    "notes": "Kabuk bunu nefes alma ve göz kırpma ile canlandırır."
-  },
-  {
-   "file": "assets/animals/tavsan/blink.webp",
-   "type": "image",
-   "label": "tavşan",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical.",
-   "notes": "Idle ile piksel piksel aynı kadraj olmalı; göz kırpma için bir anlığına gösterilir."
   },
   {
    "file": "assets/animals/tavsan/happy.webp",
@@ -44,9 +28,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, sitting a little more upright, ears perked high, bright eyes, nose twitching, clearly content."
   },
   {
@@ -59,9 +43,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, one ear turned, curious attentive look, sitting still.",
    "notes": "Yanlış sıralamada 'şaşkın' bakış için de kullanılır; asla üzgün ya da korkmuş görünmemeli."
   },
@@ -75,9 +59,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop (a 'binky'), body stretched, hind legs extended behind, front paws tucked, ears up, all paws off the ground.",
    "notes": "Kabuk zıplamayı yukarı-aşağı hareket ve ezilip uzama ile ekler; görsel havadaki anı göstermeli."
   },
@@ -91,9 +75,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing with all four paws on a low padded wooden gymnastics balance beam (beam included in the image, cut off at both edges), focused calm expression.",
    "notes": "Gerçek tavşan anatomisine uygun: tek ayak üstünde değil, dört pati alçak kirişte."
   },
@@ -107,9 +91,9 @@
     1600
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A sunlit children's gymnastics hall, wide landscape view at a 4-year-old's eye level: honey-coloured wooden floor, soft blue and peach foam mats, a low padded balance beam, a small trampoline, wall bars, tall windows with warm sunlight and gentle dust motes, plants in the corners; empty of people and animals, calm and tidy, lots of open floor space in the lower middle third for characters.",
    "notes": "Karakterler üstüne yerleşir; orta-alt bölge boş kalmalı. Dikey ekranda ortadan kırpılır.",
    "size_role": "background"
@@ -124,9 +108,9 @@
     1024
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Portrait picture card: an arched wooden door in the gym hall, slightly open, a curious rabbit and a cat peeking out of it together. Clear single focal point, readable at small size."
   },
   {
@@ -139,9 +123,9 @@
     1024
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Portrait picture card: an arched wooden door opening onto a sunny meadow with a beehive, a pond and a forest edge, a bear cub and a bee visible. Clear single focal point, readable at small size."
   },
   {
@@ -154,9 +138,9 @@
     1024
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Portrait picture card: an arched wooden door with three soft gymnastics mats of different sizes, colours and textures (striped, dotted, plain) stacked beside it, a monkey sitting on top. Clear single focal point, readable at small size."
   },
   {
@@ -169,9 +153,9 @@
     1024
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Portrait picture card: an arched wooden door framed by a small red theatre curtain and warm spotlights, a duckling standing on the little stage. Clear single focal point, readable at small size."
   },
   {
@@ -215,25 +199,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/kedi/blink.webp",
-   "type": "image",
-   "label": "kedi",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/kedi/happy.webp",
@@ -245,9 +214,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -260,9 +229,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -275,9 +244,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -290,9 +259,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -316,25 +285,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/kopek/blink.webp",
-   "type": "image",
-   "label": "köpek",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/kopek/happy.webp",
@@ -346,9 +300,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -361,9 +315,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -376,9 +330,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -391,9 +345,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -417,25 +371,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/inek/blink.webp",
-   "type": "image",
-   "label": "inek",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/inek/happy.webp",
@@ -447,9 +386,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -462,9 +401,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -477,9 +416,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -492,9 +431,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -518,25 +457,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/kuzu/blink.webp",
-   "type": "image",
-   "label": "kuzu",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/kuzu/happy.webp",
@@ -548,9 +472,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -563,9 +487,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -578,9 +502,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -593,9 +517,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -619,25 +543,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/ordek/blink.webp",
-   "type": "image",
-   "label": "ördek",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/ordek/happy.webp",
@@ -649,9 +558,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -664,9 +573,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -679,9 +588,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -694,9 +603,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -719,25 +628,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/maymun/blink.webp",
-   "type": "image",
-   "label": "maymun",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/maymun/happy.webp",
@@ -749,9 +643,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -764,9 +658,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -779,9 +673,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -794,9 +688,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -819,25 +713,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
-  },
-  {
-   "file": "assets/animals/fil/blink.webp",
-   "type": "image",
-   "label": "fil",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/fil/happy.webp",
@@ -849,9 +728,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
   },
   {
@@ -864,9 +743,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
   },
   {
@@ -879,9 +758,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
   },
   {
@@ -894,9 +773,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
   },
   {
@@ -919,9 +798,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
   },
   {
@@ -934,9 +813,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
   },
   {
@@ -949,9 +828,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
   },
   {
@@ -964,9 +843,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
   },
   {
@@ -979,25 +858,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
-  },
-  {
-   "file": "assets/animals/ari/blink.webp",
-   "type": "image",
-   "label": "arı",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/balik/idle.webp",
@@ -1009,9 +873,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
   },
   {
@@ -1024,9 +888,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
   },
   {
@@ -1039,9 +903,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
   },
   {
@@ -1054,9 +918,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
   },
   {
@@ -1069,25 +933,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
-  },
-  {
-   "file": "assets/animals/balik/blink.webp",
-   "type": "image",
-   "label": "balık",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/kus/idle.webp",
@@ -1099,9 +948,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
   },
   {
@@ -1114,9 +963,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
   },
   {
@@ -1129,9 +978,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
   },
   {
@@ -1144,9 +993,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
   },
   {
@@ -1159,25 +1008,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
-  },
-  {
-   "file": "assets/animals/kus/blink.webp",
-   "type": "image",
-   "label": "kuş",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/ayi/idle.webp",
@@ -1189,9 +1023,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
   },
   {
@@ -1204,9 +1038,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
   },
   {
@@ -1219,9 +1053,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
   },
   {
@@ -1234,9 +1068,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
   },
   {
@@ -1249,25 +1083,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
-  },
-  {
-   "file": "assets/animals/ayi/blink.webp",
-   "type": "image",
-   "label": "ayı",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/panda/idle.webp",
@@ -1279,9 +1098,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
   },
   {
@@ -1294,9 +1113,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
   },
   {
@@ -1309,9 +1128,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
   },
   {
@@ -1324,9 +1143,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
   },
   {
@@ -1339,25 +1158,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
-  },
-  {
-   "file": "assets/animals/panda/blink.webp",
-   "type": "image",
-   "label": "panda",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/animals/sincap/idle.webp",
@@ -1369,9 +1173,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
   },
   {
@@ -1384,9 +1188,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
   },
   {
@@ -1399,9 +1203,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
   },
   {
@@ -1414,9 +1218,9 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
   },
   {
@@ -1429,25 +1233,10 @@
     1024
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
-  },
-  {
-   "file": "assets/animals/sincap/blink.webp",
-   "type": "image",
-   "label": "sincap",
-   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
-   "size": [
-    1024,
-    1024
-   ],
-   "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
-   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
   },
   {
    "file": "assets/places/kovan.webp",
@@ -1459,9 +1248,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A traditional wooden beehive box on a sunny meadow edge, bees around the entrance, wildflowers. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1474,9 +1263,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A calm clear turquoise Mediterranean sea seen half above and half below the waterline, sunlight rays and sandy bottom. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1489,9 +1278,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A clean, friendly wooden farm barn interior with fresh straw, open door and warm light. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1504,9 +1293,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A small round bird nest woven from twigs, dry grass and feathers on a tree branch, with three small eggs. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1519,9 +1308,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: The entrance of a dry, cozy bear den dug under tree roots on a forested hillside, soft moss, not dark or scary. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1534,9 +1323,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A fresh bundle of green bamboo stalks with leaves. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1549,9 +1338,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A small heap of whole hazelnuts, some in green husks, some cracked open. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1564,9 +1353,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A fresh bundle of green meadow grass and clover. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1579,9 +1368,9 @@
     768
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card: A single fresh silvery river salmon, whole, as bear food, natural not gory. Clear single subject, readable at small size, soft natural light."
   },
   {
@@ -1594,9 +1383,9 @@
     768
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in red with a large white heart printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
   },
   {
@@ -1609,9 +1398,9 @@
     768
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in blue with a large white five-pointed star printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
   },
   {
@@ -1624,9 +1413,9 @@
     768
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in sunny yellow with evenly spaced round white polka dots printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
   },
   {
@@ -1639,9 +1428,9 @@
     768
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in green with broad white diagonal stripes printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
   },
   {
@@ -1684,9 +1473,9 @@
     512
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A large soft satin hair bow in pink, slightly glossy, seen from the front, made to sit on top of an animal's head, realistic fabric, on a fully transparent background, no animal in the image."
   },
   {
@@ -1699,9 +1488,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card showing large soft satin hair bow in pink on a soft cream background, single clear subject."
   },
   {
@@ -1714,9 +1503,9 @@
     512
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A small, light gymnastics-competition tiara with tiny sparkling stones, gold-coloured metal, seen from the front, made to sit on an animal's head, realistic fabric, on a fully transparent background, no animal in the image."
   },
   {
@@ -1729,9 +1518,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card showing small on a soft cream background, single clear subject."
   },
   {
@@ -1744,9 +1533,9 @@
     512
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A short shimmering purple gymnastics cape with a silver star trim, seen from the front as if worn on an animal's shoulders, lower part flowing, realistic fabric, on a fully transparent background, no animal in the image."
   },
   {
@@ -1759,9 +1548,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card showing short shimmering purple gymnastics cape with a silver star trim on a soft cream background, single clear subject."
   },
   {
@@ -1774,9 +1563,9 @@
     512
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A neat red bow tie with white polka dots, seen from the front, made to sit at an animal's neck, realistic fabric, on a fully transparent background, no animal in the image."
   },
   {
@@ -1789,9 +1578,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card showing neat red bow tie with white polka dots on a soft cream background, single clear subject."
   },
   {
@@ -1804,9 +1593,9 @@
     1000
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A small wooden open-air stage in a sunny forest clearing, ferns and tall trees around, warm afternoon light, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
   },
   {
@@ -1819,9 +1608,9 @@
     1000
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A low wooden stage on a calm sandy beach at golden hour, gentle waves and a soft orange sky, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
   },
   {
@@ -1834,9 +1623,9 @@
     1000
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "A cosy garden stage at dusk under a deep blue starry sky with warm string lights, calm and friendly, never dark or scary, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
   },
   {
@@ -1849,9 +1638,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card that suggests neşeli music without any text or notes: birds, sunshine and flowers, bright and happy."
   },
   {
@@ -1864,9 +1653,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card that suggests sakin music without any text or notes: a calm crescent moon and soft clouds, peaceful."
   },
   {
@@ -1879,9 +1668,9 @@
     512
    ],
    "transparent": false,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "Square picture card that suggests enerjik music without any text or notes: a rabbit running fast across a meadow with motion, energetic."
   },
   {
@@ -1894,9 +1683,9 @@
     1200
    ],
    "transparent": true,
-   "status": "placeholder",
-   "license": null,
-   "source": null,
+   "status": "final",
+   "license": "Yapay zekâ ile üretildi: SDXL-Turbo (Stability AI Community License, Powered by Stability AI); çıktı bize ait",
+   "source": "tools/hayvan-jimnastik-sdxl/",
    "prompt": "The left half of a rich red velvet theatre curtain, full height, soft folds and a golden tassel tie, realistic fabric with soft light, on a fully transparent background (the right half is this image mirrored)."
   }
  ]

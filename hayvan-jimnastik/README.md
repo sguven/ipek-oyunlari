@@ -77,12 +77,12 @@ içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({
 
 ## Henüz eksik olanlar (dürüst liste)
 
-- **Görseller:** 117 görsel hâlâ etiketli yer tutucu (hayvanlar, pozlar, kıyafetler, sahneler, kartlar). Hiçbiri bitmiş resim değildir; istemler `assets/ASSET_LIST.md` içinde. Gerçek görseller gelince aynı adla değiştirilir, kod değişmez.
+- **Görseller:** Bütün görseller artık gerçek resim: açık model SDXL-Turbo ile buluttaki işlemcide üretildi (Powered by Stability AI; ayrıntı `tools/hayvan-jimnastik-sdxl/README.md`). Fotoğraf değil, yapay zekâ üretimi. Sınırları: hayvanların "mutlu" ve "düşünüyor" pozları ana poza çok benziyor; bazı denge pozlarında kiriş kesimde silindi; göz kırpma karesi üretilemediği için oyundan çıkarıldı; inek ve kuzu gibi hayvanların "zıplama" pozu koşma/yürüme gibi duruyor. Daha iyi bir görsel gelince aynı adla değiştirilir.
 - **Hayvan sesleri:** tavşan, ördek, maymun ve fil için lisanslı gerçek kayıt yok (`assets/sounds/*.mp3`). Oyun bu sesler olmadan çalışır.
 - **Müzik ve alkış:** `tools/hayvan-jimnastik-muzik.py` ile yapılmış özgün sentez (CC0). Lisanslı stüdyo müziği değil.
 - **Hece sesleri:** "Ke", "Tav" gibi tek heceler yapay sesle güvenilir çıkmıyor; `VOICE_REVIEW.md` içindekiler elle dinlenmeli, en iyisi insan kaydıyla değiştirmek.
 - **Cihaz testi:** Yalnızca Chromium'da (iPad, Android tablet ve telefon boyutlarında dokunmatik benzetimle) test edildi. Gerçek iPad Safari'de ve gerçek bir Android tablette denenmedi; ilk dokunuşta ses açılması ve uygulamadan dönüş orada ayrıca kontrol edilmeli.
-- **Kıyafet yerleşimi:** Kıyafetlerin hayvanın üstündeki konumu (`content/yaraticilik.json` anchors) yer tutucu çizime göre ayarlı; gerçek görseller gelince yeniden ayarlanmalı.
+- **Kıyafet yerleşimi:** Kıyafetler her hayvanda aynı yüzdelik noktaya konuyor (`content/yaraticilik.json` anchors); hayvan başına ince ayar yapılmadı.
 
 ## Lisanslar
 
