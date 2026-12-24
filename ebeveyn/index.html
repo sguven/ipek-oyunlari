@@ -123,7 +123,7 @@ main{display:contents}
   </main>
 </div>
 <script type="module">
-import { OYUNLAR, durum } from './oyunlar.js';
+import { durum, kartlar, oyunListesi } from './oyunlar.js';
 const KEY = 'ipek-ebeveyn-v1', $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -172,10 +172,14 @@ function read() {
   return { gun: (o && o.gun) || {}, oyun: (o && o.oyun) || {} };
 }
 
+/* oyunların listesi ana sayfadan gelir; okunamazsa bilinen oyunlarla sürer */
+let KART = [];
+fetch('../index.html', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).then((t) => { KART = kartlar(t); if (!$('main').hidden) draw(); }).catch(() => {});
+
 let sel = 0;   // seçili gün: 0 = bugün
 function draw() {
   const D = read();
-  const games = [...OYUNLAR, ...Object.keys(D.oyun).filter((id) => !OYUNLAR.some((o) => o.id === id)).map((id) => ({ id, ad: D.oyun[id].baslik || id }))];
+  const games = oyunListesi(KART, D.oyun);
   const name = (id) => (games.find((g) => g.id === id) || { ad: id }).ad;
   const week = Array.from({ length: 7 }, (_, i) => D.gun[dayKey(ago(i))] || {});
 

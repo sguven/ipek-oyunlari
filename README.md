@@ -58,9 +58,16 @@ Folder names are Turkish because they are part of each game's web address.
 - `ebeveyn/` is the parents' page (time played per day and per game, and the stage reached). It opens from the small lock on the
   home page behind an addition question. `ebeveyn/kayit.js`, loaded by every game, counts time while the game is on screen and
   stops after 90 seconds without a touch; stages are read from each game's own save by `ebeveyn/oyunlar.js`. Everything stays in
-  this browser's localStorage (`ipek-ebeveyn-v1`). New game: run `node tools/ebeveyn-kayit.js`, add a line to `oyunlar.js`, and call
-  `window.ipekKayit?.asama(done, total)` if the game doesn't save its progress. `hayvan-jimnastik/sw.js` caches `kayit.js`, so bump
+  this browser's localStorage (`ipek-ebeveyn-v1`). The list of games comes from the cards in the
+  root `index.html`, so a new card shows up by itself. `hayvan-jimnastik/sw.js` caches `kayit.js`, so bump
   its `VERSION` when `kayit.js` changes.
+
+## Adding a game
+
+1. Make the game's folder with its `index.html`, and add its card to both languages in the root `index.html` and a row to the table above.
+2. **Connect it to the parents' page:** run `node tools/ebeveyn-kayit.js` (adds the time counter to every game that lacks it) and call
+   `window.ipekKayit?.asama(done, total)` in the game whenever a level or step is finished.
+3. Run `node tests/ebeveyn-test.js`. It fails for any game that isn't connected.
 
 ## Tests
 

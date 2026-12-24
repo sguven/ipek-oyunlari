@@ -34,11 +34,17 @@ async function gate(page) {
 }
 
 (async () => {
-  /* 1. dosyalar: her oyun kaydı yüklüyor ve panel listesinde adı var */
-  const liste = fs.readFileSync(path.join(ROOT, 'ebeveyn/oyunlar.js'), 'utf8');
+  /* 1. dosyalar: her oyun süre kaydını yüklüyor ve aşamasını bir yoldan bildiriyor; ana sayfadaki her kart panelde */
+  const { OYUNLAR, kartlar } = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(ROOT, 'ebeveyn/oyunlar.js')).toString('base64'));
+  const ana = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), kart = kartlar(ana).map((k) => k.id);
+  for (const h of new Set([...ana.matchAll(/href:\s*['"]([^'"]+)\/['"]/g)].map((m) => m[1]))) check(kart.includes(h), `${h}: panel ana sayfadaki kartı okuyamıyor`);
+  for (const k of kart) check(GAMES.includes(k), `${k}: ana sayfada kartı var, klasörü yok`);
+  const kaynak = (d) => fs.readdirSync(d, { withFileTypes: true }).map((e) => { const f = path.join(d, e.name);
+    return e.isDirectory() ? kaynak(f) : /\.(html|js)$/.test(e.name) && !/three/.test(e.name) ? fs.readFileSync(f, 'utf8') : ''; }).join('\n');
   for (const g of GAMES) {
     check(fs.readFileSync(path.join(ROOT, g, 'index.html'), 'utf8').includes('<script src="../ebeveyn/kayit.js" defer>'), `${g}: kayıt satırı yok (node tools/ebeveyn-kayit.js)`);
-    check(liste.includes(`id: '${g}'`), `${g}: ebeveyn/oyunlar.js listesinde yok`);
+    const o = OYUNLAR.find((x) => x.id === g);
+    check((o && (o.oku || o.serbest)) || /ipekKayit\??\.asama\(/.test(kaynak(path.join(ROOT, g))), `${g}: aşamasını bildirmiyor: window.ipekKayit?.asama(biten, toplam) çağrısı ekleyin`);
   }
   const srv = await serve(), base = `http://localhost:${srv.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -93,6 +99,8 @@ async function gate(page) {
   const panel = async (ad, vp) => {
     const ctx = await browser.newContext({ viewport: vp, hasTouch: true, deviceScaleFactor: 2, serviceWorkers: 'block' }), page = await ctx.newPage();
     page.on('pageerror', (e) => fails.push(`${ad}: sayfa hatası ${e}`));
+    // ana sayfaya yarın eklenecek bir oyun: panele hiç dokunmadan görünmeli
+    await page.route('**/index.html', async (r) => r.fulfill({ contentType: 'text/html', body: ana.replace(/\{href:'/, "{href:'yarinki-oyun/',name:'İpek\\'in Yarınki Oyunu',desc:'',tags:[]},\n      {href:'") }));
     await page.goto(`${base}/`);
     const box = await page.locator('a.parents').boundingBox(); check(box && box.height >= 44, `${ad}: ana sayfadaki giriş küçük ya da yok`);
     await page.screenshot({ path: path.join(OUT, `ebeveyn-${ad}-0-ana.png`) });
@@ -126,6 +134,7 @@ async function gate(page) {
     check(/Kim Bu\?: seviye 2\/3/.test(await T('hayvan-jimnastik')), `${ad}: Hayvan Jimnastik satırı yanlış`);
     check(/<b>Yeni<\/b> Oyun/.test(await T('yeni-oyun')), `${ad}: listede olmayan oyun görünmüyor`);
     check(/Hayvan Hastanesi/.test(await page.textContent('#rest')) && !/Pofi/.test(await page.textContent('#rest')), `${ad}: oynanmayanlar satırı yanlış`);
+    check(/Yarınki Oyunu/.test(await page.textContent('#rest')), `${ad}: ana sayfaya eklenen oyun panelde kendiliğinden görünmedi`);
     await page.click('.day[data-n="4"]');
     check(/Boyama Kitabı/.test(await page.textContent('#dayinfo')) && /22\sdk/.test(await page.textContent('#dayinfo')), `${ad}: gün ayrıntısı yanlış`);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(wide <= 0, `${ad}: sayfa ${wide}px taşıyor`);

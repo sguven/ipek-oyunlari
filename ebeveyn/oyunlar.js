@@ -1,8 +1,8 @@
-// Panelin oyun listesi. Her oyunun adı, simgesi ve kendi kaydından (localStorage) aşamasını okuyan küçük bir fonksiyon.
-// Yeni oyun eklerken buraya bir satır ekleyin:  { id:'klasor', ad:'Adı', key:'kayit-anahtari', oku:(s)=>({...}) }
-//   oku(s) → { d, n: çubuk için biten/toplam (isteğe bağlı), metin: 'nerede olduğu', ek: ['kısa ayrıntı', ...] }
-//   oku yoksa oyunun ipekKayit.asama(biten, toplam) ile bildirdiği değer gösterilir.
-//   Boş kayıtta metin döndürmeyin (null): panel "Henüz başlamadı" yazar.
+// Panelin oyun listesi ana sayfadan (../index.html içindeki kart listesi) okunur: oradaki her yeni oyun panelde kendiliğinden görünür.
+// Aşama için oyunun  window.ipekKayit?.asama(biten, toplam)  çağırması yeter; buraya satır eklemek gerekmez.
+// Aşağıdaki liste yalnızca bu çağrıdan önce yazılmış oyunlar için: kendi kayıtlarını (localStorage) okuyup aşamaya çevirir.
+//   oku(s) → { d, n: çubuk için biten/toplam (isteğe bağlı), metin: 'nerede olduğu', ek: ['kısa ayrıntı', ...] }, boş kayıtta null
+//   ad: ana sayfa okunamazsa ya da oyun orada yoksa kullanılan ad;  serbest: bölümü olmayan oyun;  birim: asama() sayısının adı
 const say = (v) => (Array.isArray(v) ? v.length : Number(v) || 0);
 const dogru = (ad, [c, t] = [0, 0]) => (t ? `${ad}: ilk denemede %${Math.round((100 * c) / t)}` : '');
 const varsa = (n, metin) => (n ? metin : '');
@@ -70,13 +70,32 @@ export const OYUNLAR = [
   { id: 'cesnigir', ad: 'Çeşnigir Turu', simge: null,   // simgesi yok, baş harfi görünür
     key: 'cesnigir-surus-v1', oku: (s) => (say(s.rounds) || say(s.stars)
     ? { metin: say(s.rounds) ? `${say(s.rounds)} tur tamamladı` : 'İlk turunda', ek: [`${say(s.stars)} yıldız`] } : null) },
-  // gizli: ana sayfada kartı kapalı; yalnızca oynandıysa görünür
-  { id: 'jimnastik', ad: 'Jimnastik Salonu', gizli: true, key: 'jimnastik-v1', oku: (s) => {
+  { id: 'jimnastik', ad: 'Jimnastik Salonu', key: 'jimnastik-v1', oku: (s) => {
     const d = Object.keys(s.st || {}).filter((k) => k !== 'free' && s.st[k]).length, h = Object.keys(s.learned || {}).length;
     return d || h ? { d, n: 7, metin: `7 istasyondan ${d} tanesi bitti`, ek: [`12 hareketten ${h} tanesini öğrendi`] } : null;
   } },
-  { id: 'konusan-kedi', ad: 'Konuşan Kedi Pofi', gizli: true, simge: 'icon.png', serbest: true },
+  { id: 'konusan-kedi', ad: 'Konuşan Kedi Pofi', simge: 'icon.png', serbest: true },
 ];
+
+// ana sayfadaki kart listesi (Türkçe adlar önce gelir): [{ id, ad, gizli }]
+export function kartlar(html) {
+  const out = new Map(), re = /\{\s*href:\s*'([a-z0-9-]+)\/',\s*name:\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")([^\n]*)/g;
+  for (const m of html.matchAll(re)) {
+    if (out.has(m[1])) continue;
+    const ad = (m[2] ?? m[3]).replace(/\\(.)/g, '$1').replace(/^İpek['’]in /, '');
+    out.set(m[1], { id: m[1], ad, gizli: /hidden:\s*true/.test(m[4]) });
+  }
+  return [...out.values()];
+}
+// kart listesi + bilinen oyunlar + yalnızca kaydı olanlar. Ana sayfada kartı olmayan ya da gizli oyun, oynanmadıysa gösterilmez.
+export function oyunListesi(kart, kayitlar) {
+  const bil = new Map(OYUNLAR.map((o) => [o.id, o]));
+  const list = kart.map((k) => ({ ...bil.get(k.id), ...k }));
+  const var_ = new Set(list.map((o) => o.id));
+  for (const o of OYUNLAR) if (!var_.has(o.id)) { var_.add(o.id); list.push({ ...o, gizli: kart.length > 0 }); }
+  for (const id of Object.keys(kayitlar)) if (!var_.has(id)) list.push({ id, ad: kayitlar[id].baslik || id, gizli: true });
+  return list;
+}
 
 // bir oyunun durumu: { d, n, metin, ek } ya da null (henüz başlamadı)
 export function durum(o, kayit, depo = window.localStorage) {
