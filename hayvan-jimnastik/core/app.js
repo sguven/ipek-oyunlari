@@ -57,12 +57,13 @@ async function boot() {
 
 // Tüm oyunlar düğmesi: tek dokunuşla sitenin ana sayfasına gider; her ekranda görünür.
 function setupGamesBtn(btn) {
-  let going = false, downId = null;
+  let going = false, downId = null, armed = false;
   const go = () => { if (going) return; going = true; hook.leaving = true; location.href = btn.href; setTimeout(() => { going = false; }, 1500); };
-  btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); press(btn); downId = e.pointerId; });
+  btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); press(btn); downId = e.pointerId; armed = true; });
   btn.addEventListener('pointerup', (e) => { e.stopPropagation(); if (e.pointerType !== 'mouse' && downId === e.pointerId) { e.preventDefault(); go(); } downId = null; });
   btn.addEventListener('pointercancel', () => { downId = null; });
-  btn.addEventListener('click', (e) => { e.preventDefault(); go(); });
+  // eve dön düğmesi basınca kaybolur ve bu düğme parmağın altına kayar: dokunuş burada başlamadıysa sayılmaz (detail 0: klavye)
+  btn.addEventListener('click', (e) => { e.preventDefault(); if (armed || e.detail === 0) go(); armed = false; });
 }
 
 async function start(e) {

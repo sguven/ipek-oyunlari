@@ -245,6 +245,6 @@ button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight
 }
 
 /* yatay telefon: geri düğmesi kartların üstüne binmesin */
-@media (orientation:landscape) and (max-height:520px){.yar .back{right:auto;left:clamp(10px,2vw,24px);bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + var(--tap) + 12px);width:72px;height:72px}}
+@media (orientation:landscape) and (max-height:520px){.yar .back{right:auto;left:clamp(10px,2vw,24px);bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + var(--tap) + 12px)}.yar-body{padding-left:calc(var(--tap) + 26px);padding-top:calc(var(--tap) * .85)}.tl-slot{width:96px}.play-btn{width:var(--tap);height:var(--tap)}}
 /* dik telefon: gösteri çizelgesinin 5 kutusu da ekrana sığsın */
 @media (orientation:portrait) and (max-width:620px){.timeline{gap:6px;padding:8px}.tl-slot{width:min(15.5vw,96px)}}
