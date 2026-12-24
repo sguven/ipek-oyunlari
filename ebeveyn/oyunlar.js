@@ -77,13 +77,13 @@ export const OYUNLAR = [
   { id: 'konusan-kedi', ad: 'Konuşan Kedi Pofi', simge: 'icon.png', serbest: true },
 ];
 
-// ana sayfadaki kart listesi (Türkçe adlar önce gelir): [{ id, ad, gizli }]
+// ana sayfadaki kart listesi (Türkçe adlar önce gelir): [{ id, ad, kart: true, gizli }]; gizli = hidden:true (varsayılan)
 export function kartlar(html) {
   const out = new Map(), re = /\{\s*href:\s*'([a-z0-9-]+)\/',\s*name:\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")([^\n]*)/g;
   for (const m of html.matchAll(re)) {
     if (out.has(m[1])) continue;
     const ad = (m[2] ?? m[3]).replace(/\\(.)/g, '$1');
-    out.set(m[1], { id: m[1], ad, gizli: /hidden:\s*true/.test(m[4]) });
+    out.set(m[1], { id: m[1], ad, kart: true, gizli: /hidden:\s*true/.test(m[4]) });
   }
   return [...out.values()];
 }
@@ -95,6 +95,21 @@ export function oyunListesi(kart, kayitlar) {
   for (const o of OYUNLAR) if (!var_.has(o.id)) { var_.add(o.id); list.push({ ...o, gizli: kart.length > 0 }); }
   for (const id of Object.keys(kayitlar)) if (!var_.has(id)) list.push({ id, ad: kayitlar[id].baslik || id, gizli: true });
   return list;
+}
+
+// ebeveynin bu cihazdaki aç/kapat tercihi: { oyun: true (gizli) | false (açık) }; tercih yoksa hidden:true geçerli.
+// Ana sayfa aynı kaydı okur (index.html, isHidden).
+export const GIZLI_KEY = 'ipek-gizli-v1';
+function tercihler(depo) {
+  let o = null; try { o = JSON.parse(depo.getItem(GIZLI_KEY)); } catch (e) { /* bozuk kayıt: varsayılan */ }
+  return o && typeof o === 'object' ? o : {};
+}
+export function gizliMi(o, depo = window.localStorage) {
+  const v = tercihler(depo)[o.id];
+  return typeof v === 'boolean' ? v : !!o.gizli;
+}
+export function gizle(id, gizli, depo = window.localStorage) {
+  try { depo.setItem(GIZLI_KEY, JSON.stringify({ ...tercihler(depo), [id]: gizli })); return true; } catch (e) { return false; }
 }
 
 // bir oyunun durumu: { d, n, metin, ek } ya da null (henüz başlamadı)
