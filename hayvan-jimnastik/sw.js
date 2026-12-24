@@ -1,6 +1,6 @@
 // Çevrimdışı çalışma: ilk açılışta kabuk, içerik, görseller ve ses dosyaları önbelleğe alınır.
 // Bir şey değiştiğinde VERSION artırılır; eski önbellek silinir.
-const VERSION = 'hj-10';
+const VERSION = 'hj-11';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'core/style.css', 'core/app.js', 'core/audio.js', 'core/store.js',
   'core/session.js', 'core/content.js', 'core/animal.js', 'core/adaptive.js', 'core/parent.js',
   'content/voice-lines.json', 'content/animals.json', 'content/games.json', 'assets/manifest.json', 'icons/icon-192.png'];
