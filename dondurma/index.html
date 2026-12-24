@@ -142,8 +142,14 @@ function item(i,plain=false){
 const clips=["e499eb5e03a3", "29595a1383ae", "b257674a40c7", "f55776487262", "e77d4c5c4a22", "30da1fbebd62", "871d60949d44", "983e1ee83f3e", "20675b131798", "deb6dc8a9add", "fa9a99231906", "1a7c85783da9", "c5394713e26e", "373b7871d6cd", "69ed1ba9f80d", "c8f68e6c44b6", "df91c301bcbc", "7f0ee4e4c6ed", "439dbb60650b", "e3f7a41c5ca4", "05ae99069d97", "47e72a376fe3"]
 const voice=new Audio()
 let muted=false,ctx
+/* the voice waits while the game is in the background */
+let cut=false
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){cut=!voice.paused;voice.pause()}
+ else if(cut){cut=false;voice.play().catch(()=>{})}
+})
 function say(n){
- voice.pause()
+ cut=false;voice.pause()
  if(muted)return
  voice.src='audio/kadin/'+clips[n]+'.mp3'
  voice.play().catch(()=>{})
@@ -156,7 +162,7 @@ function chime(notes){
   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.115
   o.frequency.value=hz
   g.gain.setValueAtTime(.001,t)
-  g.gain.linearRampToValueAtTime(.075,t+.015)
+  g.gain.linearRampToValueAtTime(.16,t+.015)
   g.gain.exponentialRampToValueAtTime(.001,t+.4)
   o.connect(g).connect(ctx.destination)
   o.start(t)

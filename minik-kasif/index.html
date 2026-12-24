@@ -113,6 +113,12 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .lang button,.seg button{min-height:40px}.pill.small{min-height:40px}
 .card>.btns:last-child{position:sticky;bottom:-22px;background:var(--card);padding-block:10px 4px;margin-bottom:-4px}
 @media (max-height:520px) and (orientation:landscape){.wrap{gap:10px;padding-block:8px 24px}.board{padding:10px;gap:10px}.ask h2{font-size:22px}.round{width:46px;height:46px}.stage{min-height:56px;padding:8px}.stage .o,.stage .it,.stage .q{width:48px}.stage .big{width:96px}.ch{min-height:86px;padding:6px}.ch svg{width:min(100%,70px)}.cloud{min-height:96px;padding:10px}.choices{gap:10px}}
+/* tablets: the game fills the screen instead of staying small at the top */
+@media (min-width:700px) and (min-height:700px){
+.wrap{max-width:1000px;min-height:100dvh;box-sizing:border-box}#home,#play{margin-block:auto}.tiles{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.tile{padding:26px 14px 20px}.tile .art{height:clamp(84px,15vmin,130px)}.tile b{font-size:30px}.tile span{font-size:14px}.hello{font-size:21px}
+.board{padding:26px;gap:26px}.stage{min-height:170px}.stage .o{width:clamp(80px,11vw,112px)}.ch{min-height:clamp(190px,30vmin,270px);font-size:110px}.ch svg{width:min(100%,180px)}
+}
 </style>
 </head>
 <body>
@@ -388,7 +394,12 @@ const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
 const voiceDir=()=>S.lang==='tr'?curVoice():'en';
 /* a line of the other language is never read (it may still be waiting when the language is changed) */
 const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
-try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips&&m.voices&&m.voices.length){CLIPS.map=m;renderVoiceNote();renderVoiceSel()}}).catch(()=>{})}catch(e){}
+/* the list of recordings may still be loading when the first line is spoken: hold the line instead of reading it with the robotic device voice */
+let heldSay=[];
+const holdSay=(t,queue)=>{if(CLIPS.done)return false;if(!queue)heldSay=[];heldSay.push(t);return true};
+const clipsDone=()=>{if(CLIPS.done)return;CLIPS.done=true;const h=heldSay;heldSay=[];h.forEach((t,i)=>say(t,i>0))};
+setTimeout(clipsDone,5000);
+try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips&&m.voices&&m.voices.length){CLIPS.map=m;renderVoiceNote();renderVoiceSel()}}).catch(()=>{}).then(clipsDone)}catch(e){clipsDone()}
 function curVoice(){const vs=CLIPS.map?CLIPS.map.voices:[];return vs.includes(S.voice)?S.voice:vs[0]}
 function ownVoice(){return !!CLIPS.map}
 function audioCtx(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC}catch(e){return null}}
@@ -396,7 +407,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let audioUnlocked=false;
 function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.resume().catch(()=>{});if(!audioUnlocked){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0);audioUnlocked=true}catch(e){}}}
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else if(AC.state!=='running')AC.resume().catch(()=>{})});
 const clipBufs={};
 function clipBuf(id){
   const a=audioCtx(),key=voiceDir()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
@@ -405,15 +416,15 @@ function clipBuf(id){
 }
 let clipGen=0,clipSrc=null,clipChain=Promise.resolve();
 function stopClips(){clipGen++;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null}
-function hush(){stopClips();try{speechSynthesis.cancel()}catch(e){}}
-function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res()};clipSrc=s;try{s.start()}catch(e){res()}})}
+function hush(){heldSay=[];stopClips();try{speechSynthesis.cancel()}catch(e){}}
+function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();while(document.hidden)await new Promise(r=>setTimeout(r,250));if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res()};clipSrc=s;try{s.start()}catch(e){res()}})}
 function playClips(parts,queue){
   if(!queue){stopClips();clipChain=Promise.resolve()}
   const gen=clipGen,loads=parts.map(p=>clipBuf(clipMap()[p]));loads.forEach(p=>p.catch(()=>{}));
   clipChain=clipChain.then(async()=>{for(let i=0;i<loads.length;i++){if(gen!==clipGen)return;let b;try{b=await loads[i]}catch(e){continue}await playBuf(b,gen);if(i<loads.length-1)await new Promise(r=>setTimeout(r,140))}}).catch(()=>{});
 }
 function say(t,queue){
-  if(!S.sound)return;
+  if(!S.sound)return;if(holdSay(t,queue))return;
   const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);if(!parts.length)return;
   if(ownVoice()&&parts.every(p=>clipMap()[p])){try{speechSynthesis.cancel()}catch(e){}playClips(parts,queue);return}
   if(!hasTTS)return;const v=VOICE[S.lang];if(!v)return;

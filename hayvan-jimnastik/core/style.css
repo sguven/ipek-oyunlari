@@ -243,3 +243,8 @@ button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight
   .play-btn{animation:none}
   .mat.clue,.bin.clue{box-shadow:0 0 0 6px var(--c),0 0 0 14px rgba(255,214,120,.95),var(--shadow)}
 }
+
+/* yatay telefon: geri düğmesi kartların üstüne binmesin */
+@media (orientation:landscape) and (max-height:520px){.yar .back{right:auto;left:clamp(10px,2vw,24px);bottom:auto;top:calc(max(14px,env(safe-area-inset-top)) + var(--tap) + 12px);width:72px;height:72px}}
+/* dik telefon: gösteri çizelgesinin 5 kutusu da ekrana sığsın */
+@media (orientation:portrait) and (max-width:620px){.timeline{gap:6px;padding:8px}.tl-slot{width:min(15.5vw,96px)}}

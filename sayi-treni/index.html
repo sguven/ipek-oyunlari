@@ -574,7 +574,9 @@ const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
 const voiceDir=()=>S.lang==='tr'?CLIPS.voice:'en';
 /* a line of the other language is never read (it may still be waiting when the language is changed) */
 const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
-try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips)CLIPS.map=m;if(view==='map')renderMap()}).catch(()=>{})}catch(e){}
+/* the list of recordings may still be loading when the first line is spoken: hold the line instead of reading it with the robotic device voice */
+let clipsDone;const clipsReady=new Promise(r=>{clipsDone=()=>{CLIPS.done=true;r()}});setTimeout(clipsDone,5000);
+try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips)CLIPS.map=m;if(view==='map')renderMap()}).catch(()=>{}).then(clipsDone)}catch(e){clipsDone()}
 const clipBufs={};
 function clipBuf(id){
   const a=audioCtx(),key=voiceDir()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
@@ -586,7 +588,7 @@ function duck(on){if(!SBUS||!AC)return;try{SBUS.gain.setTargetAtTime(on?.35:1,AC
 function stopClips(){VO.gen++;const s=VO.src,g=VO.g;VO.src=VO.g=null;VO.talking=false;
   if(s){try{const t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.06);s.stop(t+.07)}catch(e){try{s.stop()}catch(_){}}}duck(false)}
 function hush(){stopClips();try{if(hasTTS)speechSynthesis.cancel()}catch(e){}}
-function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==VO.gen||!a)return res();if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==VO.gen)return res();
+function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==VO.gen||!a)return res();while(document.hidden)await new Promise(r=>setTimeout(r,250));if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==VO.gen)return res();
   const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;s.connect(g).connect(VBUS);s.onended=()=>{if(VO.src===s){VO.src=VO.g=null}res()};VO.src=s;VO.g=g;duck(true);try{s.start()}catch(e){res()}})}
 function speakTTS(text,gen){return new Promise(res=>{const v=VOICE[S.lang];if(!hasTTS||!v||gen!==VO.gen)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};
   try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=S.lang==='tr'?.86:.9;u.pitch=1.05;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}setTimeout(fin,1500+text.length*85)})}
@@ -595,6 +597,7 @@ function clipId(p){return clipMap()[p]}
 function say(t,queue){
   const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);
   if(!S.sound||!parts.length)return Promise.resolve();
+  if(!CLIPS.done){if(!queue)hush();const g=VO.gen;return clipsReady.then(()=>g===VO.gen?say(t,queue):undefined)}
   if(!queue){hush();VO.chain=Promise.resolve()}
   const gen=VO.gen,loads=parts.map(p=>{const id=clipId(p);if(!id)return null;const b=clipBuf(id);b.catch(()=>{});return b});
   VO.chain=VO.chain.then(async()=>{if(gen!==VO.gen)return;VO.talking=true;for(let i=0;i<parts.length;i++){if(gen!==VO.gen)return;let b=null;if(loads[i]){try{b=await loads[i]}catch(e){}}
