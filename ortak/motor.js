@@ -1,4 +1,4 @@
-/* Shared engine of the picture games (orkestra, bahce, hava, yuzer-batar, duygular): header, recorded voice, tones,
+/* Shared engine of the picture games (orkestra, bahce, hava, yuzer-batar, duygular, ingilizce): header, recorded voice, tones,
    sparkles, the helping hand, and questions a small child can answer by tapping. Each game brings lines.js (its
    sentences) and its own script, and starts with Oyun({...}).
    - A game is one async story. Every wait goes through G.say / G.wait / G.choose / G.taps; when the child goes back to
@@ -25,7 +25,8 @@ const ICON={
   hand:svg(`<path d="M42 96 Q20 76 22 58 Q24 48 33 52 L40 60 V16 Q40 7 48 7 Q56 7 56 16 V44 Q64 40 70 46 Q78 43 82 51 Q91 51 91 62 V76 Q91 92 74 98Z" fill="#fff" ${st(5)}/><path d="M56 46 V60 M70 48 V62 M82 54 V66" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`,'0 0 100 104')
 };
 
-/* conf: key (storage), title {tr,en}, logo (svg), lines (LINES), splash() -> scene svg, report(done,total), start(G) -> the story */
+/* conf: key (storage), title {tr,en}, logo (svg), lines (LINES), splash() -> scene svg, report(done,total), start(G) -> the story;
+   optional: lines.ing (sentences that are always spoken in English, by id), onVoice('tr'|'en'|null) (who is speaking now) */
 function Oyun(conf){
   const S={lang:'tr',sound:true,stars:0};
   try{Object.assign(S,JSON.parse(localStorage.getItem(conf.key)||'{}'))}catch(e){}
@@ -48,26 +49,27 @@ function Oyun(conf){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(AC&&AC.state!=='running')AC.resume().catch(()=>{})});
   let map=null;const bufs={};
   const mapReady=fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(m=>{map=m}).catch(()=>{});
-  function clip(text){
-    const m=map&&(S.lang==='tr'?map.clips:map.en),id=m&&m[text],a=ctx();if(!id||!a)return null;
-    const key=(S.lang==='tr'?'kadin/':'en/')+id;
+  const line=i=>conf.lines.ing&&conf.lines.ing[i]?{t:conf.lines.ing[i],l:'en'}:{t:conf.lines[S.lang][i],l:S.lang};
+  function clip(text,lang=S.lang){
+    const m=map&&(lang==='tr'?map.clips:map.en),id=m&&m[text],a=ctx();if(!id||!a)return null;
+    const key=(lang==='tr'?'kadin/':'en/')+id;
     if(!bufs[key]){bufs[key]=fetch('audio/'+key+'.mp3').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>a.decodeAudioData(b,ok,no)));bufs[key].catch(()=>{delete bufs[key]})}
     return bufs[key];
   }
   let vg=0,src=null,endNow=null; /* vg: every new speech (or silence) makes the running one stale */
-  function hush(){vg++;try{src&&src.stop()}catch(e){}src=null;if(endNow){endNow();endNow=null}try{speechSynthesis.cancel()}catch(e){}}
+  function hush(){vg++;if(conf.onVoice)conf.onVoice(null);try{src&&src.stop()}catch(e){}src=null;if(endNow){endNow();endNow=null}try{speechSynthesis.cancel()}catch(e){}}
   function playBuf(buf,g){return new Promise(res=>{const a=ctx();if(g!==vg||!a)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(out);
     let t;const fin=()=>{clearTimeout(t);if(src===s)src=null;res()};s.onended=fin;t=setTimeout(fin,buf.duration*1000+900);endNow=fin;src=s;try{s.start()}catch(e){fin()}})}
-  function tts(text,g){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};endNow=fin;
-    try{const vs=speechSynthesis.getVoices().filter(v=>String(v.lang).toLowerCase().startsWith(S.lang));if(!vs.length||g!==vg)return setTimeout(fin,600);
+  function tts(text,g,lang=S.lang){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};endNow=fin;
+    try{const vs=speechSynthesis.getVoices().filter(v=>String(v.lang).toLowerCase().startsWith(lang));if(!vs.length||g!==vg)return setTimeout(fin,600);
       const u=new SpeechSynthesisUtterance(text);u.voice=vs[0];u.lang=vs[0].lang;u.rate=.92;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){}setTimeout(fin,1500+text.length*80)})}
   async function speak(ids){
-    hush();const g=vg;await mapReady;ids.forEach(i=>{if(!conf.lines[S.lang][i])console.error('no such line: '+i)});
+    hush();const g=vg;await mapReady;ids.forEach(i=>{if(!line(i).t)console.error('no such line: '+i)});
     if(!S.sound){await sleep(700);return}
-    const lang=S.lang,texts=ids.map(i=>conf.lines[lang][i]).filter(Boolean);
-    texts.forEach(t=>{const c=clip(t);if(c)c.catch(()=>{})});
-    for(let i=0;i<texts.length;i++){if(g!==vg||S.lang!==lang)return;let b=null;try{b=await clip(texts[i])}catch(e){}
-      if(g!==vg||S.lang!==lang)return;if(b)await playBuf(b,g);else await tts(texts[i],g);if(i<texts.length-1&&g===vg)await sleep(140)}
+    const lang=S.lang,texts=ids.map(line).filter(x=>x.t);
+    texts.forEach(x=>{const c=clip(x.t,x.l);if(c)c.catch(()=>{})});
+    for(let i=0;i<texts.length;i++){if(g!==vg||S.lang!==lang)return;let b=null;try{b=await clip(texts[i].t,texts[i].l)}catch(e){}
+      if(g!==vg||S.lang!==lang)return;if(conf.onVoice)conf.onVoice(texts[i].l);if(b)await playBuf(b,g);else await tts(texts[i].t,g,texts[i].l);if(conf.onVoice&&g===vg)conf.onVoice(null);if(i<texts.length-1&&g===vg)await sleep(140)}
   }
   function tone(f,d,t0=0,type='triangle',vol=.18,f2){if(!S.sound)return;const a=ctx();if(!a)return;try{const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}catch(e){}}
   let nbuf=null;
@@ -123,13 +125,13 @@ function Oyun(conf){
   function repeat(){if(!ask)return;if(ask.again)ask.again();else speak(ask.ids)}
   const poke=()=>{idle=0;hideHand();if(ask)arm()};
   const tapOn=(el,fn)=>el.addEventListener('pointerdown',e=>{e.preventDefault();unlock();fn(e)});
-  /* choose({say, opts:[{key,html,label}], ok:key|[keys], wrong(key)->ids, again()}) -> the right key. A wrong one is named and asked again. */
+  /* choose({say, pre, opts:[{key,html,label}], ok:key|[keys], wrong(key)->ids, again()}) -> the right key. pre: said once before the question. A wrong one is named and asked again. */
   function choose(c){
     const g=gen,oks=[].concat(c.ok),tray=$('tray');tray.className='tray'+(c.big?' big':'');tray.style.setProperty('--n',c.opts.length);
     tray.innerHTML=c.opts.map(o=>`<button class="opt" data-key="${o.key}"${o.label?` aria-label="${o.label}"`:''}>${o.html}</button>`).join('');
     const right=()=>tray.querySelector(`[data-key="${oks[0]}"]`);
     return new Promise(res=>{let done=false,miss=0;
-      const a={ids:[].concat(c.say||[]),again:c.again,answer:right,ok:oks};setAsk(a);if(c.say&&!c.quiet)speak(a.ids);
+      const a={ids:[].concat(c.say||[]),again:c.again,answer:right,ok:oks};setAsk(a);if(c.say&&!c.quiet)speak([].concat(c.pre||[],a.ids));
       tray.querySelectorAll('.opt').forEach(b=>tapOn(b,async()=>{
         if(done||g!==gen)return;poke();
         if(oks.includes(b.dataset.key)){done=true;setAsk(null);SFX.ding();b.classList.add('right');tray.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.classList.add('tried')});sparkle(b);res(b.dataset.key);return}
@@ -139,11 +141,11 @@ function Oyun(conf){
       }));
     });
   }
-  /* taps(selector, n, fn, {say, keep}): the child taps n times on parts of the picture (or the tray); fn(el,i) after each */
+  /* taps(selector, n, fn, {say, keep}): the child taps n times on parts of the picture (or the tray); fn(el,i) after each; pre: said once before say */
   function taps(sel,n,fn,c={}){
     const g=gen,root=$('play');let i=0;
     return new Promise(res=>{
-      const a={ids:[].concat(c.say||[]),again:c.again,show:!c.again,answer:c.answer||(()=>root.querySelector(sel+':not(.used)'))};setAsk(a);if(c.say)speak(a.ids);
+      const a={ids:[].concat(c.say||[]),again:c.again,show:!c.again,answer:c.answer||(()=>root.querySelector(sel+':not(.used)'))};setAsk(a);if(c.say)speak([].concat(c.pre||[],a.ids));
       const h=e=>{if(g!==gen){root.removeEventListener('pointerdown',h);return}const el=e.target.closest&&e.target.closest(sel);if(!el||el.classList.contains('used'))return;
         e.preventDefault();unlock();poke();if(c.once)el.classList.add('used');const k=i++;if(i>=n){root.removeEventListener('pointerdown',h);setAsk(null)}
         if(fn)fn(el,k);if(i>=n)res(el)};

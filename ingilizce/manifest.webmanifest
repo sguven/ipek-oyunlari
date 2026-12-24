@@ -1,0 +1,30 @@
+{
+  "name": "Koko ile İngilizce",
+  "short_name": "Koko ile İngilizce",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#d9f7ee",
+  "theme_color": "#d9f7ee",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

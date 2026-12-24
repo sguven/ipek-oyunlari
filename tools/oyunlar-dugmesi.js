@@ -35,6 +35,7 @@ const GAMES = {
   hava: { replace: ['#gamesLink'], cls: 'round' },
   'yuzer-batar': { replace: ['#gamesLink'], cls: 'round' },
   duygular: { replace: ['#gamesLink'], cls: 'round' },
+  ingilizce: { replace: ['#gamesLink'], cls: 'round' },
 };
 
 const START = '<!-- oyunlar-dugmesi:basla (tools/oyunlar-dugmesi.js ile üretilir, elle değiştirmeyin) -->';

@@ -1,4 +1,4 @@
-// The five games on the shared engine (ortak/): orkestra, bahce, hava, yuzer-batar, duygular.
+// The six games on the shared engine (ortak/): orkestra, bahce, hava, yuzer-batar, duygular, ingilizce.
 // A robot child plays each game from the first tap to the last star with real touches: the asked thing must be visible,
 // big enough and not covered; one wrong answer per game must not end or punish anything. Timers run faster (SPEED), the sound is off.
 // Also: every sentence has a Turkish and an English recording, and Turkish is spoken with the recordings.
@@ -7,9 +7,9 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || '').split('=')[1];
-const GAMES = arg('game') ? arg('game').split(',') : ['orkestra', 'bahce', 'hava', 'yuzer-batar', 'duygular'];
+const GAMES = arg('game') ? arg('game').split(',') : ['orkestra', 'bahce', 'hava', 'yuzer-batar', 'duygular', 'ingilizce'];
 const SIZES = (arg('size') ? arg('size').split(',') : ['1180x820', '820x1180', '390x844', '844x390']).map((s) => s.split('x').map(Number));
-const TOTAL = { orkestra: 5, bahce: 5, hava: 4, 'yuzer-batar': 4, duygular: 3 }, SPEED = 5;
+const TOTAL = { orkestra: 5, bahce: 5, hava: 4, 'yuzer-batar': 4, duygular: 3, ingilizce: 7 }, FAST = { ingilizce: 12 }; // seven places: a long game, so its waits run faster
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
 const fails = [], check = (ok, m) => { if (!ok && !fails.includes(m)) fails.push(m); }, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -18,13 +18,14 @@ for (const g of GAMES) {
   const L = new Function(fs.readFileSync(path.join(ROOT, g, 'lines.js'), 'utf8') + ';return LINES')();
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, g, 'audio/manifest.json'), 'utf8'));
   check(Object.keys(L.tr).join() === Object.keys(L.en).join(), `${g}: Turkish and English lines have different ids`);
-  for (const [l, dir, map] of [['tr', 'kadin', m.clips], ['en', 'en', m.en]]) for (const t of Object.values(L[l])) {
+  for (const [l, dir, map] of [['tr', 'kadin', m.clips], ['en', 'en', m.en], ...(L.ing ? [['ing', 'en', m.en]] : [])]) for (const t of Object.values(L[l])) {
     const f = path.join(ROOT, g, 'audio', dir, crypto.createHash('sha1').update(t).digest('hex').slice(0, 12) + '.mp3');
     check(map[t] && fs.existsSync(f) && fs.statSync(f).size > 1500, `${g}: no ${l} recording: "${t}"`);
   }
 }
 
 async function play(browser, base, g, [w, h]) {
+  const SPEED = FAST[g] || 5;
   const tag = `${g} ${w}x${h}`, ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, serviceWorkers: 'block' });
   await ctx.addInitScript(({ g, SPEED }) => { const T = window.setTimeout; window.setTimeout = (f, ms, ...a) => T(f, (ms || 0) / SPEED, ...a); try { if (!localStorage.getItem(g + '-v1')) localStorage.setItem(g + '-v1', '{"sound":false}'); } catch (e) { } }, { g, SPEED });
   const page = await ctx.newPage();
@@ -70,7 +71,7 @@ async function voice(browser, base, g) {
   await ctx.addInitScript(() => { window.__tts = []; speechSynthesis.speak = (u) => window.__tts.push(u.text); });
   page.on('request', (q) => { const m = /\/audio\/(kadin|en)\/.*mp3$/.exec(q.url()); if (m) got[m[1]]++; });
   await page.goto(`${base}/${g}/`); await page.tap('#splash'); await sleep(1800);
-  check(got.kadin > 0 && got.en === 0, `${g}: Turkish recordings are not played at the start (${JSON.stringify(got)})`);
+  check(got.kadin > 0 && (g === 'ingilizce' ? got.en > 0 : got.en === 0), /* Koko answers in English */ `${g}: Turkish recordings are not played at the start (${JSON.stringify(got)})`);
   await page.tap('[data-lang="en"]'); await sleep(1500); check(got.en > 0, `${g}: English recordings are not played after switching`);
   check(!(await page.evaluate(() => window.__tts.length)), `${g}: the device voice was used`);
   await ctx.close();
