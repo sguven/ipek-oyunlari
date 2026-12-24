@@ -55,6 +55,13 @@ Folder names are Turkish because they are part of each game's web address.
 - The site is published with GitHub Pages from the root of `main`; there's no build step for the
   other games.
 
+- `ebeveyn/` is the parents' page (time played per day and per game, and the stage reached). It opens from the small lock on the
+  home page behind an addition question. `ebeveyn/kayit.js`, loaded by every game, counts time while the game is on screen and
+  stops after 90 seconds without a touch; stages are read from each game's own save by `ebeveyn/oyunlar.js`. Everything stays in
+  this browser's localStorage (`ipek-ebeveyn-v1`). New game: run `node tools/ebeveyn-kayit.js`, add a line to `oyunlar.js`, and call
+  `window.ipekKayit?.asama(done, total)` if the game doesn't save its progress. `hayvan-jimnastik/sw.js` caches `kayit.js`, so bump
+  its `VERSION` when `kayit.js` changes.
+
 ## Tests
 
 Automated Playwright tests play each game by touch at several phone, tablet and desktop sizes and
@@ -74,6 +81,7 @@ node sayi-test.js         # Number Train
 node evcilik-test.js      # Little House
 node dondurma-test.js    # Ice Cream Shop
 node bade-test.js          # Ipek & Bade
+node ebeveyn-test.js       # Parents' page and time counter
 node jimnastik-test.js     # Ipek's Gym
 node --test saklambac-test.js # Hide & Seek rules and assets (Node only)
 ```

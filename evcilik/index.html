@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="home.svg" type="image/svg+xml">
 <title>Ipek's Little House</title>
+<script src="../ebeveyn/kayit.js" defer></script>
 <style>
 :root{color-scheme:light;--ink:#31294c;--muted:#625576;--cream:#fffaf0;--paper:#fffdf8;--pink:#f8d6cb;--plum:#49336c;--line:#dccde4}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 9%,#ffe2ce,transparent 43%),radial-gradient(ellipse at 94% 26%,#e8ddfc,transparent 46%),#fcf3e6;color:var(--ink);font:600 16px/1.45 system-ui,sans-serif;min-height:100dvh}
@@ -228,7 +229,7 @@ function particles(i){
 function act(i){
  const key=['fed','lamp','music','dough','cookies','tea','flowers','butterfly','bird'][i];state[key]=i===1?!state[key]:true;
  const msg= i===0?0:i===1?(state.lamp?1:2):i+1;
- const fresh=!done.has(i);done.add(i);house?.play(i);
+ const fresh=!done.has(i);done.add(i);window.ipekKayit?.asama(done.size,9);house?.play(i);
  scene(false);if(i===0)$('board').querySelector('.pet')?.classList.add('bounce');particles(i);
  if(fresh&&done.size===9&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(let j=0;j<27;j++){
