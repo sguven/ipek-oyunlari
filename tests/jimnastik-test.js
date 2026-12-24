@@ -72,7 +72,7 @@ async function run(browser, base, dev) {
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   await Promise.all(DEVICES.map(d => run(browser, base, d)));
-  const home = await browser.newPage(); await home.goto(base + '/'); check(await home.locator('#games a').first().getAttribute('href') === 'jimnastik/', 'ana sayfa: jimnastik ilk kart değil');
+  const home = await browser.newPage(); await home.goto(base + '/'); check(await home.locator('a[href^="jimnastik/"]').count() === 0, 'ana sayfa: jimnastik gizli olmalı');
   await browser.close(); srv.close();
   if (fails.length) { console.log('HATALAR:\n' + [...new Set(fails)].join('\n')); process.exit(1); }
   console.log("İpek'in Jimnastik Salonu: tüm testler geçti");

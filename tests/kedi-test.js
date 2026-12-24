@@ -29,14 +29,9 @@ function voiceWav(){
       return route.fulfill({path:file})
     })
     await page.goto('https://ipek.test/')
-    const card=page.locator('#games a[href^="konusan-kedi/"]')
-    for(const l of ['en','tr']){
-      await page.locator('[data-lang='+l+']').tap()
-      assert.match(await card.innerText(),/Pofi/)
-      assert.equal(await card.getAttribute('href'),l==='tr'?'konusan-kedi/?lang=tr':'konusan-kedi/')
-      assert.ok(await card.locator('img').evaluate(i=>i.naturalWidth>0))
-    }
-    await Promise.all([page.waitForURL('**/konusan-kedi/?lang=tr'),card.tap()])
+    // Pofi is hidden from the home page for now (hidden:true in index.html); open it by address
+    assert.equal(await page.locator('a[href^="konusan-kedi/"]').count(),0)
+    await page.goto('https://ipek.test/konusan-kedi/?lang=tr')
     await page.waitForLoadState('load')
     assert.equal(await page.title(),'Konuşan Kedi Pofi')
     await page.locator('#go').tap({force:true})
