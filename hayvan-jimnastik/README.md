@@ -75,6 +75,15 @@ içerik, `AnimalView`, seviye durumu ve her tur sonunda çağrılan `roundDone({
 - Hece satırları (`"syllable": true`) mutlaka elle dinlenmeli; VOICE_REVIEW.md bunları işaretler.
 - Konuşmalar üst üste binmez; konuşma sırasında müzik yaklaşık %70 kısılır; övgü ve tekrar cümleleri rastgele seçilir ve arka arkaya aynısı gelmez.
 
+## Henüz eksik olanlar (dürüst liste)
+
+- **Görseller:** 117 görsel hâlâ etiketli yer tutucu (hayvanlar, pozlar, kıyafetler, sahneler, kartlar). Hiçbiri bitmiş resim değildir; istemler `assets/ASSET_LIST.md` içinde. Gerçek görseller gelince aynı adla değiştirilir, kod değişmez.
+- **Hayvan sesleri:** tavşan, ördek, maymun ve fil için lisanslı gerçek kayıt yok (`assets/sounds/*.mp3`). Oyun bu sesler olmadan çalışır.
+- **Müzik ve alkış:** `tools/hayvan-jimnastik-muzik.py` ile yapılmış özgün sentez (CC0). Lisanslı stüdyo müziği değil.
+- **Hece sesleri:** "Ke", "Tav" gibi tek heceler yapay sesle güvenilir çıkmıyor; `VOICE_REVIEW.md` içindekiler elle dinlenmeli, en iyisi insan kaydıyla değiştirmek.
+- **Cihaz testi:** Yalnızca Chromium'da (iPad, Android tablet ve telefon boyutlarında dokunmatik benzetimle) test edildi. Gerçek iPad Safari'de ve gerçek bir Android tablette denenmedi; ilk dokunuşta ses açılması ve uygulamadan dönüş orada ayrıca kontrol edilmeli.
+- **Kıyafet yerleşimi:** Kıyafetlerin hayvanın üstündeki konumu (`content/yaraticilik.json` anchors) yer tutucu çizime göre ayarlı; gerçek görseller gelince yeniden ayarlanmalı.
+
 ## Lisanslar
 
 - Kod ve yer tutucular: bu repo için özgün.

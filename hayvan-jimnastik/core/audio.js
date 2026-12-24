@@ -69,6 +69,10 @@ export class AudioManager {
     window.addEventListener('pageshow', resume);
     window.addEventListener('focus', resume);
     window.addEventListener('pointerdown', resume, { capture: true, passive: true });
+    // Dokunmatik ekranda tarayıcılar sesi yalnızca parmak kalkınca (pointerup/touchend/click) "kullanıcı hareketi" sayar.
+    // iPad Safari ve Android Chrome'da ilk dokunuşta açılmayan bağlam burada açılır; uygulamadan dönünce de onarır.
+    const kick = () => { if (this.ctx && this.ctx.state !== 'running' && !document.hidden) this.unlock(); };
+    for (const ev of ['pointerup', 'touchend', 'click']) window.addEventListener(ev, kick, { capture: true, passive: true });
   }
 
   setVolume(kind, v) {

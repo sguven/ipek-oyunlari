@@ -54,6 +54,7 @@ h1{margin:0;font:700 clamp(28px,7vw,48px)/1.05 var(--display);text-wrap:balance}
 .g10 .art{background:linear-gradient(#9fdcff 0%,#e3f4ff 56%,#9be37a 56%,#86d066 100%)}
 .g11 .art{background:linear-gradient(#cfe9ff,#eaf6ff)}
 .g12 .art{background:linear-gradient(#e4f6ff 0%,#e4f6ff 70%,#c9ecd9 70%,#b6e3c8 100%)}
+.g20 .art{background:linear-gradient(#fdf0dc 0%,#fdf0dc 78%,#e8cfa6 78%)}
 .g16 .art{container-type:size;background:#b1edff url("saklambac/forest.webp") center/cover}
 .g16 .art .seek-kids{display:flex;align-items:flex-end;justify-content:center;width:min(90%,175cqh);position:absolute;bottom:13%}
 .g16 .seek-kids i{filter:url(#seek-matte);display:block;width:34%;aspect-ratio:1;background:url("saklambac/kids.webp") .5% 2%/306% auto no-repeat;transform:rotate(-8deg)}
@@ -202,6 +203,14 @@ const ART12=svg(`${[[8,'#ff5a5a',1],[50,'#ff9f43',2],[92,'#4cd17a',3]].map(([x,c
 ${[[150,30,7],[160,18,9],[174,8,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${st(2)}/>`).join('')}
 <path d="M0 104 H180" stroke="${INK}" stroke-width="4"/>${[10,30,50,70,90,110,130,150,170].map(x=>`<rect x="${x-4}" y="102" width="8" height="8" fill="#a86b3c"/>`).join('')}`,'0 0 180 125');
 const ART13=svg(`<rect width="180" height="125" fill="#f8dfcd"/><path d="M0 102Q42 86 92 103T180 101V125H0Z" fill="#b6d1a0"/><circle cx="140" cy="29" r="15" fill="#ffd58c"/><g class="bob" style="transform-origin:90px 66px"><path d="M48 62h83v48H48Z" fill="#fff0c4" ${st(3.5)}/><path d="M39 67 90 23l51 44Z" fill="#db9abc" ${st(4)}/><rect x="82" y="77" width="18" height="33" rx="5" fill="#a6cbb5" ${st(3)}/><circle cx="65" cy="79" r="8" fill="#b8dfeb" ${st(2)}/><circle cx="116" cy="79" r="8" fill="#b8dfeb" ${st(2)}/></g><path d="M22 102v-15m0 8-7-7m7 4 8-6m123 17v-15m0 8-7-7m7 4 8-6" fill="none" stroke="#62906d" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="85" r="5" fill="#df91b5"/><circle cx="152" cy="86" r="5" fill="#df91b5"/>`,'0 0 180 125');
+/* Animal Gym School: four patterned mats (heart, star, dots, stripes) and a ribbon */
+const ART_HJ=svg(`<rect width="180" height="125" fill="#fdf0dc"/><path d="M0 100 H180 V125 H0Z" fill="#e8cfa6"/>
+<g class="bob" style="transform-origin:90px 80px">
+<rect x="10" y="68" width="36" height="32" rx="7" fill="#d64545" ${st(3)}/><path d="M28 92 C18 84 20 76 28 80 C36 76 38 84 28 92Z" fill="#fff"/>
+<rect x="52" y="60" width="36" height="40" rx="7" fill="#2f6fd0" ${st(3)}/><polygon points="${starPts(70,80,10,4.4)}" fill="#fff"/>
+<rect x="94" y="52" width="36" height="48" rx="7" fill="#f2c230" ${st(3)}/>${[[104,62],[120,62],[112,76],[104,90],[120,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/>`).join('')}
+<rect x="136" y="44" width="36" height="56" rx="7" fill="#3c9a4e" ${st(3)}/><path d="M140 60 L168 48 M140 76 L168 64 M140 92 L168 80" stroke="#fff" stroke-width="5"/></g>
+<path d="M14 40 Q40 10 66 34 T120 26 T170 18" fill="none" stroke="#ff7eb6" stroke-width="5" stroke-linecap="round"/>`,'0 0 180 125');
 const PLAY=svg(`<polygon points="22,12 88,50 22,88" fill="${INK}"/>`);
 const T={
   tr:{title:"İpek'in Oyunları",arch:'Arşiv',archSub:'Eski oyunlar burada duruyor, istersen yine oynayabilirsin.',hello:'Merhaba İpek! Hangi oyunu oynamak istersin? Bir karta dokun, oyun açılsın.',play:'Oyna',nw:'Yeni!',
@@ -225,7 +234,8 @@ const T={
       {href:'saklambac/',name:'İpek’le Saklambaç',desc:'Sen ebesin! Say, sonra ormanda, sahilde ve göl kıyısında saklanan üç arkadaşını bul.',tags:['Sayma','Dikkat','Saklambaç'],isNew:true},
       {href:'bade/',name:'İpek ve Bade',desc:'Bade’yi okşa, mamasını ver, tüyle oynat ve ona top at. Dört kalbi de doldur!',tags:['Hayvan bakımı','Oyun','Sevgi'],isNew:true},
       {href:'konusan-kedi/',name:'Konuşan Kedi Pofi',desc:'Pofi’ye bir şey söyle, komik sesiyle seni taklit etsin! Onu sev, gıdıkla, besle ve birlikte dans edin.',tags:['Konuşma','Hayvan bakımı','Okuma gerekmez'],isNew:true},
-      {href:'jimnastik/',name:"İpek'in Jimnastik Salonu",desc:'Koç Bade ile 12 jimnastik hareketi öğren, birlikte yap ve say! Renkli minderler, sayılı denge aleti, trambolin, kurdeleyle şekiller ve büyük gösteri.',tags:['Jimnastik','Sayılar 1-20','Renkler','Şekiller','Vücudumuz'],isNew:true}
+      {href:'jimnastik/',name:"İpek'in Jimnastik Salonu",desc:'Koç Bade ile 12 jimnastik hareketi öğren, birlikte yap ve say! Renkli minderler, sayılı denge aleti, trambolin, kurdeleyle şekiller ve büyük gösteri.',tags:['Jimnastik','Sayılar 1-20','Renkler','Şekiller','Vücudumuz'],isNew:true},
+      {href:'hayvan-jimnastik/',name:'Hayvan Jimnastik Okulu',desc:'Hayvanlarla dört oyun: Kim Bu?, Kim Nerede Yaşar, Ne Yer?, Minderleri Diz ve Gösterimi Hazırla. Her şey sesli, okuma gerekmez.',tags:['Hayvanlar','Dinleme','Doğa','Sıralama','Gösteri'],isNew:true}
     ]},
   en:{title:"Ipek's Games",arch:'Archive',archSub:'Older games live here. You can still play them.',hello:'Hi Ipek! Which game do you want to play? Tap a card to start.',play:'Play',nw:'New!',
     foot:'The “Games” button inside each game brings you back here. Progress is saved separately on each device.',
@@ -248,15 +258,16 @@ const T={
       {href:'saklambac/',name:'Ipek’s Hide & Seek',desc:'You’re it! Count, then find three friends hiding in the forest, on the beach and by the lake.',tags:['Counting','Observation','Hide & Seek'],isNew:true},
       {href:'bade/',name:'Ipek & Bade',desc:'Pet Bade, feed her, make her jump for a feather and play catch. Fill all four hearts!',tags:['Pet care','Play','Kindness'],isNew:true},
       {href:'konusan-kedi/',name:'Pofi the Talking Cat',desc:'Say something and Pofi copies you in a funny voice! Pet, tickle and feed Pofi, then dance together.',tags:['Talking','Pet care','No reading needed'],isNew:true},
-      {href:'jimnastik/',name:"Ipek's Gym",desc:'Learn 12 gymnastics moves with Coach Bade, do them together and count! Colourful mats, a number beam, a trampoline, ribbon shapes and a big show.',tags:['Gymnastics','Numbers 1-20','Colours','Shapes','My body'],isNew:true}
+      {href:'jimnastik/',name:"Ipek's Gym",desc:'Learn 12 gymnastics moves with Coach Bade, do them together and count! Colourful mats, a number beam, a trampoline, ribbon shapes and a big show.',tags:['Gymnastics','Numbers 1-20','Colours','Shapes','My body'],isNew:true},
+      {href:'hayvan-jimnastik/',name:'Animal Gym School',desc:'Four games with animals: who is it, who lives where and eats what, line up the mats, and make your own show. Turkish voice only.',tags:['Animals','Listening','Nature','Sorting','Turkish audio'],isNew:true}
     ]}
 };
-const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">','<div style="background:linear-gradient(105deg,#ef3960 15%,#453274 16% 84%,#ef3960 85%);height:100%;width:100%;text-align:center"><img class="bob" src="kukla/ayi.svg" alt="" style="height:95%"></div>','<div class="seek-kids" aria-hidden="true"><i></i><i></i><i></i></div><i class="grass"></i><i class="grass center"></i><i class="grass"></i>','<img src="bade/bade.webp" alt="">','<img src="konusan-kedi/card.jpg" alt="">',''];
+const ART=[ART1,ART2,ART3,ART4,ART5,ART6,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">','<div style="background:linear-gradient(105deg,#ef3960 15%,#453274 16% 84%,#ef3960 85%);height:100%;width:100%;text-align:center"><img class="bob" src="kukla/ayi.svg" alt="" style="height:95%"></div>','<div class="seek-kids" aria-hidden="true"><i></i><i></i><i></i></div><i class="grass"></i><i class="grass center"></i><i class="grass"></i>','<img src="bade/bade.webp" alt="">','<img src="konusan-kedi/card.jpg" alt="">','',ART_HJ];
 let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
 lang='en'; /* the site always opens in English */
-const featuredOrder={'jimnastik/':5,'konusan-kedi/':4,'bade/':3,'saklambac/':2,'kukla/':1};
+const featuredOrder={'hayvan-jimnastik/':6,'jimnastik/':5,'konusan-kedi/':4,'bade/':3,'saklambac/':2,'kukla/':1};
 function render(){
   const l=T[lang];
   document.documentElement.lang=lang;document.title=l.title;
