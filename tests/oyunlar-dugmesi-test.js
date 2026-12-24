@@ -8,7 +8,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const GAMES = ['agac', 'sayi-treni', 'veteriner', 'minik-kasif', 'unicorn', 'cesnigir', 'araba', 'evcilik', 'kukla',
-  'zeka', 'boyama', 'kelebek', 'yardim', 'direksiyon'];
+  'zeka', 'boyama', 'kelebek', 'yardim', 'direksiyon', 'orkestra', 'bahce', 'hava', 'yuzer-batar', 'duygular'];
 // saklambaç: düğme yalnızca oyun içinde (açılışta kendi ev düğmesi var)
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf', '.webmanifest': 'application/json' };

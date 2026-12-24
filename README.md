@@ -2,7 +2,7 @@
 
 Educational web games for Ipek, learning in Turkish and English.
 Every game works on phones, tablets and desktops, uses touch controls and opens in English by default and can be switched to Turkish (TR) with the
-EN/TR toggle (Ice Cream Shop is Turkish only; Little House starts in Turkish).
+EN/TR toggle (Ice Cream Shop is Turkish only; Little House and the five games built on `ortak/` start in Turkish).
 
 **Play:** https://sguven.github.io/ipek-oyunlari/
 
@@ -30,6 +30,11 @@ EN/TR toggle (Ice Cream Shop is Turkish only; Little House starts in Turkish).
 | `konusan-kedi/` | Pofi the Talking Cat | Talk and Pofi repeats it in a higher, funny voice (microphone; nothing is saved or sent). Pet, tickle, tap the nose, feet or tail, feed fish, milk, cupcakes and strawberries, dance and pop bubbles. No reading needed |
 | `jimnastik/` | Ipek’s Gym | First gymnastics moves for a 4-year-old with Coach Bade the cat: watch a move, do it together and count. Seven stations: body parts, colours and “first, then” on the mats, the number line to 20 on the beam, counting jumps on the trampoline, matching poses and shadows, drawing shapes and numerals with a ribbon, and remembering the order of a show; then she makes her own show. Moves that need a grown-up (forward roll, cartwheel) say so. No reading needed |
 | `hayvan-jimnastik/` | Animal Gym School (Hayvan Jimnastik Okulu) | Four short games with animals for a 4-year-old, Turkish voice only: who is it (first sounds), who lives where and eats what (checked facts), line up patterned mats so the animal can cross, and build your own show with outfit, stage, music and moves. Multi-file ES modules, works offline. Pictures are AI-generated with the open SDXL-Turbo model (Powered by Stability AI); known limits are listed in `hayvan-jimnastik/README.md`. No reading needed |
+| `orkestra/` | Ipek's Orchestra | Listening and music for a 4-year-old with six animals and six instruments: find the instrument behind the curtain, high or low, repeat a melody that grows, play "Twinkle, Twinkle" with glowing keys, or lead the band freely. No reading needed |
+| `bahce/` | Ipek's Little Garden | How a plant grows: dig, sow, give water (not a sock!), let the sun out, a bee visits, count the harvest, then put seed, sprout and plant in order. The soil is cut open so roots and carrots can be seen. Five plants. No reading needed |
+| `hava/` | What's the Weather? | Sun, rain, snow and wind: look out of the window, choose clothes that fit and hear why, then play outside (sandcastle, puddles, snowman, kite). No reading needed |
+| `yuzer-batar/` | Float or Sink? | First science: guess, drop things into the tank and see. An orange floats only with its peel on; dough sinks as a ball and floats as a boat. No reading needed |
+| `duygular/` | Feelings Friends | Happy, sad, angry, surprised, scared, sleepy: find the friend, see what happened and help (a hug, deep breaths, a lamp, a blanket), then make faces in a mirror. No reading needed |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
@@ -45,6 +50,10 @@ Folder names are Turkish because they are part of each game's web address.
 - Ipek’s Gym draws İpek with a small skeleton: `jimnastik/rig.js` holds the poses (joint angles) and the moves,
   `hall.js` the gym and Coach Bade, `lines.js` every sentence, `game.js` the stations. A new move needs a pose, an
   entry in `MOVES` and its words in `lines.js`.
+- `orkestra/`, `bahce/`, `hava/`, `yuzer-batar/` and `duygular/` share one engine: `ortak/motor.js` (header, recorded voice, questions,
+  hints, stars), `ortak/motor.css` and `ortak/cizim.js` (the animals with six feelings, and İpek). Each game adds its own `lines.js`
+  (every sentence by id, Turkish and English) and `game.js` (its pictures and story). A change in `ortak/` touches all five.
+- These five games are hidden on the home page for now (`hidden:true` on their cards in the root `index.html`); their own addresses work.
 - Recorded voice lines live in each game's `audio/` folder, listed in `audio/manifest.json`.
   Turkish clips are in `audio/kadin/` (manifest `clips`), English clips in `audio/en/` (manifest `en`); both map the
   exact sentence to its file, so a changed sentence needs a new clip. Turkish: `python3 tools/ses-anne.py <game> "Cümle."`
@@ -92,6 +101,7 @@ node dondurma-test.js    # Ice Cream Shop
 node bade-test.js          # Ipek & Bade
 node ebeveyn-test.js       # Parents' page and time counter
 node jimnastik-test.js     # Ipek's Gym
+node ortak-test.js         # Orchestra, Little Garden, Weather, Float or Sink, Feelings
 node --test saklambac-test.js # Hide & Seek rules and assets (Node only)
 ```
 

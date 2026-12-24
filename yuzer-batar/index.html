@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yüzer mi, Batar mı?</title>
+<script src="../ebeveyn/kayit.js" defer></script>
+<meta name="description" content="Yüzer mi, Batar mı?: eşyaları suya bırak, tahmin et ve gör. Guess, drop things into the water and find out.">
+<meta name="theme-color" content="#d7f3ff">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yüzer mi, Batar mı?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../ortak/motor.css">
+<style>
+:root{--bg2:#d7f3ff;--bg1:#e9fff6}
+.held{cursor:pointer}
+.held>g{transform-box:fill-box;transform-origin:50% 50%}
+.held.tapme>g{animation:float 1.3s ease-in-out infinite}
+.sail{animation:sail 7s ease-in-out infinite}
+@keyframes sail{0%,100%{transform:translateX(0)}25%{transform:translateX(-80px)}75%{transform:translateX(80px)}}
+.bub circle{animation:bub 3.6s linear infinite}
+@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-135px);opacity:.2}}
+</style>
+</head>
+<body>
+<script src="../ortak/motor.js"></script>
+<script src="../ortak/cizim.js"></script>
+<script src="lines.js"></script>
+<script src="game.js"></script>
+<!-- oyunlar-dugmesi:basla (tools/oyunlar-dugmesi.js ile üretilir, elle değiştirmeyin) -->
+<style>
+.ipek-oyunlar{position:relative;display:grid;place-items:center;flex:none;text-decoration:none;color:inherit;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ipek-oyunlar svg{display:block!important;width:62%!important;height:62%!important;max-width:34px!important;max-height:34px!important;margin:0!important}
+.round.ipek-oyunlar,.ipek-oyunlar{background:#fff}
+.ipek-oyunlar:active{transform:scale(.92)}
+[hidden]+.ipek-oyunlar[data-io-after]{display:none!important}
+
+</style>
+<script>
+(function () {
+  var C = {"after":[],"replace":["#gamesLink"],"cls":"round"};
+  var SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="21" height="21" rx="6" fill="#e8735a"/><rect x="35" y="8" width="21" height="21" rx="6" fill="#f2b84b"/><rect x="8" y="35" width="21" height="21" rx="6" fill="#5fae7a"/><rect x="35" y="35" width="21" height="21" rx="6" fill="#5b8fd6"/></svg>';
+  var going = false;
+  function go(a) { if (going) return; going = true; location.href = a.href; setTimeout(function () { going = false; }, 1500); }
+  function make(kind) {
+    var a = document.createElement('a');
+    a.href = '../'; a.className = (C.cls ? C.cls + ' ' : '') + 'ipek-oyunlar'; a.draggable = false;
+    a.setAttribute('aria-label', 'Tüm oyunlar / All games');
+    a.setAttribute('data-io-' + kind, '');
+    a.innerHTML = SVG;
+    // Tek dokunuş yeter. Oyunun kendi dokunma dinleyicileri düğmeyi yutmasın diye olaylar burada durdurulur;
+    // bazı oyunlar touchstart'ı engellediği için iPhone/iPad'de click gelmeyebilir: pointerup'ta da gidilir.
+    var downId = null;
+    a.addEventListener('pointerdown', function (e) { e.stopPropagation(); downId = e.pointerId; });
+    a.addEventListener('pointerup', function (e) {
+      e.stopPropagation();
+      if (e.pointerType !== 'mouse' && downId === e.pointerId) { e.preventDefault(); go(a); }
+      downId = null;
+    });
+    a.addEventListener('pointercancel', function () { downId = null; });
+    a.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+    a.addEventListener('touchend', function (e) { e.stopPropagation(); });
+    a.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); go(a); });
+    return a;
+  }
+  function init() {
+    C.replace.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) {
+      el.parentNode.insertBefore(make('replace'), el); el.style.setProperty('display', 'none', 'important'); el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; }); });
+    C.after.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) {
+      el.parentNode.insertBefore(make('after'), el.nextSibling); }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<!-- oyunlar-dugmesi:bitti -->
+</body>
+</html>

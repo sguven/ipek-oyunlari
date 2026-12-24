@@ -29,6 +29,12 @@ const GAMES = {
   yardim:        { replace: ['#gamesLink'], after: ['#backBtn'], cls: 'round' },
   direksiyon:    { replace: ['#gamesLink'], after: ['#homeBtn'], cls: 'round white' },
   saklambac:     { after: ['#back'], cls: 'round', css: '#hud .ipek-oyunlar{pointer-events:auto;margin-right:auto}' },
+  // ortak motorlu oyunlar (ortak/motor.js başlığı kendisi kurar)
+  orkestra: { replace: ['#gamesLink'], cls: 'round' },
+  bahce: { replace: ['#gamesLink'], cls: 'round' },
+  hava: { replace: ['#gamesLink'], cls: 'round' },
+  'yuzer-batar': { replace: ['#gamesLink'], cls: 'round' },
+  duygular: { replace: ['#gamesLink'], cls: 'round' },
 };
 
 const START = '<!-- oyunlar-dugmesi:basla (tools/oyunlar-dugmesi.js ile üretilir, elle değiştirmeyin) -->';
