@@ -82,7 +82,7 @@ export function kartlar(html) {
   const out = new Map(), re = /\{\s*href:\s*'([a-z0-9-]+)\/',\s*name:\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")([^\n]*)/g;
   for (const m of html.matchAll(re)) {
     if (out.has(m[1])) continue;
-    const ad = (m[2] ?? m[3]).replace(/\\(.)/g, '$1').replace(/^İpek['’]in /, '');
+    const ad = (m[2] ?? m[3]).replace(/\\(.)/g, '$1');
     out.set(m[1], { id: m[1], ad, gizli: /hidden:\s*true/.test(m[4]) });
   }
   return [...out.values()];
