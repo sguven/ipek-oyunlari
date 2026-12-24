@@ -24,6 +24,7 @@ function show(name) {
   for (const s of screens) $('#' + s).hidden = s !== name;
   $('#replayBtn').hidden = name === 'start';
   $('#homeBtn').hidden = name !== 'play';
+  $('#gamesBtn').hidden = name === 'play';
   hook.screen = name;
 }
 
@@ -50,8 +51,31 @@ async function boot() {
   $('#startBtn').addEventListener('pointerdown', start, { once: true });
   $('#replayBtn').addEventListener('pointerdown', (e) => { press(e.currentTarget); audio.replay(); });
   $('#homeBtn').addEventListener('pointerdown', (e) => { press(e.currentTarget); goHome(); });
+  setupGamesBtn($('#gamesBtn'));
   $('#againBtn').addEventListener('pointerdown', (e) => { press(e.currentTarget); session.restart(); ending = false; goHome(); });
   hook.ready = true;
+}
+
+// Tüm oyunlar düğmesi: 1 sn basılı tutunca sitenin ana sayfasına gider (kazara çıkış olmasın).
+// Kısa dokunuş yalnızca düğmeyi kıpırdatır. Klavyeyle (Enter) normal bağlantı gibi çalışır.
+const GAMES_HOLD_MS = 1000;
+function setupGamesBtn(btn) {
+  const ring = btn.querySelector('.ring');
+  let timer = null, raf = 0, t0 = 0;
+  const setP = (p) => ring.style.setProperty('--p', p);
+  const stop = () => { clearTimeout(timer); cancelAnimationFrame(raf); setP(0); const was = !!timer; timer = null; return was; };
+  const nudge = () => { btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge'); };
+  const tick = () => { setP(Math.min(1, (performance.now() - t0) / GAMES_HOLD_MS)); raf = requestAnimationFrame(tick); };
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); stop(); t0 = performance.now(); tick();
+    timer = setTimeout(() => { stop(); hook.leaving = true; location.href = btn.href; }, GAMES_HOLD_MS);
+  });
+  btn.addEventListener('pointerup', () => { if (stop()) nudge(); });
+  for (const ev of ['pointerleave', 'pointercancel']) btn.addEventListener(ev, stop);
+  btn.addEventListener('animationend', () => btn.classList.remove('nudge'));
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  // fare/dokunuş tıklaması hemen götürmesin; klavye (detail 0) götürsün
+  btn.addEventListener('click', (e) => { if (e.detail !== 0) e.preventDefault(); });
 }
 
 async function start(e) {
