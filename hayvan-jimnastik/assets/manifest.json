@@ -1,0 +1,1903 @@
+{
+ "style": "Style: warm storybook-documentary wildlife photograph. Anatomically accurate animal, detailed natural fur or feathers, soft golden late-afternoon light through tall windows, gentle rim light, soft shadows, shallow depth of field, natural slightly warm colours. Friendly, relaxed and calm expression with soft catchlights in the eyes; never scary, never uncanny, no human facial features, not cartoon, not 3D plastic, no clothing unless stated, no text, no logos, no watermark. Same individual animal in every pose of the set: same markings, colours and proportions; camera at the animal's eye level.",
+ "licenses": "Her 'final' öğe için license ve source doldurulur (ör. 'CC0', 'CC BY 4.0 – yazar', 'özgün – Serhat'). Placeholder'lar bu repoda çizildi (özgün).",
+ "assets": [
+  {
+   "file": "assets/animals/tavsan/idle.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, sitting calmly on all four paws, ears up, looking at the viewer, mouth closed.",
+   "notes": "Kabuk bunu nefes alma ve göz kırpma ile canlandırır."
+  },
+  {
+   "file": "assets/animals/tavsan/blink.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical.",
+   "notes": "Idle ile piksel piksel aynı kadraj olmalı; göz kırpma için bir anlığına gösterilir."
+  },
+  {
+   "file": "assets/animals/tavsan/happy.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, sitting a little more upright, ears perked high, bright eyes, nose twitching, clearly content."
+  },
+  {
+   "file": "assets/animals/tavsan/thinking.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, one ear turned, curious attentive look, sitting still.",
+   "notes": "Yanlış sıralamada 'şaşkın' bakış için de kullanılır; asla üzgün ya da korkmuş görünmemeli."
+  },
+  {
+   "file": "assets/animals/tavsan/jumping.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop (a 'binky'), body stretched, hind legs extended behind, front paws tucked, ears up, all paws off the ground.",
+   "notes": "Kabuk zıplamayı yukarı-aşağı hareket ve ezilip uzama ile ekler; görsel havadaki anı göstermeli."
+  },
+  {
+   "file": "assets/animals/tavsan/balancing.webp",
+   "type": "image",
+   "label": "tavşan",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young wild-type agouti European rabbit (brown-grey fur, cream belly, white fluffy tail, upright ears with dark tips), full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing with all four paws on a low padded wooden gymnastics balance beam (beam included in the image, cut off at both edges), focused calm expression.",
+   "notes": "Gerçek tavşan anatomisine uygun: tek ayak üstünde değil, dört pati alçak kirişte."
+  },
+  {
+   "file": "assets/scenes/salon.webp",
+   "type": "image",
+   "label": "jimnastik salonu",
+   "pose_tr": "arka plan",
+   "size": [
+    2400,
+    1600
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A sunlit children's gymnastics hall, wide landscape view at a 4-year-old's eye level: honey-coloured wooden floor, soft blue and peach foam mats, a low padded balance beam, a small trampoline, wall bars, tall windows with warm sunlight and gentle dust motes, plants in the corners; empty of people and animals, calm and tidy, lots of open floor space in the lower middle third for characters.",
+   "notes": "Karakterler üstüne yerleşir; orta-alt bölge boş kalmalı. Dikey ekranda ortadan kırpılır.",
+   "size_role": "background"
+  },
+  {
+   "file": "assets/scenes/kapi-dil.webp",
+   "type": "image",
+   "label": "Kim Bu? kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door in the gym hall, slightly open, a curious rabbit and a cat peeking out of it together. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/scenes/kapi-fen.webp",
+   "type": "image",
+   "label": "Kim Nerede Yaşar? kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door opening onto a sunny meadow with a beehive, a pond and a forest edge, a bear cub and a bee visible. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/scenes/kapi-mantik.webp",
+   "type": "image",
+   "label": "Minderleri Diz kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door with three soft gymnastics mats of different sizes, colours and textures (striped, dotted, plain) stacked beside it, a monkey sitting on top. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/scenes/kapi-yaraticilik.webp",
+   "type": "image",
+   "label": "Gösterimi Hazırla kapısı",
+   "pose_tr": "oyun kapısı",
+   "size": [
+    768,
+    1024
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Portrait picture card: an arched wooden door framed by a small red theatre curtain and warm spotlights, a duckling standing on the little stage. Clear single focal point, readable at small size."
+  },
+  {
+   "file": "assets/sounds/tavsan.mp3",
+   "type": "sound",
+   "label": "tavşan sesi",
+   "pose_tr": "gerçek tavşan kaydı",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Gerçek, lisanslı bir tavşan kaydı (CC0 / CC BY): burun çekiştirme, hafif ayak vurma ya da havuç kemirme; 1-2 sn, gürültüsüz, -16 LUFS.",
+   "notes": "Tavşanlar çoğunlukla sessizdir; Dil 1. seviyede (sesten hayvanı bul) kullanılmaz."
+  },
+  {
+   "file": "assets/music/salon.mp3",
+   "type": "music",
+   "label": "salon müziği",
+   "pose_tr": "arka plan müziği",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "prompt": "Özgün ya da lisanslı (CC0/CC BY), sakin, akustik, 90-100 BPM, döngüye uygun 60-90 sn enstrümantal; ani ses yok. Konuşma sırasında oyun bunu yaklaşık %70 kısar."
+  },
+  {
+   "file": "assets/sounds/alkis.mp3",
+   "type": "sound",
+   "label": "alkış",
+   "pose_tr": "yumuşak alkış",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "prompt": "Lisanslı, kısa (2-3 sn), yumuşak çocuk/aile alkışı; çığlık ve ıslık yok."
+  },
+  {
+   "file": "assets/animals/kedi/idle.webp",
+   "type": "image",
+   "label": "kedi",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/kedi/blink.webp",
+   "type": "image",
+   "label": "kedi",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/kedi/happy.webp",
+   "type": "image",
+   "label": "kedi",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/kedi/thinking.webp",
+   "type": "image",
+   "label": "kedi",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/kedi/jumping.webp",
+   "type": "image",
+   "label": "kedi",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/kedi/balancing.webp",
+   "type": "image",
+   "label": "kedi",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly adult domestic shorthair cat with orange-and-white tabby fur, long white whiskers, green eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/kedi.mp3",
+   "type": "sound",
+   "label": "kedi sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "final",
+   "license": "CC BY-NC 3.0 (ESC-50, K. J. Piczak); asıl kayıt Freesound",
+   "source": "ESC-50 4-120160-A-5.wav, https://freesound.org/s/120160/ ; kırpıldı, ses düzeyi ayarlandı",
+   "prompt": "Gerçek, lisanslı bir kedi kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS.",
+   "notes": "Ticari olmayan kullanım için lisanslı; uygulama satılacaksa değiştirilmeli."
+  },
+  {
+   "file": "assets/animals/kopek/idle.webp",
+   "type": "image",
+   "label": "köpek",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/kopek/blink.webp",
+   "type": "image",
+   "label": "köpek",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/kopek/happy.webp",
+   "type": "image",
+   "label": "köpek",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/kopek/thinking.webp",
+   "type": "image",
+   "label": "köpek",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/kopek/jumping.webp",
+   "type": "image",
+   "label": "köpek",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/kopek/balancing.webp",
+   "type": "image",
+   "label": "köpek",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly medium-sized mixed-breed dog with a golden-tan short coat, floppy ears, warm brown eyes, tongue slightly out, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/kopek.mp3",
+   "type": "sound",
+   "label": "köpek sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "final",
+   "license": "CC BY-NC 3.0 (ESC-50, K. J. Piczak); asıl kayıt Freesound",
+   "source": "ESC-50 2-114280-A-0.wav, https://freesound.org/s/114280/ ; kırpıldı, ses düzeyi ayarlandı",
+   "prompt": "Gerçek, lisanslı bir köpek kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS.",
+   "notes": "Ticari olmayan kullanım için lisanslı; uygulama satılacaksa değiştirilmeli."
+  },
+  {
+   "file": "assets/animals/inek/idle.webp",
+   "type": "image",
+   "label": "inek",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/inek/blink.webp",
+   "type": "image",
+   "label": "inek",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/inek/happy.webp",
+   "type": "image",
+   "label": "inek",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/inek/thinking.webp",
+   "type": "image",
+   "label": "inek",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/inek/jumping.webp",
+   "type": "image",
+   "label": "inek",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/inek/balancing.webp",
+   "type": "image",
+   "label": "inek",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A gentle young Holstein-Friesian dairy cow with black-and-white patches, pink nose, small horns buds, ear tags removed, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/inek.mp3",
+   "type": "sound",
+   "label": "inek sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "final",
+   "license": "CC BY-NC 3.0 (ESC-50, K. J. Piczak); asıl kayıt Freesound",
+   "source": "ESC-50 2-103428-A-3.wav, https://freesound.org/s/103428/ ; kırpıldı, ses düzeyi ayarlandı",
+   "prompt": "Gerçek, lisanslı bir inek kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS.",
+   "notes": "Ticari olmayan kullanım için lisanslı; uygulama satılacaksa değiştirilmeli."
+  },
+  {
+   "file": "assets/animals/kuzu/idle.webp",
+   "type": "image",
+   "label": "kuzu",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/kuzu/blink.webp",
+   "type": "image",
+   "label": "kuzu",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/kuzu/happy.webp",
+   "type": "image",
+   "label": "kuzu",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/kuzu/thinking.webp",
+   "type": "image",
+   "label": "kuzu",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/kuzu/jumping.webp",
+   "type": "image",
+   "label": "kuzu",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/kuzu/balancing.webp",
+   "type": "image",
+   "label": "kuzu",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A young white lamb (a few weeks old) with soft curly fleece, pink-tinged ears, dark gentle eyes, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/kuzu.mp3",
+   "type": "sound",
+   "label": "kuzu sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "final",
+   "license": "CC BY-NC 3.0 (ESC-50, K. J. Piczak); asıl kayıt Freesound",
+   "source": "ESC-50 5-198891-A-8.wav, https://freesound.org/s/198891/ ; kırpıldı, ses düzeyi ayarlandı",
+   "prompt": "Gerçek, lisanslı bir kuzu kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS.",
+   "notes": "Ticari olmayan kullanım için lisanslı; uygulama satılacaksa değiştirilmeli. Kayıt yetişkin koyun melemesi olabilir (ESC-50 \"sheep\" sınıfı)."
+  },
+  {
+   "file": "assets/animals/ordek/idle.webp",
+   "type": "image",
+   "label": "ördek",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/ordek/blink.webp",
+   "type": "image",
+   "label": "ördek",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/ordek/happy.webp",
+   "type": "image",
+   "label": "ördek",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/ordek/thinking.webp",
+   "type": "image",
+   "label": "ördek",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/ordek/jumping.webp",
+   "type": "image",
+   "label": "ördek",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/ordek/balancing.webp",
+   "type": "image",
+   "label": "ördek",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly mallard duck (drake) with glossy green head, white neck ring, grey body and orange webbed feet, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/ordek.mp3",
+   "type": "sound",
+   "label": "ördek sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Gerçek, lisanslı bir ördek kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS."
+  },
+  {
+   "file": "assets/animals/maymun/idle.webp",
+   "type": "image",
+   "label": "maymun",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/maymun/blink.webp",
+   "type": "image",
+   "label": "maymun",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/maymun/happy.webp",
+   "type": "image",
+   "label": "maymun",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/maymun/thinking.webp",
+   "type": "image",
+   "label": "maymun",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/maymun/jumping.webp",
+   "type": "image",
+   "label": "maymun",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/maymun/balancing.webp",
+   "type": "image",
+   "label": "maymun",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young common squirrel monkey (Saimiri) with golden-orange arms, olive back, white face mask and long tail, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/maymun.mp3",
+   "type": "sound",
+   "label": "maymun sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Gerçek, lisanslı bir maymun kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS."
+  },
+  {
+   "file": "assets/animals/fil/idle.webp",
+   "type": "image",
+   "label": "fil",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, standing or sitting calmly, looking at the viewer, mouth closed."
+  },
+  {
+   "file": "assets/animals/fil/blink.webp",
+   "type": "image",
+   "label": "fil",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/fil/happy.webp",
+   "type": "image",
+   "label": "fil",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, a little more upright, bright eyes, clearly content and cheerful."
+  },
+  {
+   "file": "assets/animals/fil/thinking.webp",
+   "type": "image",
+   "label": "fil",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, head tilted slightly to one side, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/fil/jumping.webp",
+   "type": "image",
+   "label": "fil",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, mid-air joyful hop, all feet off the ground, body stretched naturally for this species."
+  },
+  {
+   "file": "assets/animals/fil/balancing.webp",
+   "type": "image",
+   "label": "fil",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young African savanna elephant calf with wrinkled grey skin, big ears, short tusks not yet visible, curious trunk, full body, three-quarter view facing front-left, centred, on a fully transparent background with no ground shadow, carefully standing on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), focused calm expression; anatomically natural stance for this species."
+  },
+  {
+   "file": "assets/sounds/fil.mp3",
+   "type": "sound",
+   "label": "fil sesi",
+   "pose_tr": "gerçek hayvan kaydı",
+   "status": "missing",
+   "license": null,
+   "source": null,
+   "prompt": "Gerçek, lisanslı bir fil kaydı (CC0 / CC BY): tek, net, tanınır ses; 1-3 sn, gürültüsüz, -18 LUFS."
+  },
+  {
+   "file": "assets/animals/ari/idle.webp",
+   "type": "image",
+   "label": "arı",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
+  },
+  {
+   "file": "assets/animals/ari/happy.webp",
+   "type": "image",
+   "label": "arı",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
+  },
+  {
+   "file": "assets/animals/ari/thinking.webp",
+   "type": "image",
+   "label": "arı",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/ari/jumping.webp",
+   "type": "image",
+   "label": "arı",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
+  },
+  {
+   "file": "assets/animals/ari/balancing.webp",
+   "type": "image",
+   "label": "arı",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
+  },
+  {
+   "file": "assets/animals/ari/blink.webp",
+   "type": "image",
+   "label": "arı",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly European honey bee (Apis mellifera) worker, golden-brown striped abdomen, fuzzy thorax, translucent wings, shown large and close-up, cute but anatomically accurate (six legs, two pairs of wings), full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/balik/idle.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
+  },
+  {
+   "file": "assets/animals/balik/happy.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
+  },
+  {
+   "file": "assets/animals/balik/thinking.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/balik/jumping.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
+  },
+  {
+   "file": "assets/animals/balik/balancing.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
+  },
+  {
+   "file": "assets/animals/balik/blink.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly common sea bream-like Mediterranean fish (gilthead seabream, Sparus aurata) with silver body and golden band between the eyes, side view, fins spread, wet glossy scales, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/kus/idle.webp",
+   "type": "image",
+   "label": "kuş",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
+  },
+  {
+   "file": "assets/animals/kus/happy.webp",
+   "type": "image",
+   "label": "kuş",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
+  },
+  {
+   "file": "assets/animals/kus/thinking.webp",
+   "type": "image",
+   "label": "kuş",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/kus/jumping.webp",
+   "type": "image",
+   "label": "kuş",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
+  },
+  {
+   "file": "assets/animals/kus/balancing.webp",
+   "type": "image",
+   "label": "kuş",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
+  },
+  {
+   "file": "assets/animals/kus/blink.webp",
+   "type": "image",
+   "label": "kuş",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly house sparrow (Passer domesticus), male, brown and grey plumage with black bib, round body, bright dark eye, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/ayi/idle.webp",
+   "type": "image",
+   "label": "ayı",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
+  },
+  {
+   "file": "assets/animals/ayi/happy.webp",
+   "type": "image",
+   "label": "ayı",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
+  },
+  {
+   "file": "assets/animals/ayi/thinking.webp",
+   "type": "image",
+   "label": "ayı",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/ayi/jumping.webp",
+   "type": "image",
+   "label": "ayı",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
+  },
+  {
+   "file": "assets/animals/ayi/balancing.webp",
+   "type": "image",
+   "label": "ayı",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
+  },
+  {
+   "file": "assets/animals/ayi/blink.webp",
+   "type": "image",
+   "label": "ayı",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young Eurasian brown bear (Ursus arctos) cub-adolescent with thick chocolate-brown fur, round ears, gentle face, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/panda/idle.webp",
+   "type": "image",
+   "label": "panda",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
+  },
+  {
+   "file": "assets/animals/panda/happy.webp",
+   "type": "image",
+   "label": "panda",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
+  },
+  {
+   "file": "assets/animals/panda/thinking.webp",
+   "type": "image",
+   "label": "panda",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/panda/jumping.webp",
+   "type": "image",
+   "label": "panda",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
+  },
+  {
+   "file": "assets/animals/panda/balancing.webp",
+   "type": "image",
+   "label": "panda",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
+  },
+  {
+   "file": "assets/animals/panda/blink.webp",
+   "type": "image",
+   "label": "panda",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly young giant panda (Ailuropoda melanoleuca) with clean black-and-white fur, black eye patches, round ears, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/animals/sincap/idle.webp",
+   "type": "image",
+   "label": "sincap",
+   "pose_tr": "bekliyor (idle)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, resting calmly in a natural pose, looking at the viewer."
+  },
+  {
+   "file": "assets/animals/sincap/happy.webp",
+   "type": "image",
+   "label": "sincap",
+   "pose_tr": "mutlu (happy)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, lively and content, bright eyes."
+  },
+  {
+   "file": "assets/animals/sincap/thinking.webp",
+   "type": "image",
+   "label": "sincap",
+   "pose_tr": "düşünüyor (thinking)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, head tilted slightly, curious attentive look, still."
+  },
+  {
+   "file": "assets/animals/sincap/jumping.webp",
+   "type": "image",
+   "label": "sincap",
+   "pose_tr": "zıplıyor (jumping)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, a joyful leap natural for this species, all of the body off the ground or water."
+  },
+  {
+   "file": "assets/animals/sincap/balancing.webp",
+   "type": "image",
+   "label": "sincap",
+   "pose_tr": "denge (balancing)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, carefully balanced on a low padded wooden gymnastics balance beam (beam in the image, cut off at both edges), natural stance for this species."
+  },
+  {
+   "file": "assets/animals/sincap/blink.webp",
+   "type": "image",
+   "label": "sincap",
+   "pose_tr": "göz kırpıyor (idle, gözler kapalı)",
+   "size": [
+    1024,
+    1024
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A friendly Eurasian red squirrel (Sciurus vulgaris) with russet-red fur, ear tufts, cream belly and big bushy tail, full body, three-quarter view, centred, on a fully transparent background with no ground shadow, exactly the same pose and framing as the idle image, eyes gently closed, everything else identical."
+  },
+  {
+   "file": "assets/places/kovan.webp",
+   "type": "image",
+   "label": "kovan",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A traditional wooden beehive box on a sunny meadow edge, bees around the entrance, wildflowers. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/places/deniz.webp",
+   "type": "image",
+   "label": "deniz",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A calm clear turquoise Mediterranean sea seen half above and half below the waterline, sunlight rays and sandy bottom. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/places/ahir.webp",
+   "type": "image",
+   "label": "ahır",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A clean, friendly wooden farm barn interior with fresh straw, open door and warm light. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/places/yuva.webp",
+   "type": "image",
+   "label": "yuva",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A small round bird nest woven from twigs, dry grass and feathers on a tree branch, with three small eggs. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/places/in.webp",
+   "type": "image",
+   "label": "in",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: The entrance of a dry, cozy bear den dug under tree roots on a forested hillside, soft moss, not dark or scary. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/foods/bambu.webp",
+   "type": "image",
+   "label": "bambu",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A fresh bundle of green bamboo stalks with leaves. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/foods/findik.webp",
+   "type": "image",
+   "label": "fındık",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A small heap of whole hazelnuts, some in green husks, some cracked open. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/foods/ot.webp",
+   "type": "image",
+   "label": "ot",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A fresh bundle of green meadow grass and clover. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/foods/balik_yem.webp",
+   "type": "image",
+   "label": "balık",
+   "pose_tr": "kart",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card: A single fresh silvery river salmon, whole, as bear food, natural not gory. Clear single subject, readable at small size, soft natural light."
+  },
+  {
+   "file": "assets/mats/kirmizi.webp",
+   "type": "image",
+   "label": "kırmızı kalpli minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in red with a large white heart printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/mats/mavi.webp",
+   "type": "image",
+   "label": "mavi yıldızlı minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in blue with a large white five-pointed star printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/mats/sari.webp",
+   "type": "image",
+   "label": "sarı benekli minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in sunny yellow with evenly spaced round white polka dots printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/mats/yesil.webp",
+   "type": "image",
+   "label": "yeşil çizgili minder",
+   "pose_tr": "minder (üstten)",
+   "size": [
+    768,
+    768
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A single square soft gymnastics floor mat seen from directly above, thick foam with rounded edges and stitched seams, matte vinyl cover in green with broad white diagonal stripes printed across it, realistic fabric texture and soft shadow edges, on a fully transparent background. The pattern must stay clearly visible so the mat can be told apart without colour."
+  },
+  {
+   "file": "assets/music/neseli.mp3",
+   "type": "music",
+   "label": "neşeli müzik",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "notes": "Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir",
+   "prompt": "Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır)."
+  },
+  {
+   "file": "assets/music/sakin.mp3",
+   "type": "music",
+   "label": "sakin müzik",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "notes": "Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir",
+   "prompt": "Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır)."
+  },
+  {
+   "file": "assets/music/enerjik.mp3",
+   "type": "music",
+   "label": "enerjik müzik",
+   "status": "final",
+   "license": "Özgün, CC0 (tools/hayvan-jimnastik-muzik.py ile üretildi)",
+   "source": "tools/hayvan-jimnastik-muzik.py",
+   "notes": "Basit, özgün sentez döngü; istenirse aynı adla lisanslı gerçek bir kayıt konabilir",
+   "prompt": "Özgün, basit sentez müzik döngüsü; araç: tools/hayvan-jimnastik-muzik.py. İstenirse aynı adla lisanslı bir çocuk müziği konabilir (lisansı buraya yazılır)."
+  },
+  {
+   "file": "assets/outfits/kurdele.webp",
+   "type": "image",
+   "label": "kurdele",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A large soft satin hair bow in pink, slightly glossy, seen from the front, made to sit on top of an animal's head, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-kurdele.webp",
+   "type": "image",
+   "label": "kurdele kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing large soft satin hair bow in pink on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/outfits/tac.webp",
+   "type": "image",
+   "label": "taç",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A small, light gymnastics-competition tiara with tiny sparkling stones, gold-coloured metal, seen from the front, made to sit on an animal's head, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-tac.webp",
+   "type": "image",
+   "label": "taç kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing small on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/outfits/pelerin.webp",
+   "type": "image",
+   "label": "pelerin",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A short shimmering purple gymnastics cape with a silver star trim, seen from the front as if worn on an animal's shoulders, lower part flowing, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-pelerin.webp",
+   "type": "image",
+   "label": "pelerin kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing short shimmering purple gymnastics cape with a silver star trim on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/outfits/papyon.webp",
+   "type": "image",
+   "label": "papyon",
+   "pose_tr": "kıyafet (önden)",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A neat red bow tie with white polka dots, seen from the front, made to sit at an animal's neck, realistic fabric, on a fully transparent background, no animal in the image."
+  },
+  {
+   "file": "assets/outfits/kart-papyon.webp",
+   "type": "image",
+   "label": "papyon kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card showing neat red bow tie with white polka dots on a soft cream background, single clear subject."
+  },
+  {
+   "file": "assets/stages/orman.webp",
+   "type": "image",
+   "label": "orman sahnesi",
+   "pose_tr": "sahne arka planı",
+   "size": [
+    1600,
+    1000
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A small wooden open-air stage in a sunny forest clearing, ferns and tall trees around, warm afternoon light, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
+  },
+  {
+   "file": "assets/stages/deniz.webp",
+   "type": "image",
+   "label": "deniz kenarı sahnesi",
+   "pose_tr": "sahne arka planı",
+   "size": [
+    1600,
+    1000
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A low wooden stage on a calm sandy beach at golden hour, gentle waves and a soft orange sky, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
+  },
+  {
+   "file": "assets/stages/gece.webp",
+   "type": "image",
+   "label": "yıldızlı gece sahnesi",
+   "pose_tr": "sahne arka planı",
+   "size": [
+    1600,
+    1000
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "A cosy garden stage at dusk under a deep blue starry sky with warm string lights, calm and friendly, never dark or scary, empty stage floor in the centre, wide landscape composition with the stage floor in the lower third."
+  },
+  {
+   "file": "assets/music/kart-neseli.webp",
+   "type": "image",
+   "label": "neşeli müzik kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card that suggests neşeli music without any text or notes: birds, sunshine and flowers, bright and happy."
+  },
+  {
+   "file": "assets/music/kart-sakin.webp",
+   "type": "image",
+   "label": "sakin müzik kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card that suggests sakin music without any text or notes: a calm crescent moon and soft clouds, peaceful."
+  },
+  {
+   "file": "assets/music/kart-enerjik.webp",
+   "type": "image",
+   "label": "enerjik müzik kartı",
+   "pose_tr": "seçim kartı",
+   "size": [
+    512,
+    512
+   ],
+   "transparent": false,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "Square picture card that suggests enerjik music without any text or notes: a rabbit running fast across a meadow with motion, energetic."
+  },
+  {
+   "file": "assets/scenes/perde.webp",
+   "type": "image",
+   "label": "sahne perdesi",
+   "pose_tr": "perde (yarısı)",
+   "size": [
+    800,
+    1200
+   ],
+   "transparent": true,
+   "status": "placeholder",
+   "license": null,
+   "source": null,
+   "prompt": "The left half of a rich red velvet theatre curtain, full height, soft folds and a golden tassel tie, realistic fabric with soft light, on a fully transparent background (the right half is this image mirrored)."
+  }
+ ]
+}

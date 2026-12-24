@@ -1,0 +1,900 @@
+{
+  "narrator": {
+    "description": "Sıcak, sevecen yetişkin kadın; doğal İstanbul Türkçesi; sakin, gülümseyen, biraz yavaş; bebek ağzı yok.",
+    "folder": "audio/tr",
+    "note": "Her satır audio/tr/<id>.mp3 olarak kaydedilir. Aynı adla bir insan kaydı koyarsanız oyun onu çalar; 'human': true olan satırlar araçla asla üzerine yazılmaz."
+  },
+  "lines": [
+    {
+      "id": "karsilama",
+      "group": "karsilama",
+      "text": "Merhaba! Jimnastik okuluna hoş geldin.",
+      "where": "kabuk: ilk dokunuştan sonra"
+    },
+    {
+      "id": "kapi_sec",
+      "group": "kapi_sec",
+      "text": "Hangi kapıdan girelim?",
+      "where": "kabuk: kapılar ekranı"
+    },
+    {
+      "id": "kapi_yakinda",
+      "group": "kapi_yakinda",
+      "text": "Bu kapı çok yakında açılacak.",
+      "where": "kabuk: henüz yapılmamış oyun kapısı"
+    },
+    {
+      "id": "aferin_1",
+      "group": "aferin",
+      "text": "Aferin sana!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_2",
+      "group": "aferin",
+      "text": "Çok güzel yaptın!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_3",
+      "group": "aferin",
+      "text": "İşte bu! Harika!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_4",
+      "group": "aferin",
+      "text": "Bravo, çok dikkatlisin!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "aferin_5",
+      "group": "aferin",
+      "text": "Oh, ne güzel buldun!",
+      "where": "ortak övgü"
+    },
+    {
+      "id": "tekrar_1",
+      "group": "tekrar",
+      "text": "Aa, bir daha bakalım mı?",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "tekrar_2",
+      "group": "tekrar",
+      "text": "Hadi, bir daha deneyelim.",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "tekrar_3",
+      "group": "tekrar",
+      "text": "Hmm, başka hangisi olabilir?",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "tekrar_4",
+      "group": "tekrar",
+      "text": "Bir kez daha dinleyelim mi?",
+      "where": "ortak: ilk yanlışta nazik tekrar"
+    },
+    {
+      "id": "ipucu_1",
+      "group": "ipucu",
+      "text": "Bak, parlayan resme dokun.",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "ipucu_2",
+      "group": "ipucu",
+      "text": "Şuna bir bak, parlıyor.",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "ipucu_3",
+      "group": "ipucu",
+      "text": "Parlayanı görüyor musun?",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "ipucu_4",
+      "group": "ipucu",
+      "text": "İpucu burada, parlayana bak.",
+      "where": "ortak: ikinci yanlışta ipucu"
+    },
+    {
+      "id": "goster_1",
+      "group": "goster",
+      "text": "Gel, birlikte yapalım. Şimdi sen dokun.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "goster_2",
+      "group": "goster",
+      "text": "Bak, ben göstereyim. Sıra sende.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "goster_3",
+      "group": "goster",
+      "text": "İşte burada! Sen de dokun.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "goster_4",
+      "group": "goster",
+      "text": "Birlikte bulalım. Şimdi sen dene.",
+      "where": "ortak: üçüncü yanlışta gösterim"
+    },
+    {
+      "id": "bitis",
+      "group": "bitis",
+      "text": "Bugünlük bu kadar. Şimdi sen de kurbağa gibi zıpla!",
+      "where": "oturum sonu",
+      "fixedByParent": true
+    },
+    {
+      "id": "dil_giris",
+      "group": "dil_giris",
+      "text": "Kim bu? Hadi birlikte bulalım!",
+      "where": "Dil: oyun başı"
+    },
+    {
+      "id": "dinle_1",
+      "group": "dinle",
+      "text": "Dinle! Bu ses kimin?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "dinle_2",
+      "group": "dinle",
+      "text": "Bu sesi kim çıkarıyor?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "dinle_3",
+      "group": "dinle",
+      "text": "Kulak ver. Bu kim?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "dinle_4",
+      "group": "dinle",
+      "text": "Şşş, dinle. Kim bu?",
+      "where": "Dil 1. seviye: hayvan sesinden önce"
+    },
+    {
+      "id": "ad_kedi",
+      "group": "ad_kedi",
+      "text": "Kediyi bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_kedi",
+      "group": "tarif_kedi",
+      "text": "Miyav diyen, bıyıklı hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_kedi",
+      "group": "hece_kedi",
+      "text": "Ke... ke... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_kedi",
+      "group": "hareket_kedi",
+      "text": "Buldun! Kedi dengede yürüyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_kedi",
+      "group": "bu_kedi",
+      "text": "Aa, bu kediymiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_kedi",
+      "group": "tek_kedi",
+      "text": "Ke",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_kopek",
+      "group": "ad_kopek",
+      "text": "Köpeği bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_kopek",
+      "group": "tarif_kopek",
+      "text": "Hav hav diyen hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_kopek",
+      "group": "hece_kopek",
+      "text": "Kö... kö... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_kopek",
+      "group": "hareket_kopek",
+      "text": "Buldun! Köpek hop diye zıpladı.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_kopek",
+      "group": "bu_kopek",
+      "text": "Aa, bu köpekmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_kopek",
+      "group": "tek_kopek",
+      "text": "Kö",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_inek",
+      "group": "ad_inek",
+      "text": "İneği bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_inek",
+      "group": "tarif_inek",
+      "text": "Bize süt veren hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_inek",
+      "group": "hece_inek",
+      "text": "İ... i... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_inek",
+      "group": "hareket_inek",
+      "text": "Buldun! İnek yavaşça dengede duruyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_inek",
+      "group": "bu_inek",
+      "text": "Aa, bu inekmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_inek",
+      "group": "tek_inek",
+      "text": "İ",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_tavsan",
+      "group": "ad_tavsan",
+      "text": "Tavşanı bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_tavsan",
+      "group": "tarif_tavsan",
+      "text": "Kulakları uzun, kuyruğu ponpon hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_tavsan",
+      "group": "hece_tavsan",
+      "text": "Tav... tav... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_tavsan",
+      "group": "hareket_tavsan",
+      "text": "Buldun! Tavşan zıp zıp zıplıyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_tavsan",
+      "group": "bu_tavsan",
+      "text": "Aa, bu tavşanmış.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_tavsan",
+      "group": "tek_tavsan",
+      "text": "Tav",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_kuzu",
+      "group": "ad_kuzu",
+      "text": "Kuzuyu bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_kuzu",
+      "group": "tarif_kuzu",
+      "text": "Mee diyen, yünlü yavru hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_kuzu",
+      "group": "hece_kuzu",
+      "text": "Ku... ku... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_kuzu",
+      "group": "hareket_kuzu",
+      "text": "Buldun! Kuzu hoplaya zıplaya geliyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_kuzu",
+      "group": "bu_kuzu",
+      "text": "Aa, bu kuzuymuş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_kuzu",
+      "group": "tek_kuzu",
+      "text": "Ku",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_ordek",
+      "group": "ad_ordek",
+      "text": "Ördeği bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_ordek",
+      "group": "tarif_ordek",
+      "text": "Vak vak diyen hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_ordek",
+      "group": "hece_ordek",
+      "text": "Ör... ör... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_ordek",
+      "group": "hareket_ordek",
+      "text": "Buldun! Ördek tek ayağıyla duruyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_ordek",
+      "group": "bu_ordek",
+      "text": "Aa, bu ördekmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_ordek",
+      "group": "tek_ordek",
+      "text": "Ör",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_maymun",
+      "group": "ad_maymun",
+      "text": "Maymunu bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_maymun",
+      "group": "tarif_maymun",
+      "text": "Daldan dala atlayan hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hece_maymun",
+      "group": "hece_maymun",
+      "text": "May... may... Kim bu acaba?",
+      "where": "Dil 3. seviye: ilk hece",
+      "syllable": true
+    },
+    {
+      "id": "hareket_maymun",
+      "group": "hareket_maymun",
+      "text": "Buldun! Maymun hop hop zıplıyor.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_maymun",
+      "group": "bu_maymun",
+      "text": "Aa, bu maymunmuş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "tek_maymun",
+      "group": "tek_maymun",
+      "text": "May",
+      "where": "Dil 3. seviye: doğru cevaptan sonra ilk hece tek başına (elle dinlenmeli)",
+      "syllable": true
+    },
+    {
+      "id": "ad_fil",
+      "group": "ad_fil",
+      "text": "Fili bulalım!",
+      "where": "Dil 2. seviye: adını duy"
+    },
+    {
+      "id": "tarif_fil",
+      "group": "tarif_fil",
+      "text": "Uzun hortumlu hayvan hangisi?",
+      "where": "Dil 2. seviye: tarifini duy"
+    },
+    {
+      "id": "hareket_fil",
+      "group": "hareket_fil",
+      "text": "Buldun! Fil kocaman adımlarla dengede.",
+      "where": "Dil: doğru cevaptan sonra hareket"
+    },
+    {
+      "id": "bu_fil",
+      "group": "bu_fil",
+      "text": "Aa, bu filmiş.",
+      "where": "Dil: yanlış dokunuşta, dokunulan hayvanın adı"
+    },
+    {
+      "id": "fen_giris",
+      "group": "fen_giris",
+      "text": "Hayvanlar evini arıyor. Yardım eder misin?",
+      "where": "Fen: oyun başı"
+    },
+    {
+      "id": "fen_yemek",
+      "group": "fen_yemek",
+      "text": "Şimdi de hayvanları doyuralım!",
+      "where": "Fen 3. seviye başı"
+    },
+    {
+      "id": "ev_soru_ari",
+      "group": "ev_soru_ari",
+      "text": "Arı nerede yaşar?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_ari",
+      "group": "ev_dogru_ari",
+      "text": "Evet! Arı kovanda yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_ari",
+      "group": "ev_bilgi_ari",
+      "text": "Bir kovanda binlerce arı birlikte yaşar.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_balik",
+      "group": "ev_soru_balik",
+      "text": "Balık nerede yaşar?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_balik",
+      "group": "ev_dogru_balik",
+      "text": "Evet! Balık denizde yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_balik",
+      "group": "ev_bilgi_balik",
+      "text": "Balık suda solungaçlarıyla nefes alır.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_inek",
+      "group": "ev_soru_inek",
+      "text": "İnek nerede yaşar?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_inek",
+      "group": "ev_dogru_inek",
+      "text": "Evet! İnek ahırda yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_inek",
+      "group": "ev_bilgi_inek",
+      "text": "İnek otu yutar, sonra yeniden çiğner.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_kus",
+      "group": "ev_soru_kus",
+      "text": "Kuşun yuvası nerede?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_kus",
+      "group": "ev_dogru_kus",
+      "text": "Evet! Kuş yavrularını yuvada büyütür.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_kus",
+      "group": "ev_bilgi_kus",
+      "text": "Kuş yuvasını kuru ot ve tüyle yapar.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "ev_soru_ayi",
+      "group": "ev_soru_ayi",
+      "text": "Ayının evi nerede?",
+      "where": "Fen 1-2. seviye: soru"
+    },
+    {
+      "id": "ev_dogru_ayi",
+      "group": "ev_dogru_ayi",
+      "text": "Evet! Ayı ininde yaşar.",
+      "where": "Fen: doğru ev"
+    },
+    {
+      "id": "ev_bilgi_ayi",
+      "group": "ev_bilgi_ayi",
+      "text": "Çoğu ayı kışı ininde uyuyarak geçirir.",
+      "where": "Fen: doğru evden sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_panda",
+      "group": "yem_soru_panda",
+      "text": "Bakalım, panda ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_panda",
+      "group": "yem_dogru_panda",
+      "text": "Evet! Panda bambu yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_panda",
+      "group": "yem_bilgi_panda",
+      "text": "Panda günün yarısını yemek yiyerek geçirir.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_sincap",
+      "group": "yem_soru_sincap",
+      "text": "Bakalım, sincap ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_sincap",
+      "group": "yem_dogru_sincap",
+      "text": "Evet! Sincap fındık yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_sincap",
+      "group": "yem_bilgi_sincap",
+      "text": "Sincap fındıkları toprağa gömüp saklar.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_inek",
+      "group": "yem_soru_inek",
+      "text": "Bakalım, inek ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_inek",
+      "group": "yem_dogru_inek",
+      "text": "Evet! İnek yeşil ot yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_inek",
+      "group": "yem_bilgi_inek",
+      "text": "İneğin midesi dört bölümlüdür.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "yem_soru_ayi",
+      "group": "yem_soru_ayi",
+      "text": "Bakalım, ayı ne yer?",
+      "where": "Fen 3. seviye: soru"
+    },
+    {
+      "id": "yem_dogru_ayi",
+      "group": "yem_dogru_ayi",
+      "text": "Evet! Ayı balık yer.",
+      "where": "Fen: doğru yiyecek"
+    },
+    {
+      "id": "yem_bilgi_ayi",
+      "group": "yem_bilgi_ayi",
+      "text": "Ayı nehirde somon balığı yakalar.",
+      "where": "Fen: doğru yiyecekten sonra şaşırtıcı bilgi"
+    },
+    {
+      "id": "bu_kovan",
+      "group": "bu_kovan",
+      "text": "Bu bir arı kovanı.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_deniz",
+      "group": "bu_deniz",
+      "text": "Bu deniz.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_ahir",
+      "group": "bu_ahir",
+      "text": "Bu bir ahır.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_yuva",
+      "group": "bu_yuva",
+      "text": "Bu bir kuş yuvası.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_in",
+      "group": "bu_in",
+      "text": "Burası ayının ini.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_bambu",
+      "group": "bu_bambu",
+      "text": "Bu bambu.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_findik",
+      "group": "bu_findik",
+      "text": "Bu fındık.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_ot",
+      "group": "bu_ot",
+      "text": "Bu yeşil ot.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "bu_balik_yem",
+      "group": "bu_balik_yem",
+      "text": "Bu balık.",
+      "where": "Fen: yanlış ev/yiyecekte, dokunulanın adı"
+    },
+    {
+      "id": "mantik_giris",
+      "group": "mantik_giris",
+      "text": "Minderleri dizelim, sonra gösteri başlasın!",
+      "where": "Mantık: oyun başı"
+    },
+    {
+      "id": "renk_giris",
+      "group": "renk_giris",
+      "text": "Her minderi kendi renginin yanına koy.",
+      "where": "Mantık 1. seviye: yönerge"
+    },
+    {
+      "id": "boy_giris",
+      "group": "boy_giris",
+      "text": "Minderleri küçükten büyüğe diz.",
+      "where": "Mantık 2. seviye: yönerge"
+    },
+    {
+      "id": "oruntu_giris",
+      "group": "oruntu_giris",
+      "text": "Sırada hangi minder var?",
+      "where": "Mantık 3. seviye: yönerge"
+    },
+    {
+      "id": "pist_hazir_1",
+      "group": "pist_hazir",
+      "text": "Pist hazır! Gösteri başlıyor.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "pist_hazir_2",
+      "group": "pist_hazir",
+      "text": "Minderler yerinde! Gösteri başlasın.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "pist_hazir_3",
+      "group": "pist_hazir",
+      "text": "Harika dizdin! Şimdi gösteri var.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "pist_hazir_4",
+      "group": "pist_hazir",
+      "text": "Tamamdır! Hadi bakalım, gösteri zamanı.",
+      "where": "Mantık: pist tamamlanınca"
+    },
+    {
+      "id": "sasirdi_1",
+      "group": "sasirdi",
+      "text": "Hmm, sıra biraz karışmış. Bir daha bakalım mı?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "sasirdi_2",
+      "group": "sasirdi",
+      "text": "Aa, durdu! Minderlere bir daha bakalım mı?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "sasirdi_3",
+      "group": "sasirdi",
+      "text": "Hmm, bir şey değişik. Tekrar dener misin?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "sasirdi_4",
+      "group": "sasirdi",
+      "text": "Bir dakika! Minderlere birlikte bakalım mı?",
+      "where": "Mantık: sıra yanlışken hayvan durup şaşırır (ilk yanlış)"
+    },
+    {
+      "id": "min_kirmizi",
+      "group": "min_kirmizi",
+      "text": "Bu kırmızı kalpli minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "min_mavi",
+      "group": "min_mavi",
+      "text": "Bu mavi yıldızlı minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "min_sari",
+      "group": "min_sari",
+      "text": "Bu sarı benekli minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "min_yesil",
+      "group": "min_yesil",
+      "text": "Bu yeşil çizgili minder.",
+      "where": "Mantık 1. seviye: yanlış kutuda, minderin adı"
+    },
+    {
+      "id": "gosteri_tavsan",
+      "group": "gosteri_tavsan",
+      "text": "Tavşan minderlerde zıp zıp zıplıyor.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "gosteri_kedi",
+      "group": "gosteri_kedi",
+      "text": "Kedi minderlerde dengede yürüyor.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "gosteri_maymun",
+      "group": "gosteri_maymun",
+      "text": "Maymun minderlerde hop hop zıplıyor.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "gosteri_kopek",
+      "group": "gosteri_kopek",
+      "text": "Köpek minderlerden hop diye zıpladı.",
+      "where": "Mantık: gösteri cümlesi"
+    },
+    {
+      "id": "yar_giris",
+      "group": "yar_giris",
+      "text": "Hadi, kendi gösterini hazırlayalım!",
+      "where": "Yaratıcılık: oyun başı"
+    },
+    {
+      "id": "yar_hayvan",
+      "group": "yar_hayvan",
+      "text": "Gösteride kim oynasın?",
+      "where": "Yaratıcılık: hayvan seçimi"
+    },
+    {
+      "id": "yar_kiyafet",
+      "group": "yar_kiyafet",
+      "text": "Şimdi ne giysin, sen seç.",
+      "where": "Yaratıcılık: kıyafet seçimi"
+    },
+    {
+      "id": "yar_sahne",
+      "group": "yar_sahne",
+      "text": "Gösteri nerede olsun?",
+      "where": "Yaratıcılık: sahne seçimi"
+    },
+    {
+      "id": "yar_muzik",
+      "group": "yar_muzik",
+      "text": "Hangi müzik çalsın? Dinleyip seçebilirsin.",
+      "where": "Yaratıcılık: müzik seçimi"
+    },
+    {
+      "id": "yar_hareket",
+      "group": "yar_hareket",
+      "text": "Şimdi hareketleri sırayla diz.",
+      "where": "Yaratıcılık: zaman çizelgesi"
+    },
+    {
+      "id": "yar_oynat",
+      "group": "yar_oynat",
+      "text": "Hazır olunca büyük düğmeye dokun.",
+      "where": "Yaratıcılık: en az 3 hareket dizilince"
+    },
+    {
+      "id": "yar_perde",
+      "group": "yar_perde",
+      "text": "Işıklar yandı, perde açılıyor!",
+      "where": "Yaratıcılık: gösteri başı"
+    },
+    {
+      "id": "soru_tavsan_1",
+      "group": "soru_tavsan",
+      "text": "Sence tavşan şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_tavsan_2",
+      "group": "soru_tavsan",
+      "text": "Sence tavşan şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_kedi_1",
+      "group": "soru_kedi",
+      "text": "Sence kedi şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_kedi_2",
+      "group": "soru_kedi",
+      "text": "Sence kedi şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_maymun_1",
+      "group": "soru_maymun",
+      "text": "Sence maymun şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_maymun_2",
+      "group": "soru_maymun",
+      "text": "Sence maymun şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_ayi_1",
+      "group": "soru_ayi",
+      "text": "Sence ayıcık şimdi ne hissediyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    },
+    {
+      "id": "soru_ayi_2",
+      "group": "soru_ayi",
+      "text": "Sence ayıcık şimdi ne yapmak istiyor?",
+      "where": "Yaratıcılık: gösteri sonu, açık uçlu soru"
+    }
+  ]
+}

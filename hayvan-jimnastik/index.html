@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hayvan Jimnastik Okulu</title>
+<meta name="description" content="Hayvan Jimnastik Okulu: hayvanları ve jimnastiği seven, henüz okumayan 4 yaşındaki çocuklar için sesli öğrenme oyunları.">
+<meta name="theme-color" content="#f4e7d3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hayvan Okulu">
+<link rel="stylesheet" href="core/style.css">
+</head>
+<body>
+<div id="hall" class="hall" aria-hidden="true"></div>
+
+<!-- açılış: ilk dokunuş sesi açar -->
+<section id="start" class="screen">
+  <button id="startBtn" class="big-round" aria-label="Başla">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 16 L50 32 L24 48 Z" fill="currentColor"/></svg>
+  </button>
+</section>
+
+<!-- kapılar -->
+<section id="home" class="screen" hidden>
+  <div id="doors" class="doors"></div>
+</section>
+
+<!-- oyun -->
+<section id="play" class="screen" hidden>
+  <div id="stage" class="stage"></div>
+</section>
+
+<!-- oturum sonu -->
+<section id="end" class="screen" hidden>
+  <div id="endStage" class="stage end-stage"></div>
+  <button id="againBtn" class="big-round small" aria-label="Kapılara dön">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 16 L50 32 L24 48 Z" fill="currentColor"/></svg>
+  </button>
+</section>
+
+<!-- her zaman görünen düğmeler -->
+<div class="topbar">
+  <button id="replayBtn" class="tool replay" aria-label="Tekrar dinle" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h10l14-11v38L20 40H10z" fill="currentColor"/><path d="M42 22c4 3 6 6 6 10s-2 7-6 10M48 14c7 5 10 11 10 18s-3 13-10 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+  </button>
+  <button id="homeBtn" class="tool home" aria-label="Kapılara dön" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32 L32 10 L56 32 M16 26 V54 H48 V26" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </button>
+</div>
+<button id="parentBtn" class="parent-btn" aria-label="Ebeveyn alanı (3 saniye basılı tutun)">
+  <span class="ring"></span>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="5" fill="currentColor"/><path d="M22 28v-6a10 10 0 0 1 20 0v6" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+</button>
+<div id="parentRoot" class="parent-root" hidden></div>
+<div id="rotateHint" class="rotate-hint" aria-hidden="true">
+  <svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 52c8 6 32 6 40 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M48 46l4 6-7 1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<div id="devBadge" class="dev-badge" hidden></div>
+
+<script type="module" src="core/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "games": [
+    {
+      "id": "dil",
+      "title": "Kim Bu?",
+      "module": "games/dil/index.js",
+      "door": "assets/scenes/kapi-dil.webp",
+      "ready": true,
+      "note": "Dil oyunu: Kim Bu? (2. aşama)",
+      "files": [
+        "games/dil/rounds.js"
+      ]
+    },
+    {
+      "id": "fen",
+      "title": "Kim Nerede Yaşar, Ne Yer?",
+      "module": "games/fen/index.js",
+      "door": "assets/scenes/kapi-fen.webp",
+      "ready": true,
+      "files": [
+        "games/fen/rounds.js",
+        "content/fen.json"
+      ],
+      "note": "Fen oyunu: Kim Nerede Yaşar, Ne Yer? (3. aşama)"
+    },
+    {
+      "id": "mantik",
+      "title": "Minderleri Diz",
+      "module": "games/mantik/index.js",
+      "door": "assets/scenes/kapi-mantik.webp",
+      "ready": true,
+      "files": [
+        "games/mantik/rounds.js",
+        "content/mantik.json"
+      ],
+      "note": "Mantık oyunu: Minderleri Diz (4. aşama)"
+    },
+    {
+      "id": "yaraticilik",
+      "title": "Gösterimi Hazırla",
+      "module": "games/yaraticilik/index.js",
+      "door": "assets/scenes/kapi-yaraticilik.webp",
+      "ready": true,
+      "files": [
+        "content/yaraticilik.json"
+      ],
+      "note": "Yaratıcılık oyunu: Gösterimi Hazırla (5. aşama)"
+    }
+  ]
+}

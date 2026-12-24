@@ -1,0 +1,298 @@
+{
+  "poses": [
+    "idle",
+    "happy",
+    "thinking",
+    "jumping",
+    "balancing"
+  ],
+  "animals": [
+    {
+      "id": "kedi",
+      "name": "kedi",
+      "firstSyllable": "ke",
+      "images": {
+        "idle": "assets/animals/kedi/idle.webp",
+        "happy": "assets/animals/kedi/happy.webp",
+        "thinking": "assets/animals/kedi/thinking.webp",
+        "jumping": "assets/animals/kedi/jumping.webp",
+        "balancing": "assets/animals/kedi/balancing.webp",
+        "blink": "assets/animals/kedi/blink.webp"
+      },
+      "sound": "assets/sounds/kedi.mp3",
+      "move": "balancing",
+      "descClash": [],
+      "lines": {
+        "name": "ad_kedi",
+        "desc": "tarif_kedi",
+        "syllable": "hece_kedi",
+        "move": "hareket_kedi",
+        "wrong": "bu_kedi",
+        "firstSyllable": "tek_kedi"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "kopek",
+      "name": "köpek",
+      "firstSyllable": "kö",
+      "images": {
+        "idle": "assets/animals/kopek/idle.webp",
+        "happy": "assets/animals/kopek/happy.webp",
+        "thinking": "assets/animals/kopek/thinking.webp",
+        "jumping": "assets/animals/kopek/jumping.webp",
+        "balancing": "assets/animals/kopek/balancing.webp",
+        "blink": "assets/animals/kopek/blink.webp"
+      },
+      "sound": "assets/sounds/kopek.mp3",
+      "move": "jumping",
+      "descClash": [],
+      "lines": {
+        "name": "ad_kopek",
+        "desc": "tarif_kopek",
+        "syllable": "hece_kopek",
+        "move": "hareket_kopek",
+        "wrong": "bu_kopek",
+        "firstSyllable": "tek_kopek"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "inek",
+      "name": "inek",
+      "firstSyllable": "i",
+      "images": {
+        "idle": "assets/animals/inek/idle.webp",
+        "happy": "assets/animals/inek/happy.webp",
+        "thinking": "assets/animals/inek/thinking.webp",
+        "jumping": "assets/animals/inek/jumping.webp",
+        "balancing": "assets/animals/inek/balancing.webp",
+        "blink": "assets/animals/inek/blink.webp"
+      },
+      "sound": "assets/sounds/inek.mp3",
+      "move": "balancing",
+      "descClash": [],
+      "lines": {
+        "name": "ad_inek",
+        "desc": "tarif_inek",
+        "syllable": "hece_inek",
+        "move": "hareket_inek",
+        "wrong": "bu_inek",
+        "firstSyllable": "tek_inek"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "tavsan",
+      "name": "tavşan",
+      "firstSyllable": "tav",
+      "images": {
+        "idle": "assets/animals/tavsan/idle.webp",
+        "happy": "assets/animals/tavsan/happy.webp",
+        "thinking": "assets/animals/tavsan/thinking.webp",
+        "jumping": "assets/animals/tavsan/jumping.webp",
+        "balancing": "assets/animals/tavsan/balancing.webp",
+        "blink": "assets/animals/tavsan/blink.webp"
+      },
+      "sound": "assets/sounds/tavsan.mp3",
+      "move": "jumping",
+      "descClash": [
+        "fil"
+      ],
+      "lines": {
+        "name": "ad_tavsan",
+        "desc": "tarif_tavsan",
+        "syllable": "hece_tavsan",
+        "move": "hareket_tavsan",
+        "wrong": "bu_tavsan",
+        "firstSyllable": "tek_tavsan"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "kuzu",
+      "name": "kuzu",
+      "firstSyllable": "ku",
+      "images": {
+        "idle": "assets/animals/kuzu/idle.webp",
+        "happy": "assets/animals/kuzu/happy.webp",
+        "thinking": "assets/animals/kuzu/thinking.webp",
+        "jumping": "assets/animals/kuzu/jumping.webp",
+        "balancing": "assets/animals/kuzu/balancing.webp",
+        "blink": "assets/animals/kuzu/blink.webp"
+      },
+      "sound": "assets/sounds/kuzu.mp3",
+      "move": "jumping",
+      "descClash": [],
+      "lines": {
+        "name": "ad_kuzu",
+        "desc": "tarif_kuzu",
+        "syllable": "hece_kuzu",
+        "move": "hareket_kuzu",
+        "wrong": "bu_kuzu",
+        "firstSyllable": "tek_kuzu"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "ordek",
+      "name": "ördek",
+      "firstSyllable": "ör",
+      "images": {
+        "idle": "assets/animals/ordek/idle.webp",
+        "happy": "assets/animals/ordek/happy.webp",
+        "thinking": "assets/animals/ordek/thinking.webp",
+        "jumping": "assets/animals/ordek/jumping.webp",
+        "balancing": "assets/animals/ordek/balancing.webp",
+        "blink": "assets/animals/ordek/blink.webp"
+      },
+      "sound": "assets/sounds/ordek.mp3",
+      "move": "balancing",
+      "descClash": [],
+      "lines": {
+        "name": "ad_ordek",
+        "desc": "tarif_ordek",
+        "syllable": "hece_ordek",
+        "move": "hareket_ordek",
+        "wrong": "bu_ordek",
+        "firstSyllable": "tek_ordek"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "maymun",
+      "name": "maymun",
+      "firstSyllable": "may",
+      "images": {
+        "idle": "assets/animals/maymun/idle.webp",
+        "happy": "assets/animals/maymun/happy.webp",
+        "thinking": "assets/animals/maymun/thinking.webp",
+        "jumping": "assets/animals/maymun/jumping.webp",
+        "balancing": "assets/animals/maymun/balancing.webp",
+        "blink": "assets/animals/maymun/blink.webp"
+      },
+      "sound": "assets/sounds/maymun.mp3",
+      "move": "jumping",
+      "descClash": [],
+      "lines": {
+        "name": "ad_maymun",
+        "desc": "tarif_maymun",
+        "syllable": "hece_maymun",
+        "move": "hareket_maymun",
+        "wrong": "bu_maymun",
+        "firstSyllable": "tek_maymun"
+      },
+      "syllableRound": true
+    },
+    {
+      "id": "fil",
+      "name": "fil",
+      "firstSyllable": "fil",
+      "images": {
+        "idle": "assets/animals/fil/idle.webp",
+        "happy": "assets/animals/fil/happy.webp",
+        "thinking": "assets/animals/fil/thinking.webp",
+        "jumping": "assets/animals/fil/jumping.webp",
+        "balancing": "assets/animals/fil/balancing.webp",
+        "blink": "assets/animals/fil/blink.webp"
+      },
+      "sound": "assets/sounds/fil.mp3",
+      "move": "balancing",
+      "descClash": [
+        "tavsan"
+      ],
+      "lines": {
+        "name": "ad_fil",
+        "desc": "tarif_fil",
+        "move": "hareket_fil",
+        "wrong": "bu_fil"
+      },
+      "syllableRound": false
+    },
+    {
+      "id": "ari",
+      "name": "arı",
+      "images": {
+        "idle": "assets/animals/ari/idle.webp",
+        "happy": "assets/animals/ari/happy.webp",
+        "thinking": "assets/animals/ari/thinking.webp",
+        "jumping": "assets/animals/ari/jumping.webp",
+        "balancing": "assets/animals/ari/balancing.webp",
+        "blink": "assets/animals/ari/blink.webp"
+      },
+      "move": "jumping",
+      "lines": {}
+    },
+    {
+      "id": "balik",
+      "name": "balık",
+      "images": {
+        "idle": "assets/animals/balik/idle.webp",
+        "happy": "assets/animals/balik/happy.webp",
+        "thinking": "assets/animals/balik/thinking.webp",
+        "jumping": "assets/animals/balik/jumping.webp",
+        "balancing": "assets/animals/balik/balancing.webp",
+        "blink": "assets/animals/balik/blink.webp"
+      },
+      "move": "jumping",
+      "lines": {}
+    },
+    {
+      "id": "kus",
+      "name": "kuş",
+      "images": {
+        "idle": "assets/animals/kus/idle.webp",
+        "happy": "assets/animals/kus/happy.webp",
+        "thinking": "assets/animals/kus/thinking.webp",
+        "jumping": "assets/animals/kus/jumping.webp",
+        "balancing": "assets/animals/kus/balancing.webp",
+        "blink": "assets/animals/kus/blink.webp"
+      },
+      "move": "balancing",
+      "lines": {}
+    },
+    {
+      "id": "ayi",
+      "name": "ayı",
+      "images": {
+        "idle": "assets/animals/ayi/idle.webp",
+        "happy": "assets/animals/ayi/happy.webp",
+        "thinking": "assets/animals/ayi/thinking.webp",
+        "jumping": "assets/animals/ayi/jumping.webp",
+        "balancing": "assets/animals/ayi/balancing.webp",
+        "blink": "assets/animals/ayi/blink.webp"
+      },
+      "move": "balancing",
+      "lines": {}
+    },
+    {
+      "id": "panda",
+      "name": "panda",
+      "images": {
+        "idle": "assets/animals/panda/idle.webp",
+        "happy": "assets/animals/panda/happy.webp",
+        "thinking": "assets/animals/panda/thinking.webp",
+        "jumping": "assets/animals/panda/jumping.webp",
+        "balancing": "assets/animals/panda/balancing.webp",
+        "blink": "assets/animals/panda/blink.webp"
+      },
+      "move": "balancing",
+      "lines": {}
+    },
+    {
+      "id": "sincap",
+      "name": "sincap",
+      "images": {
+        "idle": "assets/animals/sincap/idle.webp",
+        "happy": "assets/animals/sincap/happy.webp",
+        "thinking": "assets/animals/sincap/thinking.webp",
+        "jumping": "assets/animals/sincap/jumping.webp",
+        "balancing": "assets/animals/sincap/balancing.webp",
+        "blink": "assets/animals/sincap/blink.webp"
+      },
+      "move": "jumping",
+      "lines": {}
+    }
+  ],
+  "note": "syllableRound=false: tek heceli adlar (fil) 3. seviyede hedef olmaz, sadece seçenek olur. descClash: tarif turunda birlikte gösterilmeyecek hayvanlar. sound dosyası manifest'te 'final' değilse hayvan 1. seviyede hedef olmaz. Dil oyunu yalnızca lines.name olan hayvanları kullanır; Fen'in hayvan-ev ve hayvan-yiyecek eşleri content/fen.json içinde."
+}

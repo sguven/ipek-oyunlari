@@ -1,0 +1,130 @@
+{
+  "note": "Doğru ya da yanlış yok, puan yok. Gösteriler yalnızca bu cihazda (localStorage) saklanır. Kıyafet görselleri hayvanın 'idle' çerçevesine göre yerleştirilir (anchor: yüzde olarak merkez x, y ve genişlik); bir hayvana göre ayar gerekirse animals[].anchors içine yazılır.",
+  "animals": [
+    {
+      "id": "tavsan",
+      "question": "soru_tavsan"
+    },
+    {
+      "id": "kedi",
+      "question": "soru_kedi"
+    },
+    {
+      "id": "maymun",
+      "question": "soru_maymun"
+    },
+    {
+      "id": "ayi",
+      "question": "soru_ayi"
+    }
+  ],
+  "outfits": [
+    {
+      "id": "kurdele",
+      "name": "kurdele",
+      "image": "assets/outfits/kurdele.webp",
+      "card": "assets/outfits/kart-kurdele.webp",
+      "anchor": {
+        "x": 50,
+        "y": 14,
+        "w": 34
+      }
+    },
+    {
+      "id": "tac",
+      "name": "taç",
+      "image": "assets/outfits/tac.webp",
+      "card": "assets/outfits/kart-tac.webp",
+      "anchor": {
+        "x": 50,
+        "y": 9,
+        "w": 30
+      }
+    },
+    {
+      "id": "pelerin",
+      "name": "pelerin",
+      "image": "assets/outfits/pelerin.webp",
+      "card": "assets/outfits/kart-pelerin.webp",
+      "anchor": {
+        "x": 50,
+        "y": 58,
+        "w": 70
+      }
+    },
+    {
+      "id": "papyon",
+      "name": "papyon",
+      "image": "assets/outfits/papyon.webp",
+      "card": "assets/outfits/kart-papyon.webp",
+      "anchor": {
+        "x": 50,
+        "y": 47,
+        "w": 26
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "salon",
+      "name": "güneşli salon",
+      "image": "assets/scenes/salon.webp"
+    },
+    {
+      "id": "orman",
+      "name": "orman sahnesi",
+      "image": "assets/stages/orman.webp"
+    },
+    {
+      "id": "deniz",
+      "name": "deniz kenarı sahnesi",
+      "image": "assets/stages/deniz.webp"
+    },
+    {
+      "id": "gece",
+      "name": "yıldızlı gece sahnesi",
+      "image": "assets/stages/gece.webp"
+    }
+  ],
+  "music": [
+    {
+      "id": "neseli",
+      "name": "neşeli",
+      "file": "assets/music/neseli.mp3",
+      "card": "assets/music/kart-neseli.webp"
+    },
+    {
+      "id": "sakin",
+      "name": "sakin",
+      "file": "assets/music/sakin.mp3",
+      "card": "assets/music/kart-sakin.webp"
+    },
+    {
+      "id": "enerjik",
+      "name": "enerjik",
+      "file": "assets/music/enerjik.mp3",
+      "card": "assets/music/kart-enerjik.webp"
+    }
+  ],
+  "moves": [
+    {
+      "id": "zipla",
+      "pose": "jumping"
+    },
+    {
+      "id": "denge",
+      "pose": "balancing"
+    },
+    {
+      "id": "dans",
+      "pose": "happy"
+    },
+    {
+      "id": "don",
+      "pose": "spin"
+    }
+  ],
+  "minMoves": 3,
+  "maxMoves": 5,
+  "maxSaved": 12
+}
