@@ -1,6 +1,5 @@
 // "Tüm oyunlar" düğmesi testi (tools/oyunlar-dugmesi.js ile eklenen düğme).
-// Her oyunda: düğme açılışta görünür, eski küçük bağlantı gizli, kısa dokunuş sayfadan çıkarmaz,
-// 1 sn basılı tutmak sitenin ana sayfasına götürür.
+// Her oyunda: düğme açılışta görünür, eski küçük bağlantı gizli, tek dokunuş sitenin ana sayfasına götürür.
 // Çalıştırma: cd tests && node oyunlar-dugmesi-test.js   (CHROMIUM_PATH ile başka bir Chromium verilebilir)
 const { chromium } = require('playwright');
 const http = require('http');
@@ -47,13 +46,18 @@ async function game(browser, base, g, vp) {
     check(info.r.w >= 40 && info.r.h >= 40, `${tag}: düğme küçük ${Math.round(info.r.w)}x${Math.round(info.r.h)}`);
     check(info.r.x >= 0 && info.r.y >= 0 && info.r.x + info.r.w <= vp.width + 1 && info.r.y + info.r.h <= vp.height + 1, `${tag}: düğme ekranın dışında`);
     check(info.href === '../', `${tag}: düğme ana sayfaya gitmiyor (${info.href})`);
-    await page.touchscreen.tap(info.r.x + info.r.w / 2, info.r.y + info.r.h / 2); await sleep(1300);
-    check(page.url() === url, `${tag}: kısa dokunuş sayfadan çıkardı`);
     // sayfadan ayrılırken çıkan hatalar (ör. araba: bulutta three.js CDN'i yok) bu testin konusu değil
     errs.forEach((e) => fails.push(`${tag}: sayfa hatası ${e}`)); errs.length = 0; page.removeAllListeners('pageerror');
-    const fire = (t) => page.evaluate((t) => { const b = [...document.querySelectorAll('.ipek-oyunlar')].find((e) => e.getBoundingClientRect().width > 0);
-      b.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 5 })); }, t);
-    await Promise.all([page.waitForURL(base + '/', { timeout: 5000 }).catch(() => fails.push(`${tag}: basılı tutunca ana sayfaya gitmedi`)), fire('pointerdown')]);
+    // tek dokunuş ana sayfaya götürür
+    // açılışta düğmenin üstünü örten bir pencere varsa (Çeşnigir'in başlangıç kartı, bulutta 3D'si yüklenemeyen araba)
+    // dokunuş olayları doğrudan düğmeye verilir
+    const covered = await page.evaluate(({ x, y }) => !document.elementFromPoint(x, y).closest('.ipek-oyunlar'), { x: info.r.x + info.r.w / 2, y: info.r.y + info.r.h / 2 });
+    const touch = covered
+      ? page.evaluate(() => { const b = [...document.querySelectorAll('.ipek-oyunlar')].find((e) => e.getBoundingClientRect().width > 0);
+          for (const t of ['pointerdown', 'pointerup']) b.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 5, pointerType: 'touch' })); })
+      : page.touchscreen.tap(info.r.x + info.r.w / 2, info.r.y + info.r.h / 2);
+    if (covered && !['cesnigir', 'araba'].includes(g)) fails.push(`${tag}: düğmenin üstünü başka bir şey örtüyor`);
+    await Promise.all([page.waitForURL(base + '/', { timeout: 5000 }).catch(() => fails.push(`${tag}: dokununca ana sayfaya gitmedi`)), touch]);
   } else errs.forEach((e) => fails.push(`${tag}: sayfa hatası ${e}`));
   await ctx.close();
 }

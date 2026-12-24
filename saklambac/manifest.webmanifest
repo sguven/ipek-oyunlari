@@ -2,7 +2,7 @@
   "name": "Ipek’s Hide & Seek / İpek’le Saklambaç",
   "short_name": "Saklambaç",
   "display": "standalone",
-  "scope": "./",
+  "scope": "../",
   "start_url": "./?lang=tr",
   "background_color": "#80d5eb",
   "theme_color": "#72d7ee",

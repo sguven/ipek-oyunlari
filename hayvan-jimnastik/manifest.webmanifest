@@ -2,7 +2,7 @@
   "name": "Hayvan Jimnastik Okulu",
   "short_name": "Hayvan Okulu",
   "start_url": "./",
-  "scope": "./",
+  "scope": "../",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#f4e7d3",

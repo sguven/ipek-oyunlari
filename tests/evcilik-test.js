@@ -47,8 +47,8 @@ const server=http.createServer((req,res)=>{
       for(const [w,h] of hits)assert(w>=44&&h>=44);
       await click('[data-room="0"]');
       if(width===390){await page.waitForTimeout(700);fs.mkdirSync(path.join(__dirname,'out'),{recursive:true});await page.screenshot({path:path.join(__dirname,'out/evcilik-phone.png'),fullPage:true});}
-      // tüm oyunlar düğmesi (tools/oyunlar-dugmesi.js): 1 sn basılı tutunca ana sayfaya gider
-      await Promise.all([page.waitForURL(base),page.locator('.ipek-oyunlar').dispatchEvent('pointerdown')]);
+      // tüm oyunlar düğmesi (tools/oyunlar-dugmesi.js)
+      await click('.ipek-oyunlar');await page.waitForURL(base);
       assert.deepEqual(errors,[]);
       console.log('PASS',width,height,touch?'touch':'mouse');
       await page.close();
