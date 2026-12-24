@@ -16,7 +16,6 @@ EN/TR toggle (Letter Islands and Ice Cream Shop are Turkish only; Little House s
 | `araba/` | Ipek's Car Trip | 3D ride (dragon or car) over the highway bridge, around Köprüköy village and back across the historic Çeşnigir Bridge |
 | `cesnigir/` | Ipek's Çeşnigir Tour | Stand-alone 3D tour of the Çeşnigir Bridge |
 | `yardim/` | Ipek's Helping Village | Helping friends, sharing fairly, tidying up |
-| `harf/` | Ipek's Letter Islands | Reading and writing Turkish letter by letter, the first-grade way (Turkish only) |
 | `boyama/` | Ipek's Coloring Book | Painting with colours, brush and stamps; saving pictures |
 | `zeka/` | Ipek's Brain Games | Memory cards, jigsaws, robot paths, odd one out, ordering |
 | `veteriner/` | Ipek's Animal Hospital | Pretend vet for the youngest: drag or tap tools to make five sick animals feel better, no reading needed |
