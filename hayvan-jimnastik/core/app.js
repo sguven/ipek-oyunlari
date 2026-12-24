@@ -24,7 +24,6 @@ function show(name) {
   for (const s of screens) $('#' + s).hidden = s !== name;
   $('#replayBtn').hidden = name === 'start';
   $('#homeBtn').hidden = name !== 'play';
-  $('#gamesBtn').hidden = name === 'play';
   hook.screen = name;
 }
 
@@ -57,7 +56,7 @@ async function boot() {
 }
 
 // Tüm oyunlar düğmesi: 1 sn basılı tutunca sitenin ana sayfasına gider (kazara çıkış olmasın).
-// Kısa dokunuş yalnızca düğmeyi kıpırdatır. Klavyeyle (Enter) normal bağlantı gibi çalışır.
+// Kısa dokunuş yalnızca düğmeyi kıpırdatır. Her ekranda (oyun sırasında da) görünür. Klavyeyle (Enter) normal bağlantı gibi çalışır.
 const GAMES_HOLD_MS = 1000;
 function setupGamesBtn(btn) {
   const ring = btn.querySelector('.ring');

@@ -205,8 +205,8 @@ async function run(browser, base, dev) {
     check(['kedi', 'kopek', 'inek', 'kuzu'].includes(r.target), `${tag}: sesi olmayan hayvan 1. seviyede hedef oldu (${r.target})`);
     await page.waitForFunction(() => __hj.audio.played.includes('dil_giris') && __hj.audio.played.some((p) => p.startsWith('dinle_')), null, { timeout: 15000 }).catch(() => fails.push(`${tag}: giriş/dinle cümlesi yok`));
     check(await H(() => __hj.audio.played.indexOf('dil_giris') < __hj.audio.played.findIndex((p) => p.startsWith('dinle_'))), `${tag}: giriş cümlesi yönergeyi kesti`);
-    await sleep(300); await fits('dil-1', ['.choice', '#replayBtn', '#homeBtn']);
-    check(!(await page.locator('#gamesBtn').isVisible()), `${tag}: tüm oyunlar düğmesi oyun sırasında görünüyor`);
+    await sleep(300); await fits('dil-1', ['.choice', '#replayBtn', '#homeBtn', '#gamesBtn']);
+    check(await H(() => { const a = document.getElementById('gamesBtn').getBoundingClientRect(), b = document.getElementById('homeBtn').getBoundingClientRect(); return a.width > 0 && (a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top); }), `${tag}: tüm oyunlar düğmesi oyun sırasında görünmüyor ya da ev düğmesiyle çakışıyor`);
     await page.screenshot({ path: path.join(OUT, `hj-${tag}-3-dil-ses.png`) });
 
     // konuşma sürerken müzik kısılır

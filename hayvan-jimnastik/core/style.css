@@ -82,6 +82,7 @@ button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight
 .tool.games .ring{position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
   background:conic-gradient(rgba(91,143,214,.85) calc(var(--p,0)*360deg),transparent 0);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+.tool.games:not([hidden])+.tool.home{margin-left:14px}
 .tool.games.nudge{animation:wiggle .45s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){.tool.games.nudge{animation:none}}
 
