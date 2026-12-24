@@ -42,7 +42,8 @@ const S={lang:'en',sound:true,st:{},learned:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 S.lang=new URLSearchParams(location.search).get('lang')==='tr'?'tr':'en'; /* opens in English, or in the language chosen on the home page */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const L=()=>T[S.lang],lvl=id=>S.st[id]||0;
+/* the texts always follow the current language, also inside a sequence that began before the language was changed */
+const LIVE=new Proxy(T,{get:(_,k)=>T[S.lang][k]}),L=()=>LIVE,lvl=id=>S.st[id]||0;
 const mvName=id=>L().mv[id][0];
 
 /* ---------- sound: recorded Turkish voice (audio/kadin/*.mp3), device voice for English; tones from Web Audio ---------- */
@@ -62,9 +63,14 @@ function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();stopMusic()}else if(AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 const CLIPS={map:null,voice:'kadin'};
+/* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
+const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
+const voiceDir=()=>S.lang==='tr'?CLIPS.voice:'en';
+/* a line of the other language is never read (it may still be waiting when the language is changed) */
+const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
 const clipsReady=fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;if(m.voices&&m.voices.length)CLIPS.voice=m.voices[0]}}).catch(()=>{});
 const clipBufs={};
-function clipBuf(id){const a=audioCtx(),k=CLIPS.voice+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
+function clipBuf(id){const a=audioCtx(),k=voiceDir()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
   if(!clipBufs[k]){clipBufs[k]=fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(b=>new Promise((y,n)=>a.decodeAudioData(b,y,n)));clipBufs[k].catch(()=>{delete clipBufs[k]})}return clipBufs[k]}
 let sayGen=0,clipSrc=null,speaking=false;
 function hush(){sayGen++;speaking=false;try{clipSrc&&clipSrc.stop()}catch(e){}clipSrc=null;try{speechSynthesis.cancel()}catch(e){}}
@@ -77,8 +83,8 @@ function speakTTS(t,g){return new Promise(res=>{const v=VOICE[S.lang];if(!hasTTS
   try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.92;u.pitch=1.15;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}setTimeout(res,1500+t.length*85)})}
 /* says the sentences one after another and resolves when done, or as soon as something newer is said */
 async function say(...ts){
-  const parts=ts.flat().filter(Boolean);hush();const g=sayGen;await clipsReady;
-  const loads=parts.map(p=>{if(!S.sound||S.lang!=='tr'||!CLIPS.map)return null;const id=CLIPS.map.clips[p];if(!id)return null;const b=clipBuf(id);b.catch(()=>{});return b});
+  hush();const g=sayGen;await clipsReady;const parts=ts.flat().filter(Boolean).filter(sameLang);
+  const loads=parts.map(p=>{if(!S.sound)return null;const id=clipMap()[p];if(!id)return null;const b=clipBuf(id);b.catch(()=>{});return b});
   for(let i=0;i<parts.length;i++){if(g!==sayGen)return;caption(parts[i]);let b=null;if(loads[i]){try{b=await loads[i]}catch(e){}}if(g!==sayGen)return;
     if(!S.sound)await later(readTime(parts[i]));else{speaking=true;if(b)await playBuf(b,g);else await speakTTS(parts[i],g);if(g===sayGen)speaking=false}
     if(i<parts.length-1)await later(130)}

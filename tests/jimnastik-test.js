@@ -17,9 +17,9 @@ async function run(browser, base, dev) {
     Object.defineProperty(speechSynthesis, 'getVoices', { value: () => fake }); speechSynthesis.speak = u => setTimeout(() => u.onend && u.onend(), 20);
     window.SpeechSynthesisUtterance = function (t) { window.__tts.push(String(t)); };
   });
-  const page = await ctx.newPage(), errs = []; let clips = 0;
+  const page = await ctx.newPage(), errs = []; let clips = 0, enClips = 0;
   page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errs.push(m.text()); });
-  page.on('request', q => { if (/\/jimnastik\/audio\/kadin\/.*\.mp3$/.test(q.url())) clips++; });
+  page.on('request', q => { if (/\/jimnastik\/audio\/kadin\/.*\.mp3$/.test(q.url())) clips++; if (/\/jimnastik\/audio\/en\/.*\.mp3$/.test(q.url())) enClips++; });
   const tapXY = (x, y) => dev.mobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
   const tap = async sel => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error('görünmüyor: ' + sel); await tapXY(b.x + b.width / 2, b.y + b.height / 2); return b; };
   const st = () => page.evaluate(() => { const q = __jim.q; return { cur: __jim.cur, step: __jim.step, steps: __jim.steps, q: q && !q.busy ? { k: q.k, want: q.want, opts: q.opts, n: q.n, done: q.done } : null, t: q && q.target && !q.busy ? q.target() : null, next: !!document.getElementById('nextBtn') }; });
@@ -62,7 +62,7 @@ async function run(browser, base, dev) {
     check(await page.locator('.slot.full').count() === 2, `${tag}: gösteri listesi dolmadı`); await fits('gösterim'); await page.screenshot({ path: path.join(OUT, `jim-${tag}-free.png`) });
     await tap('#showBtn'); await page.waitForFunction(() => __jim.S.st.free === 1, null, { timeout: 15000 }).catch(() => fails.push(`${tag}: kendi gösterisi bitmedi`));
     const tts = await page.evaluate(() => __tts.slice()); check(tts.length === tts0, `${tag}: Türkçede cihaz sesi kullanıldı: ${JSON.stringify(tts.slice(tts0, tts0 + 5))}`); check(clips > 30, `${tag}: Türkçe kayıtlar çalınmadı (${clips})`);
-    await tap('.lang button[data-lang="en"]'); await sleep(300); check((await page.title()) === "Ipek's Gym", `${tag}: EN başlık`); check(await page.evaluate(() => __tts.length) > tts0, `${tag}: İngilizce konuşmadı`);
+    await tap('.lang button[data-lang="en"]'); await sleep(300); check((await page.title()) === "Ipek's Gym", `${tag}: EN başlık`); check(enClips > 0 && await page.evaluate(() => __tts.length) === tts0, `${tag}: İngilizce kayıtlı sesle konuşmadı`);
     await page.goto(base + '/jimnastik/?lang=tr'); await page.waitForFunction(() => window.__jim); check((await page.title()).startsWith('İpek'), `${tag}: ?lang=tr`); check(await page.locator('.sta .st svg').count() === 21 && (await page.locator('#stars b').textContent()) === '7', `${tag}: yıldızlar kaydedilmedi`);
   } catch (e) { fails.push(`${tag}: ${e.message.split('\n')[0]}`); await page.screenshot({ path: path.join(OUT, `jim-${tag}-HATA.png`) }).catch(() => { }); }
   errs.forEach(e => fails.push(`${tag}: sayfa hatası: ${e}`)); console.log(tag, 'bitti'); await ctx.close();

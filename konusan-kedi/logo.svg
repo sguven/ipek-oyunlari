@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 220">
+ <defs>
+  <linearGradient id="sun" x2="0" y2="1">
+   <stop stop-color="#fff38b"/><stop offset=".48" stop-color="#ffce35"/><stop offset="1" stop-color="#ff8d17"/>
+  </linearGradient>
+  <linearGradient id="sea" x2="0" y2="1">
+   <stop stop-color="#95fcf2"/><stop offset=".52" stop-color="#35dfdc"/><stop offset="1" stop-color="#12a9c3"/>
+  </linearGradient>
+  <linearGradient id="pop" x2="0" y2="1">
+   <stop stop-color="#ffadb7"/><stop offset=".52" stop-color="#ff657a"/><stop offset="1" stop-color="#ee365f"/>
+  </linearGradient>
+  <g id="letters" fill-rule="evenodd" stroke-linejoin="round">
+   <path id="p" transform="rotate(-9 118 113)" d="M56 64Q56 38 82 34C136 25 189 30 189 86Q189 144 112 143V167Q112 191 84 191Q56 191 56 168ZM111 77V102Q137 103 137 88Q137 73 111 77Z"/>
+   <path id="o" transform="rotate(7 219 132)" d="M154 132C154 48 280 45 280 131C280 214 154 216 154 132ZM204 131C204 161 230 158 230 130C230 103 204 103 204 131Z"/>
+   <path id="f" transform="rotate(4 304 105)" d="M277 125Q253 125 253 103Q253 81 276 81Q274 19 334 19Q368 19 368 40Q368 61 351 61Q327 59 327 81H337Q357 81 357 102Q357 125 337 125H327V164Q327 188 301 188Q277 188 277 164Z"/>
+   <g id="i" transform="rotate(10 386 112)">
+    <rect x="360" y="85" width="52" height="108" rx="24"/>
+    <path d="M362 60Q383 26 402 53Q426 82 393 77Q386 75 377 78Q347 84 362 60Z"/>
+    <ellipse cx="353" cy="43" rx="9" ry="13" transform="rotate(-29 353 43)"/>
+    <ellipse cx="379" cy="31" rx="10" ry="14"/>
+    <ellipse cx="407" cy="37" rx="10" ry="14" transform="rotate(24 407 37)"/>
+   </g>
+  </g>
+  <path id="glint" d="M0-22Q4-4 16 0Q4 3 0 21Q-4 3-16 0Q-4-4 0-22" stroke-linejoin="round"/>
+ </defs>
+ <use href="#letters" stroke="#a74a32" fill="#a74a32" stroke-width="23" y="10"/>
+ <use href="#letters" stroke="#fffbdf" fill="#fffbdf" stroke-width="22" y="5"/>
+ <use href="#letters" stroke="#fffdf2" fill="#fffdf2" stroke-width="20"/>
+ <use href="#letters" stroke="#933832" fill="#933832" stroke-width="6" y="5"/>
+ <g stroke-width="5" stroke-linejoin="round">
+  <use href="#p" fill="url(#sun)" stroke="#bc5122"/>
+  <use href="#o" fill="url(#pop)" stroke="#aa3346"/>
+  <use href="#f" fill="url(#sea)" stroke="#177e93"/>
+  <use href="#i" fill="url(#sun)" stroke="#bf5220"/>
+ </g>
+ <path stroke="#fffde3" stroke-linecap="round" opacity=".86" fill="none" stroke-width="9" d="M58 75Q56 55 89 52M172 120Q179 98 202 92M292 62Q296 28 333 30M377 108l-3 19"/>
+ <g fill="#fff4b2" stroke="#fff" stroke-width="3">
+  <use href="#glint" x="24" y="100"/><use href="#glint" transform="translate(211 42) scale(.83)"/>
+  <use href="#glint" transform="translate(446 123) scale(1.12)"/>
+ </g>
+</svg>

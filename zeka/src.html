@@ -238,6 +238,8 @@ const NM={'🍎':['elma','apple'],'🍌':['muz','banana'],'🍐':['armut','pear'
  '☁️':['bulut','cloud'],'🌧️':['yağmur','rain'],'🌈':['gökkuşağı','rainbow'],'🌳':['ağaç','tree'],'🥧':['turta','pie'],'🌾':['buğday','wheat'],'🍞':['ekmek','bread'],'🥪':['sandviç','sandwich'],
  '🎈':['balon','balloon'],'🌸':['çiçek','flower']};
 const nm=e=>(NM[e]||[e,e])[S.lang==='tr'?0:1];
+/* English "odd one out" reason, also right for plural names: The apple is not a vegetable! / The grapes are not vegetables! */
+const enNot=(n,c)=>/^(grapes|cherries|trousers|socks|gloves)$/.test(n)?`The ${n} ${c[0].replace(/^are /,'are not ').replace(/^live /,'do not live ').replace(/^can /,'cannot ')}!`:`The ${n} ${c[1]}!`;
 const listTxt=a=>{const n=a.map(nm);return S.lang==='tr'?`${n.slice(0,-1).join(', ')} ve ${n[n.length-1]}`:`${n.slice(0,-1).join(', ')} and ${n[n.length-1]}`};
 const cap=s=>s.charAt(0).toLocaleUpperCase(S.lang==='tr'?'tr-TR':'en-US')+s.slice(1);
 
@@ -289,7 +291,8 @@ try{const raw=localStorage.getItem(KEY_);if(raw)S=Object.assign(fresh(),JSON.par
 if(!S.lang){let l=null;try{l=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}').lang}catch(e){}S.lang=l||((navigator.language||'').toLowerCase().startsWith('en')?'en':'tr')}
 S.lang='en'; /* always opens in English; TR stays one tap away */
 function save(){try{localStorage.setItem(KEY_,JSON.stringify(S))}catch(e){}}
-const L=()=>T[S.lang];
+/* the texts always follow the current language, also inside a sequence that began before the language was changed */
+const LIVE=new Proxy(T,{get:(_,k)=>T[S.lang][k]}),L=()=>LIVE;
 
 /* ===================== SOUND ===================== */
 @@AUDIO@@
@@ -472,7 +475,7 @@ function runOdd(lv){
     $('area').querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
       if(b.dataset.e===odd){b.classList.add('ok');$('area').querySelectorAll('.ch').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('dim')});pling();
         const c=L().cats[A],why=S.lang==='tr'?`${cap(listTxt(same))} ${c[0]}. ${cap(nm(odd))} ${c[1]}!`:`${cap(listTxt(same))} ${c[0]}. The ${nm(odd)} ${c[1]}!`;
-        say(S.lang==='tr'?[praise(),`Bunlar ${c[0]}.`,`${cap(nm(odd))} ${c[1]}!`]:[praise(),why]);later(async()=>{await speechDone(7000);if(round>=ROUNDS)levelDone(starsFor(G.miss,0,2));else one()},600)}
+        say(S.lang==='tr'?[praise(),`Bunlar ${c[0]}.`,`${cap(nm(odd))} ${c[1]}!`]:[praise(),`These ${c[0]}.`,enNot(nm(odd),c)]);later(async()=>{await speechDone(7000);if(round>=ROUNDS)levelDone(starsFor(G.miss,0,2));else one()},600)}
       else{if(first){G.miss++;first=false}b.classList.add('no');boop();say(L().oddWrong)}
     });
     G.instr=L().oddI;if(round===1)say(L().oddI);

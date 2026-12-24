@@ -380,7 +380,8 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 S.lang='en'; /* like all of Ipek's games, it always opens in English */
 if(!Array.isArray(S.healed))S.healed=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const L=()=>T[S.lang];
+/* the texts always follow the current language, also inside a sequence that began before the language was changed */
+const LIVE=new Proxy(T,{get:(_,k)=>T[S.lang][k]}),L=()=>LIVE;
 let screen='home',cur=null,busy=false;
 
 /* ---------- sound: recorded natural Turkish voice (audio/kadin/*.mp3), device voice for English; tones from Web Audio ---------- */
@@ -404,10 +405,15 @@ function unlockAudio(){const a=audioCtx();if(!a)return;if(a.state!=='running')a.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 /* every Turkish line is a recorded clip (natural Turkish female voice); audio/manifest.json maps the sentence to its file */
 const CLIPS={base:'audio/',voice:'kadin',map:null};
+/* recorded clips for the current language: Turkish in audio/<voice>/, English in audio/en/ (manifest "en") */
+const clipMap=()=>CLIPS.map?(S.lang==='tr'?CLIPS.map.clips:CLIPS.map.en||{}):{};
+const voiceDir=()=>S.lang==='tr'?CLIPS.voice:'en';
+/* a line of the other language is never read (it may still be waiting when the language is changed) */
+const sameLang=p=>{const t=p.t||p,m=CLIPS.map;return !m||!!clipMap()[t]||!((S.lang==='tr'?m.en:m.clips)||{})[t]};
 try{fetch(CLIPS.base+'manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m&&m.clips){CLIPS.map=m;if(m.voices&&m.voices.length)CLIPS.voice=m.voices[0]}}).catch(()=>{})}catch(e){}
 const clipBufs={};
 function clipBuf(id){
-  const a=audioCtx(),key=CLIPS.voice+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
+  const a=audioCtx(),key=voiceDir()+'/'+id;if(!a)return Promise.reject(new Error('no audio'));
   if(!clipBufs[key]){clipBufs[key]=fetch(CLIPS.base+key+'.mp3').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));clipBufs[key].catch(()=>{delete clipBufs[key]})}
   return clipBufs[key];
 }
@@ -417,12 +423,12 @@ function hush(){stopClips();try{speechSynthesis.cancel()}catch(e){}}
 function playBuf(buf,gen){return new Promise(async res=>{const a=audioCtx();if(gen!==clipGen||!a)return res();if(a.state!=='running'){try{await Promise.race([a.resume(),new Promise(r=>setTimeout(r,600))])}catch(e){}}if(gen!==clipGen)return res();const s=a.createBufferSource();s.buffer=buf;s.connect(a.destination);s.onended=()=>{if(clipSrc===s)clipSrc=null;res()};clipSrc=s;try{s.start()}catch(e){res()}})}
 function speakTTS(text,gen){return new Promise(res=>{const v=VOICE[S.lang];if(!hasTTS||!v||gen!==clipGen)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};
   try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=S.lang==='tr'?.9:.92;u.pitch=1.15;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}setTimeout(fin,2000+text.length*90)})}
-function clipId(p){return S.lang==='tr'&&CLIPS.map&&CLIPS.map.clips[p]}
+function clipId(p){return clipMap()[p]}
 function say(t,queue){
-  if(!S.sound)return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean);if(!parts.length)return;
+  if(!S.sound)return;const parts=(Array.isArray(t)?t:[t]).filter(Boolean).filter(sameLang);if(!parts.length)return;
   if(!queue){hush();clipChain=Promise.resolve()}
   const gen=clipGen,loads=parts.map(p=>{const id=clipId(p);if(!id)return null;const b=clipBuf(id);b.catch(()=>{});return b});
-  /* Turkish: recorded clips one after another; English (or a line without a clip): the device voice */
+  /* recorded clips one after another; a line without a clip falls back to the device voice */
   clipChain=clipChain.then(async()=>{for(let i=0;i<parts.length;i++){if(gen!==clipGen)return;let b=null;if(loads[i]){try{b=await loads[i]}catch(e){}}
     if(b)await playBuf(b,gen);else await speakTTS(parts[i],gen);if(i<parts.length-1)await new Promise(r=>setTimeout(r,140))}}).catch(()=>{});
 }

@@ -58,7 +58,11 @@ function voiceWav(){
     await page.mouse.move(h.x+h.width*.3,h.y+h.height*.25);await page.mouse.down()
     for(let i=0;i<12;i++)await page.mouse.move(h.x+h.width*(.3+(i%2)*.4),h.y+h.height*.25,{steps:3})
     assert.equal(await page.evaluate(()=>__kedi.st.pet),true)
+    await page.waitForFunction(()=>purr?.source.loop,null,{timeout:2000})
+    assert.ok(await page.evaluate(()=>purr.source.loopStart>0 &&
+      purr.source.loopEnd<=purr.source.buffer.duration && purr.source.loopEnd-purr.source.loopStart>3))
     await page.mouse.up()
+    assert.ok(await page.evaluate(()=>purr===null))
     // five snacks make Pofi burp
     for(const f of ['fish','milk','cake','berry','fish']){await page.locator(`[data-food=${f}]`).tap();await page.waitForFunction(n=>__kedi.K.fed>=n,['fish','milk','cake','berry','fish'].indexOf(f)+1);await page.waitForTimeout(1500)}
     await page.waitForFunction(()=>__kedi.K.reactions.includes('burp'))
@@ -73,7 +77,56 @@ function voiceWav(){
     // language toggle
     await page.locator('#lang').tap();assert.equal(await page.title(),'Pofi the Talking Cat')
     assert.equal(await page.locator('[data-food=fish]').getAttribute('aria-label'),'Fish')
+    const voice=await K()
+    // A child can also play without opening the microphone. Check the new
+    // controls and pose hitboxes in portrait, landscape and the artwork fallback.
+    await page.locator('#mic').tap()
+    await page.addInitScript(() => {
+      window.micRequests=0
+      navigator.mediaDevices.getUserMedia=async()=>{window.micRequests++;throw new Error('Permission denied')}
+    })
+    for(const [width,height,noGL] of [[390,844,false],[740,360,false],[820,1180,true]]){
+      if(noGL)await page.addInitScript(()=>{
+        const get=HTMLCanvasElement.prototype.getContext
+        HTMLCanvasElement.prototype.getContext=function(type,...args){
+          return type.startsWith('webgl')?null:get.call(this,type,...args)
+        }
+      })
+      await page.setViewportSize({width,height})
+      await page.goto('https://ipek.test/konusan-kedi/?lang=tr')
+      await page.waitForFunction(()=>__kedi.st.t>0)
+      assert.equal(await page.locator('#stage').evaluate(el=>el.classList.contains('live')),!noGL)
+      await page.locator('#quiet').tap()
+      // Audio should play and move Pofi's jaw even when the microphone is off.
+      await page.waitForFunction(()=>lastCall==='hello' && currentCall && __kedi.st.mouth>.2,null,{timeout:4000})
+      const clips=await page.evaluate(async()=>{
+        const bank=await loadRecordings(),pcm=bank.getChannelData(0),rate=bank.sampleRate
+        return Object.values(cues).map(([offset,duration])=>{
+          const part=pcm.subarray(Math.round(offset*rate),Math.round((offset+duration)*rate))
+          return part.length>0 && offset+duration<=bank.duration && part.some(x=>Math.abs(x)>.1)
+        })
+      })
+      assert.ok(clips.length>=10 && clips.every(Boolean))
+      await page.waitForFunction(()=>!currentCall)
+      assert.equal(await page.evaluate(()=>window.micRequests),0)
+      assert.equal((await K()).micState,'off')
+      const covered=await page.locator('header .btn, .food').evaluateAll(buttons=>buttons.filter(el=>{
+        const {left,top,width,height,right,bottom}=el.getBoundingClientRect()
+        return left<0||top<0||right>innerWidth||bottom>innerHeight||!el.contains(document.elementFromPoint(left+width/2,top+height/2))
+      }).map(el=>el.getAttribute('aria-label')))
+      assert.deepEqual(covered,[],width+'px controls')
+      await tapPart('[data-part=star]')
+      assert.equal(await page.locator('#sky').getAttribute('aria-pressed'),'true')
+      await page.locator('#sky').tap()
+      assert.equal(await page.locator('#sky').getAttribute('aria-pressed'),'false')
+      await tapPart('[data-part=feet]')
+      assert.ok((await K()).reactions.includes('feet'))
+      await page.locator('#mic').tap()
+      await page.waitForFunction(()=>__kedi.K.micState==='denied')
+      await page.locator('[data-food=milk]').tap()
+      await page.waitForFunction(()=>__kedi.K.fed===1)
+    }
     assert.deepEqual(errors,[])
-    console.log('kedi-test: OK',JSON.stringify(await K()))
+    console.log('kedi-test: OK',JSON.stringify(voice))
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)})
