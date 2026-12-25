@@ -36,6 +36,7 @@ async function gate(page) {
 (async () => {
   /* 1. dosyalar: her oyun süre kaydını yüklüyor ve aşamasını bir yoldan bildiriyor; ana sayfadaki her kart panelde */
   const { OYUNLAR, kartlar } = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(ROOT, 'ebeveyn/oyunlar.js')).toString('base64'));
+  const { OZETLER } = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(ROOT, 'ebeveyn/ozetler.js')).toString('base64'));
   const ana = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), kart = kartlar(ana).map((k) => k.id);
   for (const h of new Set([...ana.matchAll(/href:\s*['"]([^'"]+)\/['"]/g)].map((m) => m[1]))) check(kart.includes(h), `${h}: panel ana sayfadaki kartı okuyamıyor`);
   for (const k of kart) check(GAMES.includes(k), `${k}: ana sayfada kartı var, klasörü yok`);
@@ -44,8 +45,12 @@ async function gate(page) {
   for (const g of GAMES) {
     check(fs.readFileSync(path.join(ROOT, g, 'index.html'), 'utf8').includes('<script src="../ebeveyn/kayit.js" defer>'), `${g}: kayıt satırı yok (node tools/ebeveyn-kayit.js)`);
     const o = OYUNLAR.find((x) => x.id === g);
+    const z = OZETLER[g] || {}, konu = (z.konu || '').trim(), fayda = (z.fayda || '').trim();
+    check(konu && fayda, `${g}: ebeveyne özeti yok: ebeveyn/ozetler.js içine konu ve fayda ekleyin`);
+    if (konu && fayda) check(konu.length <= 45 && fayda.length >= 40 && fayda.length <= 180, `${g}: özet 1-2 kısa cümle olmalı (konu ${konu.length}, fayda ${fayda.length} harf)`);
     check((o && (o.oku || o.serbest)) || /ipekKayit\??\.asama\(/.test(kaynak(path.join(ROOT, g))), `${g}: aşamasını bildirmiyor: window.ipekKayit?.asama(biten, toplam) çağrısı ekleyin`);
   }
+  for (const id of Object.keys(OZETLER)) check(GAMES.includes(id), `${id}: özeti var, klasörü yok`);
   const srv = await serve(), base = `http://localhost:${srv.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 
@@ -155,6 +160,8 @@ async function gate(page) {
     /* aç/kapat: gizliler listede; tercih ana sayfaya ve arşive yansır, hidden:true'dan önce gelir */
     const dugme = (id) => page.locator(`#switches [data-id="${id}"]`), acik = async (id) => (await dugme(id).getAttribute('aria-checked')) === 'true';
     check(await page.locator('#switches button').count() === kart.length + 1, `${ad}: aç/kapat listesinde eksik oyun var`);
+    const yazi = await page.locator('#switches li').allTextContents();
+    for (const g of GAMES) check(yazi.some((t) => t.includes(OZETLER[g]?.konu) && t.includes(OZETLER[g]?.fayda)), `${ad}: ${g} özeti panelde görünmüyor`);
     check(!(await acik('konusan-kedi')) && !(await acik('jimnastik')) && await acik('bade') && await acik('zeka'), `${ad}: varsayılan açık/gizli durumu yanlış`);
     await dugme('konusan-kedi').click(); await dugme('bade').click(); await dugme('zeka').click();
     check(await acik('konusan-kedi') && !(await acik('bade')) && !(await acik('zeka')), `${ad}: aç/kapat düğmesi çalışmadı`);

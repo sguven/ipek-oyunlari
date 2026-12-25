@@ -72,6 +72,7 @@ Folder names are Turkish because they are part of each game's web address.
   stops after 90 seconds without a touch; stages are read from each game's own save by `ebeveyn/oyunlar.js`. Everything stays in
   this browser's localStorage (`ipek-ebeveyn-v1`). The list of games comes from the cards in the
   root `index.html`, so a new card shows up by itself.
+  The page also tells parents what every game is about and what it practises, hidden games included (`ebeveyn/ozetler.js`).
   Parents can hide or show any card there; the choice is kept on that device (`ipek-gizli-v1`) and wins over `hidden:true` in the card
   list, which only means "hidden until a parent turns it on". `hayvan-jimnastik/sw.js` caches `kayit.js`, so bump
   its `VERSION` when `kayit.js` changes.
@@ -81,7 +82,9 @@ Folder names are Turkish because they are part of each game's web address.
 1. Make the game's folder with its `index.html`, and add its card to both languages in the root `index.html` and a row to the table above.
 2. **Connect it to the parents' page:** run `node tools/ebeveyn-kayit.js` (adds the time counter to every game that lacks it) and call
    `window.ipekKayit?.asama(done, total)` in the game whenever a level or step is finished.
-3. Run `node tests/ebeveyn-test.js`. It fails for any game that isn't connected.
+3. **Write its summary for parents (required):** add the game to `ebeveyn/ozetler.js` in Turkish: `konu` (what it is about, a few words) and
+   `fayda` (what the child does and practises, one or two short sentences, only what the game really does).
+4. Run `node tests/ebeveyn-test.js`. It fails for any game that isn't connected or has no summary.
 
 ## Tests
 
