@@ -66,6 +66,23 @@ async function gate(page) {
     await ctx.close();
   };
 
+  /* ana sayfanın eski kopyası tarayıcıda saklıyken yeni eklenen oyun panelden açılıyor: kart yine de görünmeli */
+  const eskiKopya = async () => {
+    let yeni = false; const son = [...ana.matchAll(/^ *\{href:'ingilizce\/'.*\n/gm)].map((m) => m[0]);
+    check(son.length === 2, 'eski kopya: kart satırları bulunamadı');
+    const s2 = http.createServer((q, s) => { const u = q.url.split('?')[0]; let f = path.join(ROOT, u); if (u.endsWith('/')) f = path.join(f, 'index.html');
+      if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); }
+      let b = fs.readFileSync(f); if (!yeni && f === path.join(ROOT, 'index.html')) b = son.reduce((t, x) => t.replace(x, ''), b.toString());
+      s.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'max-age=600' }); s.end(b); });
+    await new Promise((r) => s2.listen(0, r)); const u = `http://localhost:${s2.address().port}`;
+    const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage(), kart_ = () => page.locator('a.game[href^="ingilizce/"]').count();
+    await page.goto(`${u}/`); await sleep(500); check(await kart_() === 0, 'eski kopya: kart baştan vardı');
+    yeni = true; await page.goto(`${u}/ebeveyn/`); await gate(page); await page.click('#switches [data-id="ingilizce"]');
+    await page.click('header a.pill'); await page.waitForURL(`${u}/`); await sleep(1500);
+    check(await kart_() === 1, 'panelden açılan yeni oyun ana sayfada çıkmıyor (eski kopya)');
+    await ctx.close(); s2.close();
+  };
+
   /* 3. sayaç kuralları: sahte saatle etkin süre, 90 sn dokunulmazsa durma, dokununca sürme, ziyaret sayısı */
   const sayac = async () => {
     const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
@@ -161,7 +178,7 @@ async function gate(page) {
   };
 
   const uc = [0, 1, 2].map((i) => GAMES.filter((_, k) => k % 3 === i));
-  const isler = [...uc.map((o) => () => sure(o)), async () => { await sayac(); await asama(); }, async () => {
+  const isler = [eskiKopya, ...uc.map((o) => () => sure(o)), async () => { await sayac(); await asama(); }, async () => {
     for (const [ad, vp] of [['telefon', { width: 375, height: 667 }], ['ipad', { width: 1024, height: 768 }], ['kucuk', { width: 320, height: 568 }]]) await panel(ad, vp);
   }];
   await Promise.all(isler.map((f) => f().catch((e) => fails.push(e.message.split('\n')[0]))));
