@@ -237,7 +237,8 @@ const T={
       {href:'bahce/',name:"İpek'in Minik Bahçesi",desc:'Toprağı kaz, tohumu ek, sula, güneşi çıkar. Kökün ve filizin nasıl büyüdüğünü gör, sonra say ve topla.',tags:['Bitkiler','Doğa','Sıralama','Okuma gerekmez'],isNew:true,hidden:true},
       {href:'hava/',name:'Bugün Hava Nasıl?',desc:"Pencereden bak: güneş mi, yağmur mu, kar mı, rüzgâr mı? İpek'i havaya göre giydir, sonra dışarıda oyna.",tags:['Hava durumu','Giyinme','Okuma gerekmez'],isNew:true,hidden:true},
       {href:'yuzer-batar/',name:'Yüzer mi, Batar mı?',desc:'Minik bilim insanı İpek deney yapıyor: tahmin et, suya bırak ve gör! Portakalın sırrını bul, hamurdan kayık yap.',tags:['Bilim','Tahmin','Deney','Okuma gerekmez'],isNew:true,hidden:true},
-      {href:'duygular/',name:'Duygu Arkadaşları',desc:'Kim mutlu, kim üzgün, kim kızgın? Arkadaşlarına sarıl, birlikte derin nefes al, aynada komik yüzler yap.',tags:['Duygular','Yardımlaşma','Okuma gerekmez'],isNew:true,hidden:true}
+      {href:'duygular/',name:'Duygu Arkadaşları',desc:'Kim mutlu, kim üzgün, kim kızgın? Arkadaşlarına sarıl, birlikte derin nefes al, aynada komik yüzler yap.',tags:['Duygular','Yardımlaşma','Okuma gerekmez'],isNew:true,hidden:true},
+      {href:'ingilizce/',name:'Koko ile İngilizce',desc:'Papağan Koko sadece İngilizce konuşuyor! Dinle, bul, Koko’yu besle, birlikte say ve arkasından söyle: 30 kelime, gerçek hayvan sesleri.',tags:['İngilizce','Dinleme','Konuşma','Okuma gerekmez'],isNew:true,hidden:true}
     ]},
   en:{title:"Ipek's Games",arch:'Archive',archSub:'Older games live here. You can still play them.',hello:'Hi Ipek! Which game do you want to play? Tap a card to start.',play:'Play',nw:'New!',
     foot:'The “Games” button inside each game brings you back here. Progress is saved separately on each device.',
@@ -265,10 +266,11 @@ const T={
       {href:'bahce/',name:"Ipek's Little Garden",desc:'Dig, sow, water and bring out the sun. See how the root and the sprout grow, then count and pick.',tags:['Plants','Nature','Ordering','No reading needed'],isNew:true,hidden:true},
       {href:'hava/',name:"What's the Weather?",desc:'Look out of the window: sun, rain, snow or wind? Dress Ipek for the weather, then play outside.',tags:['Weather','Getting dressed','No reading needed'],isNew:true,hidden:true},
       {href:'yuzer-batar/',name:'Float or Sink?',desc:"Little scientist Ipek does experiments: guess, drop it in and see! Find out the orange's secret and make a boat out of dough.",tags:['Science','Guessing','Experiment','No reading needed'],isNew:true,hidden:true},
-      {href:'duygular/',name:'Feelings Friends',desc:'Who is happy, who is sad, who is angry? Hug your friends, take deep breaths together and make faces in the mirror.',tags:['Feelings','Helping','No reading needed'],isNew:true,hidden:true}
+      {href:'duygular/',name:'Feelings Friends',desc:'Who is happy, who is sad, who is angry? Hug your friends, take deep breaths together and make faces in the mirror.',tags:['Feelings','Helping','No reading needed'],isNew:true,hidden:true},
+      {href:'ingilizce/',name:'English with Coco',desc:'Coco the parrot speaks only English! Listen, find, feed Coco, count together and say it after Coco: 30 words and real animal sounds.',tags:['English','Listening','Speaking','No reading needed'],isNew:true,hidden:true}
     ]}
 };
-const ART=[ART1,ART2,ART3,ART4,ART5,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">','<div style="background:linear-gradient(105deg,#ef3960 15%,#453274 16% 84%,#ef3960 85%);height:100%;width:100%;text-align:center"><img class="bob" src="kukla/ayi.svg" alt="" style="height:95%"></div>','<div class="seek-kids" aria-hidden="true"><i></i><i></i><i></i></div><i class="grass"></i><i class="grass center"></i><i class="grass"></i>','<img src="bade/bade.webp" alt="">','<img src="konusan-kedi/card.jpg" alt="">','',ART_HJ,...['orkestra','bahce','hava','yuzer-batar','duygular'].map(g=>`<img class="full" src="${g}/card.webp" alt="">`)];
+const ART=[ART1,ART2,ART3,ART4,ART5,ART7,ART8,ART9,ART10,ART11,ART12,ART13,'<img src="dondurma/cone.svg" alt="" style="width:100%;height:100%;object-fit:cover">','<div style="background:linear-gradient(105deg,#ef3960 15%,#453274 16% 84%,#ef3960 85%);height:100%;width:100%;text-align:center"><img class="bob" src="kukla/ayi.svg" alt="" style="height:95%"></div>','<div class="seek-kids" aria-hidden="true"><i></i><i></i><i></i></div><i class="grass"></i><i class="grass center"></i><i class="grass"></i>','<img src="bade/bade.webp" alt="">','<img src="konusan-kedi/card.jpg" alt="">','',ART_HJ,...['orkestra','bahce','hava','yuzer-batar','duygular','ingilizce'].map(g=>`<img class="full" src="${g}/card.webp" alt="">`)];
 let lang='tr';
 try{const s=JSON.parse(localStorage.getItem('kelebek-bahcesi-v1')||'{}');if(s.lang)lang=s.lang;else if((navigator.language||'').toLowerCase().startsWith('en'))lang='en'}catch(e){}
 try{const l=localStorage.getItem('ipek-oyunlar-lang');if(l==='tr'||l==='en')lang=l}catch(e){}
@@ -277,7 +279,7 @@ lang='en'; /* the site always opens in English */
 // Ebeveyn panelindeki aç/kapat tercihi bu cihazda saklanır ve hidden:true'dan önce gelir: { oyun: true (gizli) | false (açık) }
 const HIDE_KEY='ipek-gizli-v1';
 const isHidden=g=>{let o=null;try{o=JSON.parse(localStorage.getItem(HIDE_KEY))}catch(e){}const v=o&&o[g.href.slice(0,-1)];return typeof v==='boolean'?v:!!g.hidden};
-const featuredOrder={'orkestra/':11,'bahce/':10,'hava/':9,'yuzer-batar/':8,'duygular/':7,'hayvan-jimnastik/':6,'jimnastik/':5,'konusan-kedi/':4,'bade/':3,'saklambac/':2,'kukla/':1};
+const featuredOrder={'ingilizce/':12,'orkestra/':11,'bahce/':10,'hava/':9,'yuzer-batar/':8,'duygular/':7,'hayvan-jimnastik/':6,'jimnastik/':5,'konusan-kedi/':4,'bade/':3,'saklambac/':2,'kukla/':1};
 const AR=document.getElementById('archive');
 function render(){
   const l=T[lang];

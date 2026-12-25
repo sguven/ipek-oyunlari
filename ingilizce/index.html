@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Koko ile İngilizce</title>
+<script src="../ebeveyn/kayit.js" defer></script>
+<meta name="description" content="Koko ile İngilizce: sadece İngilizce konuşan papağan Koko ile 30 İngilizce kelime. Learn 30 English words with Coco the parrot.">
+<meta name="theme-color" content="#d9f7ee">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Koko ile İngilizce">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../ortak/motor.css">
+<style>
+:root{--bg2:#d9f7ee;--bg1:#fff3e6}
+.stage{background:#d9f7ee}
+.clip{overflow:hidden}
+/* Koko: the beak and the wings move while English is spoken */
+.koko .jaw{transition:transform .12s;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.35)}
+.talk #koko .jaw{animation:jaw .26s ease-in-out infinite alternate}
+@keyframes jaw{from{transform:scaleY(.4)}to{transform:scaleY(1.35)}}
+.koko .wing{transform-box:fill-box;transform-origin:90% 10%}
+.talk #koko .wing{animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(0)}to{transform:rotate(16deg)}}
+.b{transform-box:fill-box;transform-origin:50% 60%}
+.shk1{animation:shake .12s linear 4}
+.beat{transform-box:fill-box;transform-origin:50% 50%;animation:beat .8s ease-in-out infinite}
+.beat2{animation:big .7s ease-in-out infinite alternate}
+@keyframes big{to{transform:scale(1.18)}}
+.dnc{transform-box:fill-box;transform-origin:50% 100%;animation:swing .5s ease-in-out infinite}
+.door .b{transition:transform .2s}.door:active .b{transform:scale(.92)}
+/* the rabbit's five moves */
+#hero .mv{transform-box:fill-box;transform-origin:50% 100%}
+#hero .do-jump .mv{animation:hop .7s ease-in-out 3}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-44px)}}
+#hero .do-run{animation:runx 1.4s ease-in-out 1}
+@keyframes runx{0%{transform:translateX(-90px)}55%{transform:translateX(70px)}100%{transform:none}}
+#hero .do-run .mv{animation:jog .22s ease-in-out 7 alternate}
+@keyframes jog{from{transform:rotate(9deg)}to{transform:translateY(-9px) rotate(16deg)}}
+#hero .do-dance .mv{animation:dnc .44s ease-in-out 5 alternate}
+@keyframes dnc{from{transform:rotate(-13deg)}to{transform:rotate(13deg) translateY(-6px)}}
+#hero .do-sleep .mv{animation:bob 1.6s ease-in-out infinite}
+#hero .do-clap .cl2{animation:cl2 .225s ease-in-out 8 alternate}#hero .do-clap .cl3{animation:cl3 .225s ease-in-out 8 alternate}
+@keyframes cl2{from{transform:translateX(-15px)}to{transform:none}}@keyframes cl3{from{transform:translateX(15px)}to{transform:none}}
+</style>
+</head>
+<body>
+<script src="../ortak/motor.js"></script>
+<script src="../ortak/cizim.js"></script>
+<script src="lines.js"></script>
+<script src="game.js"></script>
+<!-- oyunlar-dugmesi:basla (tools/oyunlar-dugmesi.js ile üretilir, elle değiştirmeyin) -->
+<style>
+.ipek-oyunlar{position:relative;display:grid;place-items:center;flex:none;text-decoration:none;color:inherit;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.ipek-oyunlar svg{display:block!important;width:62%!important;height:62%!important;max-width:34px!important;max-height:34px!important;margin:0!important}
+.round.ipek-oyunlar,.ipek-oyunlar{background:#fff}
+.ipek-oyunlar:active{transform:scale(.92)}
+[hidden]+.ipek-oyunlar[data-io-after]{display:none!important}
+
+</style>
+<script>
+(function () {
+  var C = {"after":[],"replace":["#gamesLink"],"cls":"round"};
+  var SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="21" height="21" rx="6" fill="#e8735a"/><rect x="35" y="8" width="21" height="21" rx="6" fill="#f2b84b"/><rect x="8" y="35" width="21" height="21" rx="6" fill="#5fae7a"/><rect x="35" y="35" width="21" height="21" rx="6" fill="#5b8fd6"/></svg>';
+  var going = false;
+  function go(a) { if (going) return; going = true; location.href = a.href; setTimeout(function () { going = false; }, 1500); }
+  function make(kind) {
+    var a = document.createElement('a');
+    a.href = '../'; a.className = (C.cls ? C.cls + ' ' : '') + 'ipek-oyunlar'; a.draggable = false;
+    a.setAttribute('aria-label', 'Tüm oyunlar / All games');
+    a.setAttribute('data-io-' + kind, '');
+    a.innerHTML = SVG;
+    // Tek dokunuş yeter. Oyunun kendi dokunma dinleyicileri düğmeyi yutmasın diye olaylar burada durdurulur;
+    // bazı oyunlar touchstart'ı engellediği için iPhone/iPad'de click gelmeyebilir: pointerup'ta da gidilir.
+    var downId = null;
+    a.addEventListener('pointerdown', function (e) { e.stopPropagation(); downId = e.pointerId; });
+    a.addEventListener('pointerup', function (e) {
+      e.stopPropagation();
+      if (e.pointerType !== 'mouse' && downId === e.pointerId) { e.preventDefault(); go(a); }
+      downId = null;
+    });
+    a.addEventListener('pointercancel', function () { downId = null; });
+    a.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+    a.addEventListener('touchend', function (e) { e.stopPropagation(); });
+    a.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); go(a); });
+    return a;
+  }
+  function init() {
+    C.replace.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) {
+      el.parentNode.insertBefore(make('replace'), el); el.style.setProperty('display', 'none', 'important'); el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; }); });
+    C.after.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) {
+      el.parentNode.insertBefore(make('after'), el.nextSibling); }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<!-- oyunlar-dugmesi:bitti -->
+</body>
+</html>

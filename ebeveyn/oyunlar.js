@@ -74,6 +74,10 @@ export const OYUNLAR = [
     const d = Object.keys(s.st || {}).filter((k) => k !== 'free' && s.st[k]).length, h = Object.keys(s.learned || {}).length;
     return d || h ? { d, n: 7, metin: `7 istasyondan ${d} tanesi bitti`, ek: [`12 hareketten ${h} tanesini öğrendi`] } : null;
   } },
+  { id: 'ingilizce', ad: 'Koko ile İngilizce', key: 'ingilizce-v1', oku: (s) => {
+    const w = Object.values(s.words || {}), d = Object.keys(s.done || {}).length, ok = w.reduce((a, x) => a + say(x.ok), 0), n = w.reduce((a, x) => a + say(x.ok) + say(x.no), 0);
+    return d || w.length ? { d, n: 7, metin: `7 bölümden ${d} tanesi bitti`, ek: [`30 kelimeden ${w.filter((x) => x.ok).length} tanesini ilk denemede buldu`, dogru('Dinleyip bulma', [ok, n])] } : null;
+  } },
   { id: 'konusan-kedi', ad: 'Konuşan Kedi Pofi', simge: 'icon.png', serbest: true },
 ];
 

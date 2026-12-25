@@ -2,7 +2,7 @@
 
 Educational web games for Ipek, learning in Turkish and English.
 Every game works on phones, tablets and desktops, uses touch controls and opens in English by default and can be switched to Turkish (TR) with the
-EN/TR toggle (Ice Cream Shop is Turkish only; Little House and the five games built on `ortak/` start in Turkish).
+EN/TR toggle (Ice Cream Shop is Turkish only; Little House and the six games built on `ortak/` start in Turkish).
 
 **Play:** https://sguven.github.io/ipek-oyunlari/
 
@@ -35,6 +35,7 @@ EN/TR toggle (Ice Cream Shop is Turkish only; Little House and the five games bu
 | `hava/` | What's the Weather? | Sun, rain, snow and wind: look out of the window, choose clothes that fit and hear why, then play outside (sandcastle, puddles, snowman, kite). No reading needed |
 | `yuzer-batar/` | Float or Sink? | First science: guess, drop things into the tank and see. An orange floats only with its peel on; dough sinks as a ball and floats as a boat. No reading needed |
 | `duygular/` | Feelings Friends | Happy, sad, angry, surprised, scared, sleepy: find the friend, see what happened and help (a hug, deep breaths, a lamp, a blanket), then make faces in a mirror. No reading needed |
+| `ingilizce/` | English with Coco (Koko ile İngilizce) | First English for a Turkish-speaking 4-year-old. Coco the parrot speaks only English (natural recorded voice), a Turkish mother voice explains what to do. 30 words in six places: animals (with real animal sounds), colours, food, body, moves and numbers 1-5. Each word is met, found by listening, used (feed Coco, pop balloons, light candles, move along) and said after Coco; a birthday party mixes them, missed words first. Nothing is recorded or judged. No reading needed |
 
 Folder names are Turkish because they are part of each game's web address.
 `index.html` at the root is the home page with a card for each game.
@@ -50,10 +51,12 @@ Folder names are Turkish because they are part of each game's web address.
 - Ipek’s Gym draws İpek with a small skeleton: `jimnastik/rig.js` holds the poses (joint angles) and the moves,
   `hall.js` the gym and Coach Bade, `lines.js` every sentence, `game.js` the stations. A new move needs a pose, an
   entry in `MOVES` and its words in `lines.js`.
-- `orkestra/`, `bahce/`, `hava/`, `yuzer-batar/` and `duygular/` share one engine: `ortak/motor.js` (header, recorded voice, questions,
+- `orkestra/`, `bahce/`, `hava/`, `yuzer-batar/`, `duygular/` and `ingilizce/` share one engine: `ortak/motor.js` (header, recorded voice, questions,
   hints, stars), `ortak/motor.css` and `ortak/cizim.js` (the animals with six feelings, and İpek). Each game adds its own `lines.js`
-  (every sentence by id, Turkish and English) and `game.js` (its pictures and story). A change in `ortak/` touches all five.
-- These five games are hidden on the home page for now (`hidden:true` on their cards in the root `index.html`); their own addresses work.
+  (every sentence by id, Turkish and English) and `game.js` (its pictures and story). A change in `ortak/` touches all six.
+  In `ingilizce/lines.js` the sentences under `ing` are always spoken in English, whatever the chosen language; the animal
+  recordings in `ingilizce/ses/` are for non-commercial use (`ses/KAYNAK.md`).
+- These six games are hidden on the home page for now (`hidden:true` on their cards in the root `index.html`); their own addresses work.
 - Recorded voice lines live in each game's `audio/` folder, listed in `audio/manifest.json`.
   Turkish clips are in `audio/kadin/` (manifest `clips`), English clips in `audio/en/` (manifest `en`); both map the
   exact sentence to its file, so a changed sentence needs a new clip. Turkish: `python3 tools/ses-anne.py <game> "Cümle."`
@@ -101,7 +104,7 @@ node dondurma-test.js    # Ice Cream Shop
 node bade-test.js          # Ipek & Bade
 node ebeveyn-test.js       # Parents' page and time counter
 node jimnastik-test.js     # Ipek's Gym
-node ortak-test.js         # Orchestra, Little Garden, Weather, Float or Sink, Feelings
+node ortak-test.js         # Orchestra, Little Garden, Weather, Float or Sink, Feelings, English with Coco
 node --test saklambac-test.js # Hide & Seek rules and assets (Node only)
 ```
 
