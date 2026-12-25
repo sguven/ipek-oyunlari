@@ -75,9 +75,13 @@ main{display:contents}
 .g .t span{display:block;color:var(--ink2);font-size:14px}
 .meter{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:8px 0 6px;max-width:360px}
 .meter i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
-/* aç/kapat: satırın tamamı düğme */
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;list-style:none;margin:10px 0 0;padding:0}
-.sw button{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 0;border:0;border-top:2px solid var(--line);background:none;text-align:left}
+/* bütün oyunlar: üstte aç/kapat düğmesi (başlık satırının tamamı), altında ebeveyne özet */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px;list-style:none;margin:10px 0 0;padding:0}
+.sw li{border-top:2px solid var(--line);padding-bottom:14px}
+.sw .bas{width:100%;min-height:60px;display:flex;align-items:center;gap:12px;padding:8px 0 4px;border:0;background:none;text-align:left}
+.sw p{margin:0 0 0 52px;font-size:15px}
+.sw .konu{font-weight:800;margin-bottom:2px}
+.sw .fayda{color:var(--ink2)}
 .sw .ic{flex:none;width:40px;height:40px;border-radius:11px;object-fit:cover;background:var(--track);display:grid;place-items:center;font:700 19px var(--display)}
 .sw .n{flex:1;min-width:0;font-weight:700;line-height:1.25}
 .sw .st{color:var(--ink2);font-size:14.5px}
@@ -128,7 +132,7 @@ main{display:contents}
       <p class="soft" id="rest"></p>
     </section>
     <section class="panel" aria-labelledby="hS" id="showBox">
-      <h2 id="hS">Ana sayfada göster</h2>
+      <h2 id="hS">Hangi oyun ne kazandırır?</h2>
       <p class="soft" id="swInfo" role="status"></p>
       <ul class="sw" id="switches"></ul>
     </section>
@@ -141,6 +145,7 @@ main{display:contents}
 </div>
 <script type="module">
 import { durum, gizle, gizliMi, kartlar, oyunListesi } from './oyunlar.js';
+import { OZETLER } from './ozetler.js';
 const KEY = 'ipek-ebeveyn-v1', $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -248,21 +253,25 @@ function draw() {
     li.append(ic, mid, t); return li;
   }));
   $('rest').textContent = !played.length ? 'Bu cihazda henüz oyun kaydı yok. Bir oyun açılınca burada görünür.' : rest.length ? `Henüz oynanmadı: ${rest.map((r) => r.g.ad).join(', ')}` : '';
-  drawSwitches(games.filter((g) => g.kart));
+  drawSwitches(games.filter((g) => g.kart || (KART.length && OZETLER[g.id])));
 }
 
-/* ---------- aç/kapat: ana sayfada kartı olan bütün oyunlar, gizliler dahil ---------- */
+/* ---------- bütün oyunlar, gizliler dahil: ne kazandırdığı ve aç/kapat düğmesi (kartı olmayanda düğme yok) ---------- */
 function drawSwitches(list) {
   $('showBox').hidden = !list.length;
-  const n = list.filter((g) => gizliMi(g)).length;
-  $('swInfo').textContent = `${list.length - n} oyun açık, ${n} oyun gizli. Gizli oyunun ilerlemesi silinmez.`;
+  const kartli = list.filter((g) => g.kart), n = kartli.filter((g) => gizliMi(g)).length;
+  $('swInfo').textContent = `Düğme, oyunu ana sayfada gösterir ya da gizler: ${kartli.length - n} oyun açık, ${n} oyun gizli. Gizli oyunun ilerlemesi silinmez.`;
   $('switches').replaceChildren(...list.map((g) => {
-    const li = el('li'), b = el('button'), st = el('span', 'st'), kn = el('span', 'kn');
+    const li = el('li'), b = el(g.kart ? 'button' : 'div', 'bas'), st = el('span', 'st'), kn = el('span', 'kn'), oz = OZETLER[g.id];
+    li.append(b);
+    if (oz) { const f = el('p', 'fayda', oz.fayda); f.id = `oz-${g.id}`; li.append(el('p', 'konu', oz.konu), f); }
+    if (!g.kart) { b.append(icon(g), el('span', 'n', g.ad), el('span', 'st', 'Ana sayfada yok')); return li; }
+    if (oz) b.setAttribute('aria-describedby', `oz-${g.id}`);
     b.type = 'button'; b.dataset.id = g.id; b.setAttribute('role', 'switch'); b.setAttribute('aria-label', g.ad);
     const set = () => { const h = gizliMi(g); b.setAttribute('aria-checked', String(!h)); st.textContent = h ? 'Gizli' : ''; };
     b.append(icon(g), el('span', 'n', g.ad), st, kn); set();
     b.onclick = () => { const ok = gizle(g.id, !gizliMi(g)); draw(); $('switches').querySelector(`[data-id="${g.id}"]`).focus({ preventScroll: true }); if (!ok) $('swInfo').textContent = 'Tercih kaydedilemedi: tarayıcının depolaması kapalı ya da dolu.'; };
-    li.append(b); return li;
+    return li;
   }));
 }
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });   // geri tuşuyla dönünce kapı yeniden sorulsun
